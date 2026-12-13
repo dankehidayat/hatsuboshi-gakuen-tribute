@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import CastCover from '../components/cast/CastCover.astro';
 import CastClass from '../components/cast/CastClass.astro';
-import CastStairwell from '../components/cast/CastStairwell.astro';
 import CastColophon from '../components/cast/CastColophon.astro';
 import { byClass } from '../data/cast';
 import '../styles/cast.css';
@@ -16,15 +15,9 @@ import '../styles/cast.css';
 
   <main id="main">
     <CastClass wing={byClass[0]} no="01" />
-    <CastStairwell from="01" to="02" label="一年二組" />
     <CastClass wing={byClass[1]} no="02" />
-    <CastStairwell from="02" to="03" label="三年一組" inverted />
     <CastClass wing={byClass[2]} no="03" />
   </main>
 
   <CastColophon />
-
-  <script>
-    import '../scripts/stairs';
-  </script>
 </Base>

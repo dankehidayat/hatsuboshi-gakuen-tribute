@@ -10,11 +10,41 @@
       "videoId": "T1GK55fsIhw",
       "year": 2024,
       "stills": [
-        { "file": "still-01.webp", "at": 20 },
-        { "file": "still-02.webp", "at": 130 }
+        {
+          "file": "still-01.webp",
+          "at": 20
+        },
+        {
+          "file": "still-02.webp",
+          "at": 130
+        },
+        {
+          "file": "still-03.webp",
+          "at": 65
+        },
+        {
+          "file": "still-04.webp",
+          "at": 100
+        },
+        {
+          "file": "still-05.webp",
+          "at": 170
+        },
+        {
+          "file": "still-06.webp",
+          "at": 185
+        }
       ],
-      "loop": { "file": "loop", "from": 18, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 18,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 30,
+        "seconds": 60
+      }
     },
     {
       "slug": "temari",
@@ -24,11 +54,41 @@
       "videoId": "Sq5Dj0U06vQ",
       "year": 2024,
       "stills": [
-        { "file": "still-01.webp", "at": 39.9 },
-        { "file": "still-02.webp", "at": 132.9 }
+        {
+          "file": "still-01.webp",
+          "at": 39.9
+        },
+        {
+          "file": "still-02.webp",
+          "at": 132.9
+        },
+        {
+          "file": "still-03.webp",
+          "at": 80
+        },
+        {
+          "file": "still-04.webp",
+          "at": 110
+        },
+        {
+          "file": "still-05.webp",
+          "at": 180
+        },
+        {
+          "file": "still-06.webp",
+          "at": 230
+        }
       ],
-      "loop": { "file": "loop", "from": 38, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 38,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 35,
+        "seconds": 60
+      }
     },
     {
       "slug": "kotone",
@@ -38,11 +98,41 @@
       "videoId": "cHaEJgn4HYc",
       "year": 2024,
       "stills": [
-        { "file": "still-01.webp", "at": 23.8 },
-        { "file": "still-02.webp", "at": 131 }
+        {
+          "file": "still-01.webp",
+          "at": 23.8
+        },
+        {
+          "file": "still-02.webp",
+          "at": 131
+        },
+        {
+          "file": "still-03.webp",
+          "at": 70
+        },
+        {
+          "file": "still-04.webp",
+          "at": 100
+        },
+        {
+          "file": "still-05.webp",
+          "at": 190
+        },
+        {
+          "file": "still-06.webp",
+          "at": 220
+        }
       ],
-      "loop": { "file": "loop", "from": 20, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 20,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 30,
+        "seconds": 60
+      }
     },
     {
       "slug": "lilja",
@@ -52,11 +142,41 @@
       "videoId": "m4VahiqP9vA",
       "year": 2024,
       "stills": [
-        { "file": "still-01.webp", "at": 10.9 },
-        { "file": "still-02.webp", "at": 130.5 }
+        {
+          "file": "still-01.webp",
+          "at": 10.9
+        },
+        {
+          "file": "still-02.webp",
+          "at": 130.5
+        },
+        {
+          "file": "still-03.webp",
+          "at": 60
+        },
+        {
+          "file": "still-04.webp",
+          "at": 95
+        },
+        {
+          "file": "still-05.webp",
+          "at": 175
+        },
+        {
+          "file": "still-06.webp",
+          "at": 205
+        }
       ],
-      "loop": { "file": "loop", "from": 8, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 8,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 30,
+        "seconds": 60
+      }
     },
     {
       "slug": "sumika",
@@ -66,11 +186,41 @@
       "videoId": "Z-LWjF5J6Mw",
       "year": 2026,
       "stills": [
-        { "file": "still-01.webp", "at": 59 },
-        { "file": "still-02.webp", "at": 177.2 }
+        {
+          "file": "still-01.webp",
+          "at": 59
+        },
+        {
+          "file": "still-02.webp",
+          "at": 177.2
+        },
+        {
+          "file": "still-03.webp",
+          "at": 100
+        },
+        {
+          "file": "still-04.webp",
+          "at": 140
+        },
+        {
+          "file": "still-05.webp",
+          "at": 210
+        },
+        {
+          "file": "still-06.webp",
+          "at": 225
+        }
       ],
-      "loop": { "file": "loop", "from": 55, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 55,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 40,
+        "seconds": 60
+      }
     },
     {
       "slug": "china",
@@ -80,11 +230,41 @@
       "videoId": "NkC8ahzYm3k",
       "year": 2024,
       "stills": [
-        { "file": "still-01.webp", "at": 27.3 },
-        { "file": "still-02.webp", "at": 191.3 }
+        {
+          "file": "still-01.webp",
+          "at": 27.3
+        },
+        {
+          "file": "still-02.webp",
+          "at": 191.3
+        },
+        {
+          "file": "still-03.webp",
+          "at": 90
+        },
+        {
+          "file": "still-04.webp",
+          "at": 140
+        },
+        {
+          "file": "still-05.webp",
+          "at": 230
+        },
+        {
+          "file": "still-06.webp",
+          "at": 260
+        }
       ],
-      "loop": { "file": "loop", "from": 24, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 24,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 35,
+        "seconds": 60
+      }
     },
     {
       "slug": "hiro",
@@ -94,11 +274,41 @@
       "videoId": "lYafXo-rjU8",
       "year": 2026,
       "stills": [
-        { "file": "still-01.webp", "at": 45 },
-        { "file": "still-02.webp", "at": 178 }
+        {
+          "file": "still-01.webp",
+          "at": 45
+        },
+        {
+          "file": "still-02.webp",
+          "at": 178
+        },
+        {
+          "file": "still-03.webp",
+          "at": 100
+        },
+        {
+          "file": "still-04.webp",
+          "at": 140
+        },
+        {
+          "file": "still-05.webp",
+          "at": 240
+        },
+        {
+          "file": "still-06.webp",
+          "at": 275
+        }
       ],
-      "loop": { "file": "loop", "from": 42, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 42,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 40,
+        "seconds": 60
+      }
     },
     {
       "slug": "ume",
@@ -108,11 +318,41 @@
       "videoId": "FL-NhmFGQYw",
       "year": 2024,
       "stills": [
-        { "file": "still-01.webp", "at": 67.1 },
-        { "file": "still-02.webp", "at": 143.9 }
+        {
+          "file": "still-01.webp",
+          "at": 67.1
+        },
+        {
+          "file": "still-02.webp",
+          "at": 143.9
+        },
+        {
+          "file": "still-03.webp",
+          "at": 35
+        },
+        {
+          "file": "still-04.webp",
+          "at": 100
+        },
+        {
+          "file": "still-05.webp",
+          "at": 175
+        },
+        {
+          "file": "still-06.webp",
+          "at": 185
+        }
       ],
-      "loop": { "file": "loop", "from": 64, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 64,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 30,
+        "seconds": 60
+      }
     },
     {
       "slug": "misuzu",
@@ -122,11 +362,41 @@
       "videoId": "E74wm1P6CPI",
       "year": 2025,
       "stills": [
-        { "file": "still-01.webp", "at": 85.2 },
-        { "file": "still-02.webp", "at": 199 }
+        {
+          "file": "still-01.webp",
+          "at": 85.2
+        },
+        {
+          "file": "still-02.webp",
+          "at": 199
+        },
+        {
+          "file": "still-03.webp",
+          "at": 45
+        },
+        {
+          "file": "still-04.webp",
+          "at": 130
+        },
+        {
+          "file": "still-05.webp",
+          "at": 240
+        },
+        {
+          "file": "still-06.webp",
+          "at": 270
+        }
       ],
-      "loop": { "file": "loop", "from": 82, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 82,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 40,
+        "seconds": 60
+      }
     },
     {
       "slug": "kanae",
@@ -136,11 +406,41 @@
       "videoId": "Y_I_NOHVwzI",
       "year": 2026,
       "stills": [
-        { "file": "still-01.webp", "at": 61.5 },
-        { "file": "still-02.webp", "at": 143.4 }
+        {
+          "file": "still-01.webp",
+          "at": 61.5
+        },
+        {
+          "file": "still-02.webp",
+          "at": 143.4
+        },
+        {
+          "file": "still-03.webp",
+          "at": 30
+        },
+        {
+          "file": "still-04.webp",
+          "at": 100
+        },
+        {
+          "file": "still-05.webp",
+          "at": 180
+        },
+        {
+          "file": "still-06.webp",
+          "at": 195
+        }
       ],
-      "loop": { "file": "loop", "from": 60, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 60,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 35,
+        "seconds": 60
+      }
     },
     {
       "slug": "mao",
@@ -150,11 +450,43 @@
       "videoId": "nKO8cTM9jrI",
       "year": 2025,
       "stills": [
-        { "file": "still-01.webp", "at": 45.8 },
-        { "file": "still-02.webp", "at": 244.4 }
+        {
+          "file": "still-01.webp",
+          "at": 45.8
+        },
+        {
+          "file": "still-02.webp",
+          "at": 244.4
+        },
+        {
+          "file": "still-03.webp",
+          "at": 100
+        },
+        {
+          "file": "still-04.webp",
+          "at": 170
+        },
+        {
+          "file": "still-05.webp",
+          "at": 210
+        },
+        {
+          "file": "still-06.webp",
+          "at": 280
+        }
       ],
-      "loop": { "file": "loop", "from": 42, "seconds": 10, "width": 960, "height": 408 },
-      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 42,
+        "seconds": 10,
+        "width": 960,
+        "height": 408
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 40,
+        "seconds": 60
+      }
     },
     {
       "slug": "rinami",
@@ -164,11 +496,41 @@
       "videoId": "z2WzTPOIWkE",
       "year": 2026,
       "stills": [
-        { "file": "still-01.webp", "at": 28.2 },
-        { "file": "still-02.webp", "at": 112.8 }
+        {
+          "file": "still-01.webp",
+          "at": 28.2
+        },
+        {
+          "file": "still-02.webp",
+          "at": 112.8
+        },
+        {
+          "file": "still-03.webp",
+          "at": 60
+        },
+        {
+          "file": "still-04.webp",
+          "at": 90
+        },
+        {
+          "file": "still-05.webp",
+          "at": 150
+        },
+        {
+          "file": "still-06.webp",
+          "at": 180
+        }
       ],
-      "loop": { "file": "loop", "from": 108, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 108,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 30,
+        "seconds": 60
+      }
     },
     {
       "slug": "sena",
@@ -178,11 +540,41 @@
       "videoId": "UwA_4TafA_g",
       "year": 2024,
       "stills": [
-        { "file": "still-01.webp", "at": 81.3 },
-        { "file": "still-02.webp", "at": 211.5 }
+        {
+          "file": "still-01.webp",
+          "at": 81.3
+        },
+        {
+          "file": "still-02.webp",
+          "at": 211.5
+        },
+        {
+          "file": "still-03.webp",
+          "at": 40
+        },
+        {
+          "file": "still-04.webp",
+          "at": 130
+        },
+        {
+          "file": "still-05.webp",
+          "at": 270
+        },
+        {
+          "file": "still-06.webp",
+          "at": 310
+        }
       ],
-      "loop": { "file": "loop", "from": 78, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 45, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 78,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 45,
+        "seconds": 60
+      }
     },
     {
       "slug": "tsubame",
@@ -192,11 +584,267 @@
       "videoId": "Ik1VyCRlAts",
       "year": 2026,
       "stills": [
-        { "file": "still-01.webp", "at": 10.6 },
-        { "file": "still-02.webp", "at": 159.3 }
+        {
+          "file": "still-01.webp",
+          "at": 10.6
+        },
+        {
+          "file": "still-02.webp",
+          "at": 159.3
+        },
+        {
+          "file": "still-03.webp",
+          "at": 60
+        },
+        {
+          "file": "still-04.webp",
+          "at": 120
+        },
+        {
+          "file": "still-05.webp",
+          "at": 190
+        },
+        {
+          "file": "still-06.webp",
+          "at": 205
+        }
       ],
-      "loop": { "file": "loop", "from": 8, "seconds": 10 },
-      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+      "loop": {
+        "file": "loop",
+        "from": 8,
+        "seconds": 10
+      },
+      "passage": {
+        "file": "passage.mp3",
+        "from": 30,
+        "seconds": 60
+      }
+    }
+  ],
+  "moreWorks": [
+    {
+      "slug": "saki",
+      "name": "Saki Hanami",
+      "work": "Wildest Flower",
+      "videoId": "iiiLtE4w2pE",
+      "label": "Official art track",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 54.512
+        },
+        {
+          "file": "more-02.webp",
+          "at": 118.11
+        }
+      ]
+    },
+    {
+      "slug": "temari",
+      "name": "Temari Tsukimura",
+      "work": "Unhappy Light",
+      "videoId": "QYgxhkq7Xos",
+      "label": "Another official film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 75.362
+        },
+        {
+          "file": "more-02.webp",
+          "at": 163.285
+        }
+      ]
+    },
+    {
+      "slug": "kotone",
+      "name": "Kotone Fujita",
+      "work": "Fuwafuwa",
+      "videoId": "yS-fsWrARw8",
+      "label": "Another official film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 71.987
+        },
+        {
+          "file": "more-02.webp",
+          "at": 155.973
+        }
+      ]
+    },
+    {
+      "slug": "lilja",
+      "name": "Lilja Katsuragi",
+      "work": "Fragile Heart",
+      "videoId": "LNFkXBmr44g",
+      "label": "Another official film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 73.337
+        },
+        {
+          "file": "more-02.webp",
+          "at": 158.898
+        }
+      ]
+    },
+    {
+      "slug": "sumika",
+      "name": "Sumika Shiun",
+      "work": "Tame-Lie-One-Step",
+      "videoId": "O0Ylv6GNWMQ",
+      "label": "Another official film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 72.072
+        },
+        {
+          "file": "more-02.webp",
+          "at": 156.156
+        }
+      ]
+    },
+    {
+      "slug": "china",
+      "name": "China Kuramoto",
+      "work": "Hibi, Hakken-teki Step!",
+      "videoId": "scgbx2NKyjY",
+      "label": "Official art track",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 60,
+          "crop": "right half, upper"
+        },
+        {
+          "file": "more-02.webp",
+          "at": 60,
+          "crop": "right half, lower"
+        }
+      ]
+    },
+    {
+      "slug": "ume",
+      "name": "Ume Hanami",
+      "work": "Tsuyotsuyo Saikyou Exercise",
+      "videoId": "a1cspozHmeQ",
+      "label": "Official art track",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 55.344
+        },
+        {
+          "file": "more-02.webp",
+          "at": 55,
+          "crop": "face detail"
+        }
+      ]
+    },
+    {
+      "slug": "misuzu",
+      "name": "Misuzu Hataya",
+      "work": "VEIL",
+      "videoId": "AbxzlgJTM-I",
+      "label": "Another official film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 63.913
+        },
+        {
+          "file": "more-02.webp",
+          "at": 138.477
+        }
+      ]
+    },
+    {
+      "slug": "kanae",
+      "name": "Kanae Hiwatari",
+      "work": "Campus mode!!",
+      "videoId": "l1T_2zCHTk0",
+      "label": "Ensemble film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 76.537
+        },
+        {
+          "file": "more-02.webp",
+          "at": 165.831
+        }
+      ]
+    },
+    {
+      "slug": "mao",
+      "name": "Mao Arimura",
+      "work": "Top Secret",
+      "videoId": "J8fGYM03jsU",
+      "label": "Another official film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 51.025
+        },
+        {
+          "file": "more-02.webp",
+          "at": 110.554
+        }
+      ]
+    },
+    {
+      "slug": "rinami",
+      "name": "Rinami Himesaki",
+      "work": "L.U.V (Ishihama Sho Remix)",
+      "videoId": "XUGo3ifkaiU",
+      "label": "Official visualiser",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 79.38
+        },
+        {
+          "file": "more-02.webp",
+          "at": 171.99
+        }
+      ]
+    },
+    {
+      "slug": "sena",
+      "name": "Sena Juo",
+      "work": "Choo Choo Choo",
+      "videoId": "ZhIlyzx9pK8",
+      "label": "Another official film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 57.45
+        },
+        {
+          "file": "more-02.webp",
+          "at": 124.475
+        }
+      ]
+    },
+    {
+      "slug": "tsubame",
+      "name": "Tsubame Amaya",
+      "work": "Agitato",
+      "videoId": "hSg9Yb28vZA",
+      "label": "Ensemble film",
+      "stills": [
+        {
+          "file": "more-01.webp",
+          "at": 60.587
+        },
+        {
+          "file": "more-02.webp",
+          "at": 131.273
+        }
+      ]
     }
   ]
 }

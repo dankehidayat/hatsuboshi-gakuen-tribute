@@ -1,0 +1,77 @@
+---
+import { bySlug } from '../data/cast';
+
+const idol = bySlug.hiro;
+const style = `--field:${idol.field};--ink:${idol.ink};--accent:${idol.accent};--accent-2:${idol.accent2};`;
+---
+
+<div class="idol-page idol-page--hiro" data-world="hiro" style={style}>
+  <header class="idol-hero" data-no={idol.no}>
+    <div class="idol-hero__top idol-wrap">
+      <a class="idol-hero__home" href="/">
+        <span class="idol-hero__home-jp" lang="ja">初星学園</span>
+        <span>Unofficial tribute</span>
+      </a>
+      <span class="idol-hero__index">
+        <span>No. {idol.no}</span>
+        <a href="/">All students</a>
+      </span>
+    </div>
+
+    <div class="idol-hero__stage idol-wrap">
+      <div class="idol-hero__copy">
+        <p class="idol-hero__classline">
+          <span>Class {idol.classId}</span>
+          <span>Hatsuboshi Gakuen</span>
+        </p>
+
+        <h1 class="idol-hero__name">
+          <span class="idol-hero__name-jp" lang="ja">{idol.nameJp}</span>
+          <span class="idol-hero__romaji">{idol.nameEn}</span>
+        </h1>
+
+        <p class="idol-hero__cv">
+          <span>CV {idol.cvEn}</span>
+          <span class="idol-hero__cv-jp" lang="ja">{idol.cvJp}</span>
+        </p>
+
+        <blockquote class="idol-hero__quote">
+          <p class="idol-hero__quote-jp" lang="ja">{idol.quoteJp}</p>
+          <p class="idol-hero__quote-en">{idol.quoteEn}</p>
+        </blockquote>
+
+        <div class="hiro-hero__links">
+          <a class="idol-hero__profile" href={idol.profileUrl} target="_blank" rel="noopener noreferrer">
+            Official profile <span aria-hidden="true">↗</span>
+          </a>
+          <a class="idol-hero__profile" href="#programme">
+            Seven works <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="idol-hero__portrait">
+        <img
+          src={idol.portrait}
+          srcset={`${idol.portraitSmall} 420w, ${idol.portrait} 690w`}
+          sizes="(max-width: 700px) 80vw, 38vw"
+          width="690"
+          height="947"
+          alt={`Official portrait of ${idol.nameEn}`}
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>Official portrait</figcaption>
+      </figure>
+    </div>
+  </header>
+</div>
+
+<style>
+  .hiro-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 30px;
+  }
+</style>

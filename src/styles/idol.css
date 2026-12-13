@@ -1,10 +1,34 @@
 /* ============================================================
    HATSUBOSHI GAKUEN / CHARACTER TRIBUTE
-   One idol, one field, one film. Everything is scoped to .idol-page.
+   Seven acts: hero, overture, dossier, film wall, refrain,
+   quote, neighbours. One field per idol, all scoped to .idol-page.
    ============================================================ */
 
 .idol-page {
   --idol-body: #2b2926;
+  --dossier-tilt: 0deg;
+  --dossier-crop: 50% 4%;
+  --quote-crop: 50% 42%;
+  --quote-veil: var(--field);
+  /* film wall: row-start / col-start / row-end / col-end */
+  --wf1: 1 / 1 / 5 / 8;
+  --wf2: 1 / 8 / 3 / 13;
+  --wf3: 3 / 8 / 5 / 13;
+  --wf4: 5 / 1 / 7 / 4;
+  --wf5: 5 / 4 / 7 / 9;
+  --wf6: 5 / 9 / 7 / 13;
+  --fr1: 0deg;
+  --fr2: 0deg;
+  --fr3: 0deg;
+  --fr4: 0deg;
+  --fr5: 0deg;
+  --fr6: 0deg;
+  --fc1: 50% 44%;
+  --fc2: 50% 38%;
+  --fc3: 50% 48%;
+  --fc4: 46% 42%;
+  --fc5: 54% 50%;
+  --fc6: 50% 46%;
   background: var(--paper);
   color: var(--idol-body);
   overflow-x: clip;
@@ -41,7 +65,18 @@
   transform: none;
 }
 
-/* ---------- hero ---------- */
+/* ---------- shared type ---------- */
+
+.idol-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 74%, transparent);
+}
+
+/* ---------- act one / hero ---------- */
 
 .idol-hero {
   position: relative;
@@ -84,12 +119,7 @@
   pointer-events: none;
   background:
     linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, transparent 16%),
-    linear-gradient(
-      105deg,
-      rgb(0 0 0 / 0.44) 0%,
-      rgb(0 0 0 / 0.2) 46%,
-      transparent 72%
-    );
+    linear-gradient(105deg, rgb(0 0 0 / 0.44) 0%, rgb(0 0 0 / 0.2) 46%, transparent 72%);
 }
 
 .idol-hero__top {
@@ -242,6 +272,8 @@
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
   font-weight: 500;
   line-height: 1.6;
+  word-break: normal;
+  line-break: strict;
 }
 
 .idol-hero__quote-en {
@@ -328,118 +360,374 @@
   background: color-mix(in srgb, #000 36%, transparent);
 }
 
-/* ---------- profile sheet ---------- */
+/* ---------- act two / overture ---------- */
 
-.idol-sheet {
-  padding-block: clamp(56px, 8vw, 120px);
-  background: var(--paper);
-  color: var(--idol-body);
-  border-bottom: 1px solid var(--line);
-}
-
-.idol-sheet__grid {
+.idol-overture {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-  gap: clamp(28px, 6vw, 96px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 35vw);
+  min-height: 100svh;
+  align-items: end;
+  overflow: clip;
+  background: var(--field);
+  color: var(--ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
 }
 
-.idol-sheet__head {
-  min-width: 0;
+.idol-overture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 42%, color-mix(in srgb, var(--field) 86%, #000) 100%),
+    linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--field) 72%, #000) 100%);
 }
 
-.idol-sheet__kicker {
+.idol-overture__frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--field) 80%, #000);
+}
+
+.idol-overture__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  filter: saturate(0.94) contrast(1.04);
+}
+
+.idol-overture__frame figcaption {
+  position: absolute;
+  left: var(--margin);
+  bottom: 18px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.idol-overture__plate {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  align-self: end;
+  margin: 0 var(--margin) clamp(24px, 5vw, 70px) 0;
+  padding: clamp(20px, 2.6vw, 36px);
+  background: color-mix(in srgb, var(--field) 92%, #000);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.2);
+}
+
+.idol-overture__song {
+  margin-top: clamp(14px, 2vw, 24px);
+  font-family: var(--font-mincho);
+  font-size: clamp(2.8rem, 6.4vw, 7.2rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.idol-overture__song-en {
+  margin-top: 12px;
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: var(--idol-body);
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
 }
 
-.idol-sheet__title {
-  margin-top: 8px;
-  font-family: var(--font-latin);
-  font-size: clamp(2rem, 4vw, 3.6rem);
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  color: var(--idol-body);
-}
-
-.idol-sheet__title::after {
-  content: '';
-  display: block;
-  width: clamp(44px, 6vw, 84px);
-  height: 2px;
-  margin-top: clamp(16px, 2vw, 24px);
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-}
-
-.idol-sheet__rows {
-  margin: 0;
-  border-top: 1px solid var(--line-strong);
-}
-
-.idol-sheet__row {
-  display: grid;
-  grid-template-columns: minmax(7.5rem, 0.42fr) minmax(0, 1fr);
-  gap: 6px 24px;
-  padding-block: clamp(12px, 1.5vw, 17px);
-  border-bottom: 1px solid var(--line);
-}
-
-.idol-sheet__row dt {
+.idol-overture__watch {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(20px, 2.6vw, 32px);
+  padding-block: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 52%, transparent);
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.16em;
-  line-height: 1.6;
   text-transform: uppercase;
-  color: var(--idol-body);
+  text-decoration: none;
+  color: var(--ink);
 }
 
-.idol-sheet__row dd {
-  margin: 0;
-  font-family: var(--font-jp);
-  font-size: clamp(0.98rem, 1.25vw, 1.15rem);
-  line-height: 1.55;
-  color: var(--idol-body);
+.idol-overture__watch span {
+  transition: transform 180ms var(--ease);
 }
 
-/* ---------- signature film / contact sheet ---------- */
+.idol-overture__watch:hover span,
+.idol-overture__watch:focus-visible span {
+  transform: translate(2px, -2px);
+}
 
-.idol-film {
+/* ---------- act three / dossier ---------- */
+
+.idol-dossier {
   position: relative;
-  padding-block: clamp(60px, 9vw, 136px);
   overflow: clip;
+  padding: clamp(72px, 10vw, 152px) var(--margin);
+  background: var(--field);
+  color: var(--ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+.idol-dossier__ghost {
+  position: absolute;
+  right: -0.08em;
+  top: -0.12em;
+  z-index: 0;
+  font-family: var(--font-latin);
+  font-size: clamp(18rem, 42vw, 42rem);
+  font-weight: 800;
+  line-height: 0.7;
+  letter-spacing: -0.12em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 15%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.idol-dossier__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    'head head head head head head head portrait portrait portrait portrait portrait'
+    'pull pull pull pull pull pull pull portrait portrait portrait portrait portrait'
+    'facts facts facts facts facts facts facts facts facts facts facts facts';
+  gap: clamp(22px, 3.2vw, 48px) clamp(18px, 2.6vw, 40px);
+  align-items: start;
+}
+
+.idol-dossier__head {
+  grid-area: head;
+  min-width: 0;
+  align-self: end;
+}
+
+.idol-dossier__name {
+  margin-top: clamp(10px, 1.6vw, 20px);
+  font-family: var(--font-mincho);
+  font-size: clamp(2.4rem, 5.4vw, 6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.idol-dossier__name-en {
+  margin-top: clamp(8px, 1.2vw, 14px);
+  font-family: var(--font-mono);
+  font-size: clamp(0.64rem, 1vw, 0.82rem);
+  letter-spacing: 0.3em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.idol-dossier__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(20px, 2.4vw, 36px);
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+}
+
+.idol-dossier__meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.idol-dossier__meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.idol-dossier__meta dd {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.idol-dossier__meta dd span {
+  font-family: var(--font-jp);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.idol-dossier__portrait {
+  grid-area: portrait;
+  position: relative;
+  z-index: 0;
+  margin: 0;
+  background: color-mix(in srgb, var(--field) 86%, var(--ink));
+  transform: rotate(var(--dossier-tilt));
+}
+
+.idol-dossier__portrait::before {
+  content: '';
+  position: absolute;
+  inset: 9% -3% -3% 8%;
+  z-index: -1;
+  background: linear-gradient(150deg, var(--accent), color-mix(in srgb, var(--accent-2) 60%, transparent) 72%);
+}
+
+.idol-dossier__portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: var(--dossier-crop);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+}
+
+.idol-dossier__portrait figcaption {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 64%, transparent);
+}
+
+.idol-dossier__pull {
+  grid-area: pull;
+  margin: 0;
+  align-self: start;
+  padding-left: clamp(14px, 1.8vw, 22px);
+  border-left: 2px solid var(--accent);
+}
+
+.idol-dossier__pull p:first-child {
+  max-width: 30ch;
+  font-family: var(--font-jp);
+  font-size: clamp(1.22rem, 2.1vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  word-break: normal;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+.idol-dossier__pull-en {
+  max-width: 44ch;
+  margin-top: 10px;
+  font-family: var(--font-latin);
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 74%, transparent);
+}
+
+.idol-dossier__pull footer {
+  margin-top: clamp(12px, 1.6vw, 18px);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.idol-dossier__facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(14px, 2vw, 30px);
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.idol-dossier__fact {
+  min-width: 0;
+  padding-block: clamp(11px, 1.4vw, 16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+.idol-dossier__fact dt {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.idol-dossier__fact-no {
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--accent) 67%, var(--ink));
+}
+
+.idol-dossier__fact dd {
+  margin: 4px 0 0;
+  font-family: var(--font-jp);
+  font-size: clamp(0.94rem, 1.15vw, 1.06rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- act four / film wall ---------- */
+
+.idol-frames {
+  position: relative;
+  overflow: clip;
+  padding: clamp(64px, 9vw, 128px) var(--margin);
   background: color-mix(in srgb, var(--field) 88%, #000);
   color: var(--ink);
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
 }
 
-.idol-page--deep .idol-film {
+.idol-page--deep .idol-frames {
   background: color-mix(in srgb, var(--field) 56%, #000);
 }
 
-.idol-film__head {
+.idol-frames__inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.idol-frames__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px 28px;
-  padding-bottom: 14px;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding-bottom: 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
-.idol-film__kicker {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.idol-film__title {
+.idol-frames__title {
   font-family: var(--font-latin);
   font-size: clamp(1.9rem, 4vw, 3.4rem);
   font-weight: 800;
@@ -447,125 +735,364 @@
   letter-spacing: -0.04em;
 }
 
-.idol-film__still {
+.idol-frames__note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+.idol-frames__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: clamp(52px, 5.4vw, 90px);
+  gap: clamp(7px, 0.9vw, 13px);
+  margin-top: clamp(22px, 3vw, 40px);
+  padding: clamp(9px, 1.2vw, 16px);
+  background: color-mix(in srgb, var(--field) 76%, #000);
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.idol-frames__frame {
   position: relative;
   margin: 0;
   overflow: hidden;
   background: color-mix(in srgb, var(--field) 70%, #000);
-  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 36%, transparent);
 }
 
-.idol-film__still img {
+.idol-frames__frame:nth-child(1) {
+  grid-area: var(--wf1);
+  transform: rotate(var(--fr1));
+}
+
+.idol-frames__frame:nth-child(2) {
+  grid-area: var(--wf2);
+  transform: rotate(var(--fr2));
+}
+
+.idol-frames__frame:nth-child(3) {
+  grid-area: var(--wf3);
+  transform: rotate(var(--fr3));
+}
+
+.idol-frames__frame:nth-child(4) {
+  grid-area: var(--wf4);
+  transform: rotate(var(--fr4));
+}
+
+.idol-frames__frame:nth-child(5) {
+  grid-area: var(--wf5);
+  transform: rotate(var(--fr5));
+}
+
+.idol-frames__frame:nth-child(6) {
+  grid-area: var(--wf6);
+  transform: rotate(var(--fr6));
+}
+
+.idol-frames__frame img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 700ms var(--ease);
 }
 
-.idol-film__still--a {
-  margin-top: clamp(24px, 3.4vw, 44px);
-  aspect-ratio: 16 / 9;
+.idol-frames__frame:nth-child(1) img {
+  object-position: var(--fc1);
 }
 
-.idol-film__still--a img {
-  object-position: 50% 42%;
+.idol-frames__frame:nth-child(2) img {
+  object-position: var(--fc2);
 }
 
-.idol-film__still--b {
-  width: min(64%, 640px);
-  margin-top: clamp(22px, 4vw, 54px);
-  margin-inline-start: auto;
-  aspect-ratio: 4 / 3;
-  transform: rotate(-1.2deg);
-  box-shadow: 0 22px 50px rgb(0 0 0 / 0.18);
+.idol-frames__frame:nth-child(3) img {
+  object-position: var(--fc3);
 }
 
-.idol-film__still--b img {
-  object-position: 46% 48%;
+.idol-frames__frame:nth-child(4) img {
+  object-position: var(--fc4);
 }
 
-.idol-film__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px 34px;
-  margin-top: clamp(24px, 3.6vw, 44px);
-  padding-block: clamp(16px, 2.2vw, 24px);
-  border-top: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+.idol-frames__frame:nth-child(5) img {
+  object-position: var(--fc5);
+}
+
+.idol-frames__frame:nth-child(6) img {
+  object-position: var(--fc6);
+}
+
+.idol-frames__frame:hover img,
+.idol-frames__frame:focus-within img {
+  transform: scale(1.035);
+}
+
+.idol-frames__no {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 2;
+  padding: 3px 6px;
+  background: color-mix(in srgb, #000 66%, transparent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+/* ---------- act five / refrain room ---------- */
+
+.idol-loop {
+  position: relative;
+  overflow: clip;
+  padding: clamp(72px, 10vw, 144px) var(--margin);
+  background: color-mix(in srgb, var(--field) 68%, #000);
+  color: var(--ink);
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
 }
 
-.idol-film__song {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 14px;
+.idol-loop__ghost {
+  position: absolute;
+  left: -0.06em;
+  bottom: -0.18em;
+  z-index: 0;
+  font-family: var(--font-mincho);
+  font-size: clamp(8rem, 27vw, 30rem);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--ink) 8%, transparent);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.idol-loop__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.82fr);
+  gap: clamp(28px, 5vw, 84px);
+  align-items: center;
+}
+
+.idol-loop__frame {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.24);
+}
+
+.idol-loop__frame .loop-window {
+  background: var(--field);
+}
+
+.idol-loop__frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.idol-loop__frame figcaption {
+  padding: 9px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+
+.idol-loop__copy {
   min-width: 0;
 }
 
-.idol-film__label {
-  flex-basis: 100%;
-  font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.2em;
-  line-height: 1.5;
-  text-transform: uppercase;
+.idol-loop__title {
+  margin-top: 10px;
+  font-family: var(--font-latin);
+  font-size: clamp(2.4rem, 5.4vw, 5.8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
 }
 
-.idol-film__song-jp {
+.idol-loop__song {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  margin-top: clamp(18px, 2.4vw, 28px);
+  padding-block: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
   font-family: var(--font-jp);
-  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  font-size: 0.98rem;
   font-weight: 700;
-  line-height: 1.3;
 }
 
-.idol-film__song-en {
-  font-size: 0.92rem;
-  line-height: 1.3;
+.idol-loop__song span:last-child {
+  font-family: var(--font-latin);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 64%, transparent);
 }
 
-.idol-film__watch {
+.idol-loop .sound {
+  margin-top: clamp(20px, 2.6vw, 30px);
+}
+
+.idol-loop__watch {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  padding-block: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 48%, transparent);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 46%, transparent);
-  transition: border-color 160ms var(--ease);
 }
 
-.idol-film__watch:hover,
-.idol-film__watch:focus-visible {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-}
-
-.idol-film__sound {
-  --field: var(--idol-body);
+.idol-loop__tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 12px 20px;
+  margin-top: clamp(18px, 2.4vw, 28px);
 }
 
-.idol-page--deep .idol-film__sound {
-  --field: var(--paper);
+.idol-loop__tools .sound {
+  margin-top: 0;
 }
 
-.idol-film__loop {
-  width: min(78%, 780px);
-  margin-top: clamp(26px, 4vw, 52px);
+.idol-loop__watch span {
+  transition: transform 180ms var(--ease);
 }
 
-.idol-film__loop-frame {
+.idol-loop__watch:hover span,
+.idol-loop__watch:focus-visible span {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- act six / quote monument ---------- */
+
+.idol-quote {
+  position: relative;
+  display: grid;
+  min-height: 88svh;
+  align-items: center;
+  overflow: clip;
+  padding: clamp(80px, 12vw, 176px) var(--margin);
+  background: var(--field);
+  color: var(--ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+.idol-quote__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.idol-quote__bg img {
   width: 100%;
-  border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--quote-crop);
+  opacity: 0.34;
+  filter: saturate(0.82) contrast(1.04);
 }
 
-/* ---------- neighbours ---------- */
+.idol-quote__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--quote-veil) 84%, transparent) 0%,
+      color-mix(in srgb, var(--quote-veil) 46%, transparent) 34%,
+      color-mix(in srgb, var(--quote-veil) 46%, transparent) 62%,
+      color-mix(in srgb, var(--quote-veil) 72%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--quote-veil) 62%, transparent) 0%,
+      color-mix(in srgb, var(--quote-veil) 30%, transparent) 26%,
+      color-mix(in srgb, var(--quote-veil) 30%, transparent) 66%,
+      color-mix(in srgb, var(--quote-veil) 84%, transparent) 100%
+    );
+}
+
+.idol-quote__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.idol-quote__jp {
+  max-width: 30ch;
+  margin-top: clamp(14px, 2vw, 24px);
+  font-family: var(--font-mincho);
+  font-size: clamp(2.1rem, 5.4vw, 5.4rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  word-break: normal;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+.idol-quote--short .idol-quote__jp {
+  max-width: none;
+  font-size: clamp(2.4rem, 6.4vw, 6rem);
+}
+
+.idol-quote--long .idol-quote__jp {
+  font-size: clamp(1.7rem, 4.2vw, 4.2rem);
+}
+
+.idol-quote__en {
+  max-width: 46ch;
+  margin-top: clamp(16px, 2.4vw, 30px);
+  font-family: var(--font-latin);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
+}
+
+.idol-quote__cite {
+  display: inline-block;
+  margin-top: clamp(24px, 3.4vw, 44px);
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+
+/* ---------- act seven / neighbours ---------- */
 
 .idol-neighbours {
   padding-block: clamp(56px, 8vw, 110px);
@@ -678,424 +1205,30 @@
   text-transform: uppercase;
 }
 
-/* ---------- overture ---------- */
+/* ============================================================
+   CHARACTER WORLDS
+   Shared shell, one world per slug. CSS only.
+   ============================================================ */
 
-.idol-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 68%, transparent);
+/* 01 Saki Hanami / starting grid */
+
+.idol-page[data-world='saki'] {
+  --dossier-tilt: -0.8deg;
+  --dossier-crop: 50% 8%;
+  --quote-crop: 52% 40%;
+  --wf1: 1 / 1 / 5 / 8;
+  --wf2: 1 / 8 / 3 / 13;
+  --wf3: 3 / 8 / 5 / 13;
+  --wf4: 5 / 1 / 7 / 5;
+  --wf5: 5 / 5 / 7 / 9;
+  --wf6: 5 / 9 / 7 / 13;
+  --fc1: 50% 40%;
+  --fc2: 50% 32%;
+  --fc3: 50% 36%;
+  --fc4: 50% 44%;
+  --fc5: 50% 50%;
+  --fc6: 50% 46%;
 }
-
-.idol-overture {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 35vw);
-  min-height: 100svh;
-  align-items: end;
-  overflow: clip;
-  background: var(--field);
-  color: var(--ink);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
-}
-
-.idol-overture::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, transparent 42%, color-mix(in srgb, var(--field) 86%, #000) 100%),
-    linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--field) 72%, #000) 100%);
-}
-
-.idol-overture__frame {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--field) 80%, #000);
-}
-
-.idol-overture__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 42%;
-  filter: saturate(0.94) contrast(1.04);
-}
-
-.idol-overture__frame figcaption {
-  position: absolute;
-  left: var(--margin);
-  bottom: 18px;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 70%, transparent);
-}
-
-.idol-overture__plate {
-  position: relative;
-  z-index: 2;
-  grid-column: 2;
-  align-self: end;
-  margin: 0 var(--margin) clamp(24px, 5vw, 70px) 0;
-  padding: clamp(20px, 2.6vw, 36px);
-  background: color-mix(in srgb, var(--field) 92%, #000);
-  color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
-  box-shadow: 0 30px 90px rgb(0 0 0 / 0.2);
-}
-
-.idol-overture__song {
-  margin-top: clamp(14px, 2vw, 24px);
-  font-family: var(--font-mincho);
-  font-size: clamp(2.8rem, 6.4vw, 7.2rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.idol-overture__song-en {
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.22em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 68%, transparent);
-}
-
-.idol-overture__watch {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 10px;
-  margin-top: clamp(20px, 2.6vw, 32px);
-  padding-block: 6px;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 52%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--ink);
-}
-
-.idol-overture__watch span {
-  transition: transform 180ms var(--ease);
-}
-
-.idol-overture__watch:hover span,
-.idol-overture__watch:focus-visible span {
-  transform: translate(2px, -2px);
-}
-
-/* ---------- profile world ---------- */
-
-.idol-profile {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(140px, 0.42fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: end;
-  padding: clamp(76px, 11vw, 160px) var(--margin);
-  overflow: clip;
-  background: var(--field);
-  color: var(--ink);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
-}
-
-.idol-profile__ghost {
-  position: absolute;
-  right: -0.08em;
-  top: -0.12em;
-  z-index: 0;
-  font-family: var(--font-latin);
-  font-size: clamp(18rem, 42vw, 42rem);
-  font-weight: 800;
-  line-height: 0.7;
-  letter-spacing: -0.12em;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 16%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-
-.idol-profile__portrait {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  align-self: end;
-}
-
-.idol-profile__portrait img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top center;
-  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
-  filter: grayscale(0.1) contrast(1.04);
-}
-
-.idol-profile__copy {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-}
-
-.idol-profile__title {
-  margin-top: 10px;
-  font-family: var(--font-latin);
-  font-size: clamp(2.4rem, 5vw, 5.4rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-}
-
-.idol-profile__rows {
-  margin: clamp(24px, 3.4vw, 42px) 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 36%, transparent);
-}
-
-.idol-profile__row {
-  display: grid;
-  grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr);
-  gap: 6px 22px;
-  padding-block: clamp(10px, 1.4vw, 15px);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
-}
-
-.idol-profile__row dt {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.16em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 66%, transparent);
-}
-
-.idol-profile__row dd {
-  margin: 0;
-  font-family: var(--font-jp);
-  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
-  line-height: 1.55;
-}
-
-.idol-profile__side {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0;
-}
-
-.idol-profile__stamp {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-block: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  letter-spacing: 0.16em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.idol-profile__stamp strong {
-  font-family: var(--font-latin);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.idol-profile__stamp em {
-  font-family: var(--font-jp);
-  font-size: 0.86rem;
-  font-style: normal;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: color-mix(in srgb, var(--ink) 68%, transparent);
-}
-
-/* ---------- loop room ---------- */
-
-.idol-loop {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-  gap: clamp(26px, 5vw, 80px);
-  align-items: center;
-  min-height: 92svh;
-  padding: clamp(70px, 10vw, 140px) var(--margin);
-  overflow: clip;
-  background: color-mix(in srgb, var(--field) 68%, #000);
-  color: var(--ink);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
-}
-
-.idol-loop__ghost {
-  position: absolute;
-  left: -0.06em;
-  bottom: -0.18em;
-  z-index: 0;
-  font-family: var(--font-mincho);
-  font-size: clamp(8rem, 26vw, 28rem);
-  font-weight: 600;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: color-mix(in srgb, var(--ink) 8%, transparent);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
-.idol-loop__frame {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  border: 1px solid color-mix(in srgb, var(--ink) 34%, transparent);
-  box-shadow: 0 30px 80px rgb(0 0 0 / 0.24);
-}
-
-.idol-loop__frame .loop-window {
-  background: var(--field);
-}
-
-.idol-loop__frame video {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.idol-loop__frame figcaption {
-  padding: 9px 12px;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  letter-spacing: 0.18em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 68%, transparent);
-}
-
-.idol-loop__copy {
-  position: relative;
-  z-index: 2;
-  min-width: 0;
-}
-
-.idol-loop__title {
-  margin-top: 10px;
-  font-family: var(--font-latin);
-  font-size: clamp(2.4rem, 5.4vw, 5.8rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-}
-
-.idol-loop__song {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  align-items: baseline;
-  margin-top: clamp(18px, 2.4vw, 28px);
-  padding-block: 12px;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
-  font-family: var(--font-jp);
-  font-size: 0.98rem;
-  font-weight: 700;
-}
-
-.idol-loop__song span:last-child {
-  font-family: var(--font-latin);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 64%, transparent);
-}
-
-.idol-loop .sound {
-  margin-top: clamp(20px, 2.6vw, 30px);
-}
-
-/* ---------- fragment ---------- */
-
-.idol-fragment {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
-  min-height: 86svh;
-  overflow: clip;
-  background: var(--field);
-  color: var(--ink);
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
-}
-
-.idol-fragment__frame {
-  margin: 0;
-  overflow: hidden;
-}
-
-.idol-fragment__frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 46%;
-  filter: saturate(0.92) contrast(1.06);
-}
-
-.idol-fragment__copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(28px, 5vw, 76px);
-}
-
-.idol-fragment__title {
-  margin-top: 10px;
-  font-family: var(--font-mincho);
-  font-size: clamp(2.6rem, 5.4vw, 6rem);
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-}
-
-.idol-fragment__quote {
-  margin: clamp(24px, 3.6vw, 44px) 0 0;
-  padding-left: clamp(14px, 1.8vw, 22px);
-  border-left: 2px solid var(--accent);
-}
-
-.idol-fragment__quote p:first-child {
-  font-family: var(--font-jp);
-  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-  font-weight: 500;
-  line-height: 1.65;
-}
-
-.idol-fragment__quote-en {
-  margin-top: 10px;
-  font-family: var(--font-latin);
-  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--ink) 70%, transparent);
-}
-
-/* ---------- character worlds ---------- */
 
 .idol-page[data-world='saki'] .idol-overture {
   background: #0a0a0a;
@@ -1117,9 +1250,63 @@
   letter-spacing: -0.06em;
 }
 
-.idol-page[data-world='saki'] .idol-profile__title,
-.idol-page[data-world='saki'] .idol-loop__title {
-  text-transform: uppercase;
+.idol-page[data-world='saki'] .idol-dossier,
+.idol-page[data-world='saki'] .idol-loop {
+  background: #0a0a0a;
+}
+
+.idol-page[data-world='saki'] .idol-dossier__portrait::before {
+  background: linear-gradient(160deg, #e21b23, transparent 72%);
+}
+
+.idol-page[data-world='saki'] .idol-dossier__pull {
+  border-left-color: #e21b23;
+}
+
+.idol-page[data-world='saki'] .idol-frames {
+  background: #0a0a0a;
+}
+
+.idol-page[data-world='saki'] .idol-frames__grid {
+  background-color: #0d0d0d;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(226 27 35 / 0.24) 0 1px,
+    transparent 1px 9.09%
+  );
+  border-color: rgb(226 27 35 / 0.42);
+}
+
+.idol-page[data-world='saki'] .idol-frames__frame {
+  border-color: rgb(226 27 35 / 0.5);
+}
+
+.idol-page[data-world='saki'] .idol-frames__frame:nth-child(6) {
+  border-color: #e21b23;
+  border-width: 2px;
+}
+
+.idol-page[data-world='saki'] .idol-frames__no {
+  background: #e21b23;
+}
+
+/* 02 Temari Tsukimura / moon broadcast */
+
+.idol-page[data-world='temari'] {
+  --dossier-crop: 50% 3%;
+  --quote-crop: 50% 30%;
+  --wf1: 5 / 9 / 7 / 13;
+  --wf2: 1 / 6 / 5 / 13;
+  --wf3: 1 / 1 / 3 / 6;
+  --wf4: 3 / 1 / 5 / 6;
+  --wf5: 5 / 1 / 7 / 5;
+  --wf6: 5 / 5 / 7 / 9;
+  --fc1: 50% 40%;
+  --fc2: 50% 50%;
+  --fc3: 50% 42%;
+  --fc4: 50% 48%;
+  --fc5: 50% 44%;
+  --fc6: 50% 52%;
 }
 
 .idol-page[data-world='temari'] .idol-overture::before {
@@ -1136,6 +1323,65 @@
   text-shadow: 3px 0 rgb(255 0 140 / 0.5), -3px 0 rgb(0 229 255 / 0.5);
 }
 
+.idol-page[data-world='temari'] .idol-dossier__name {
+  text-shadow: 3px 0 rgb(255 0 140 / 0.36), -3px 0 rgb(0 229 255 / 0.36);
+}
+
+.idol-page[data-world='temari'] .idol-frames {
+  background: #070a30;
+}
+
+.idol-page[data-world='temari'] .idol-frames__grid {
+  background:
+    radial-gradient(circle at 82% 16%, rgb(223 248 255 / 0.22), transparent 24%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(0 229 255 / 0.08) 3px 4px),
+    #0b1140;
+  border-color: rgb(0 229 255 / 0.34);
+}
+
+.idol-page[data-world='temari'] .idol-frames__frame {
+  border-color: rgb(0 229 255 / 0.42);
+}
+
+.idol-page[data-world='temari'] .idol-frames__frame:nth-child(2) {
+  box-shadow: 0 0 0 1px rgb(0 229 255 / 0.28);
+}
+
+.idol-page[data-world='temari'] .idol-frames__no {
+  background: #00e5ff;
+  color: #0a0a2a;
+}
+
+.idol-page[data-world='temari'] .idol-quote {
+  background: #0a0a2a;
+}
+
+/* 03 Kotone Fujita / sticker diary */
+
+.idol-page[data-world='kotone'] {
+  --dossier-tilt: 1.6deg;
+  --dossier-crop: 50% 10%;
+  --quote-crop: 50% 36%;
+  --wf1: 1 / 5 / 3 / 9;
+  --wf2: 1 / 9 / 3 / 13;
+  --wf3: 3 / 1 / 7 / 8;
+  --wf4: 3 / 8 / 5 / 13;
+  --wf5: 5 / 8 / 7 / 13;
+  --wf6: 1 / 1 / 3 / 5;
+  --fr1: -1.6deg;
+  --fr2: 1.8deg;
+  --fr3: -1.2deg;
+  --fr4: 2deg;
+  --fr5: -1.9deg;
+  --fr6: 1.4deg;
+  --fc1: 50% 34%;
+  --fc2: 48% 40%;
+  --fc3: 52% 42%;
+  --fc4: 50% 46%;
+  --fc5: 50% 40%;
+  --fc6: 50% 44%;
+}
+
 .idol-page[data-world='kotone'] .idol-overture::before {
   background:
     radial-gradient(circle at 18% 26%, rgb(255 158 196 / 0.44), transparent 18%),
@@ -1149,12 +1395,58 @@
   box-shadow: 12px 12px 0 rgb(43 41 38 / 0.18);
 }
 
-.idol-page[data-world='kotone'] .idol-profile__portrait img {
-  transform: rotate(1.2deg);
+.idol-page[data-world='kotone'] .idol-dossier {
+  background-image: radial-gradient(circle at 14px 14px, rgb(43 41 38 / 0.08) 2px, transparent 2px);
+  background-size: 28px 28px;
+}
+
+.idol-page[data-world='kotone'] .idol-dossier__portrait img {
+  border: 6px solid #fff;
+  box-shadow: 8px 9px 0 rgb(43 41 38 / 0.16);
+}
+
+.idol-page[data-world='kotone'] .idol-frames {
+  background: #ffd7e6;
+}
+
+.idol-page[data-world='kotone'] .idol-frames__grid {
+  background-color: rgb(255 255 255 / 0.42);
+  background-image: radial-gradient(circle at 10px 10px, rgb(43 41 38 / 0.07) 1.5px, transparent 2px);
+  background-size: 22px 22px;
+  border: 2px solid #2b2926;
+}
+
+.idol-page[data-world='kotone'] .idol-frames__frame {
+  border: 4px solid #fff;
+  box-shadow: 4px 5px 0 rgb(43 41 38 / 0.2);
+}
+
+.idol-page[data-world='kotone'] .idol-frames__no {
+  background: #ff9ec4;
+  color: #2b2926;
 }
 
 .idol-page[data-world='kotone'] .idol-loop__frame {
   transform: rotate(1.2deg);
+}
+
+/* 04 Lilja Katsuragi / sky window */
+
+.idol-page[data-world='lilja'] {
+  --dossier-crop: 50% 4%;
+  --quote-crop: 50% 32%;
+  --wf1: 1 / 1 / 3 / 5;
+  --wf2: 1 / 5 / 3 / 9;
+  --wf3: 1 / 9 / 3 / 13;
+  --wf4: 3 / 6 / 7 / 13;
+  --wf5: 3 / 1 / 5 / 6;
+  --wf6: 5 / 1 / 7 / 6;
+  --fc1: 50% 34%;
+  --fc2: 48% 38%;
+  --fc3: 52% 40%;
+  --fc4: 46% 44%;
+  --fc5: 54% 46%;
+  --fc6: 50% 42%;
 }
 
 .idol-page[data-world='lilja'] .idol-overture::before {
@@ -1168,9 +1460,49 @@
   border-color: rgb(43 93 138 / 0.42);
 }
 
-.idol-page[data-world='lilja'] .idol-profile__portrait img,
-.idol-page[data-world='lilja'] .idol-fragment__frame img {
+.idol-page[data-world='lilja'] .idol-dossier__portrait img {
   filter: saturate(0.8) brightness(1.06);
+}
+
+.idol-page[data-world='lilja'] .idol-frames {
+  background: #eaf6ff;
+}
+
+.idol-page[data-world='lilja'] .idol-frames__grid {
+  background:
+    linear-gradient(90deg, transparent 0 24.6%, rgb(43 93 138 / 0.14) 24.6% 25%, transparent 25% 49.6%, rgb(43 93 138 / 0.14) 49.6% 50%, transparent 50% 74.6%, rgb(43 93 138 / 0.14) 74.6% 75%, transparent 75%),
+    #f6fbff;
+  border-color: rgb(43 93 138 / 0.28);
+}
+
+.idol-page[data-world='lilja'] .idol-frames__frame {
+  border: 6px solid #fff;
+  box-shadow: 0 6px 0 rgb(43 93 138 / 0.1);
+}
+
+.idol-page[data-world='lilja'] .idol-frames__no {
+  background: #2b5d8a;
+}
+
+/* 05 Sumika Shiun / poolside film */
+
+.idol-page[data-world='sumika'] {
+  --dossier-tilt: 0.9deg;
+  --dossier-crop: 50% 8%;
+  --quote-crop: 50% 40%;
+  --quote-veil: #0b4a5e;
+  --wf1: 3 / 8 / 5 / 13;
+  --wf2: 5 / 1 / 7 / 5;
+  --wf3: 5 / 5 / 7 / 9;
+  --wf4: 5 / 9 / 7 / 13;
+  --wf5: 1 / 1 / 5 / 8;
+  --wf6: 1 / 8 / 3 / 13;
+  --fc1: 50% 40%;
+  --fc2: 50% 50%;
+  --fc3: 50% 36%;
+  --fc4: 50% 44%;
+  --fc5: 46% 48%;
+  --fc6: 54% 46%;
 }
 
 .idol-page[data-world='sumika'] .idol-overture::before {
@@ -1180,6 +1512,43 @@
     linear-gradient(90deg, transparent 38%, rgb(46 168 230 / 0.28) 64%, rgb(11 74 94 / 0.86));
 }
 
+.idol-page[data-world='sumika'] .idol-dossier,
+.idol-page[data-world='sumika'] .idol-loop {
+  background: #0b4a5e;
+}
+
+.idol-page[data-world='sumika'] .idol-overture__plate {
+  background: #0b4a5e;
+}
+
+.idol-page[data-world='sumika'] .idol-dossier__portrait img {
+  border-radius: 4px 4px 60px 4px;
+}
+
+.idol-page[data-world='sumika'] .idol-frames {
+  background: #0b4a5e;
+}
+
+.idol-page[data-world='sumika'] .idol-frames__grid {
+  background:
+    repeating-radial-gradient(circle at 30% 80%, transparent 0 26px, rgb(159 232 255 / 0.13) 27px 28px),
+    #0e5468;
+  border-color: rgb(159 232 255 / 0.34);
+}
+
+.idol-page[data-world='sumika'] .idol-frames__frame {
+  border-color: rgb(159 232 255 / 0.42);
+}
+
+.idol-page[data-world='sumika'] .idol-frames__frame:nth-child(1) {
+  border-radius: 0 0 64px 0;
+}
+
+.idol-page[data-world='sumika'] .idol-frames__no {
+  background: #ffe45e;
+  color: #0b4a5e;
+}
+
 .idol-page[data-world='sumika'] .idol-loop__frame {
   border-radius: 50%;
   overflow: hidden;
@@ -1187,6 +1556,30 @@
 
 .idol-page[data-world='sumika'] .idol-loop__frame figcaption {
   display: none;
+}
+
+.idol-page[data-world='sumika'] .idol-quote {
+  background: #0b4a5e;
+}
+
+/* 06 China Kuramoto / storybook forest */
+
+.idol-page[data-world='china'] {
+  --dossier-tilt: -1deg;
+  --dossier-crop: 50% 6%;
+  --quote-crop: 50% 38%;
+  --wf1: 1 / 1 / 3 / 6;
+  --wf2: 3 / 1 / 5 / 6;
+  --wf3: 5 / 1 / 7 / 5;
+  --wf4: 5 / 5 / 7 / 9;
+  --wf5: 5 / 9 / 7 / 13;
+  --wf6: 1 / 6 / 5 / 13;
+  --fc1: 50% 40%;
+  --fc2: 50% 36%;
+  --fc3: 50% 44%;
+  --fc4: 50% 48%;
+  --fc5: 46% 44%;
+  --fc6: 54% 46%;
 }
 
 .idol-page[data-world='china'] .idol-overture::before {
@@ -1200,9 +1593,60 @@
   border: 3px double rgb(212 168 58 / 0.72);
 }
 
-.idol-page[data-world='china'] .idol-profile__title,
-.idol-page[data-world='china'] .idol-fragment__title {
+.idol-page[data-world='china'] .idol-dossier__name {
   letter-spacing: 0.02em;
+}
+
+.idol-page[data-world='china'] .idol-dossier__portrait img {
+  border: 3px double rgb(212 168 58 / 0.72);
+}
+
+.idol-page[data-world='china'] .idol-frames {
+  background: #123a26;
+}
+
+.idol-page[data-world='china'] .idol-frames__grid {
+  background:
+    radial-gradient(circle at 12% 18%, rgb(143 191 106 / 0.2), transparent 22%),
+    radial-gradient(circle at 86% 76%, rgb(212 168 58 / 0.16), transparent 26%),
+    #143f29;
+  border: 3px double rgb(212 168 58 / 0.6);
+}
+
+.idol-page[data-world='china'] .idol-frames__frame {
+  border: 3px double rgb(212 168 58 / 0.62);
+  border-radius: 2px;
+}
+
+.idol-page[data-world='china'] .idol-frames__no {
+  background: #d4a83a;
+  color: #143f29;
+}
+
+/* 07 Hiro Shinosawa / watercolour archive */
+
+.idol-page[data-world='hiro'] {
+  --dossier-tilt: -0.6deg;
+  --dossier-crop: 50% 5%;
+  --quote-crop: 50% 36%;
+  --wf1: 3 / 1 / 7 / 8;
+  --wf2: 1 / 1 / 3 / 5;
+  --wf3: 3 / 8 / 5 / 13;
+  --wf4: 1 / 5 / 3 / 9;
+  --wf5: 5 / 8 / 7 / 13;
+  --wf6: 1 / 9 / 3 / 13;
+  --fr1: -0.5deg;
+  --fr2: 0.6deg;
+  --fr3: -0.4deg;
+  --fr4: 0.8deg;
+  --fr5: -0.7deg;
+  --fr6: 0.3deg;
+  --fc1: 50% 40%;
+  --fc2: 50% 34%;
+  --fc3: 50% 38%;
+  --fc4: 48% 46%;
+  --fc5: 52% 44%;
+  --fc6: 50% 42%;
 }
 
 .idol-page[data-world='hiro'] .idol-overture::before {
@@ -1214,6 +1658,60 @@
 
 .idol-page[data-world='hiro'] .idol-overture__plate {
   background: rgb(251 247 238 / 0.94);
+}
+
+.idol-page[data-world='hiro'] .idol-dossier {
+  background-image:
+    radial-gradient(circle at 14% 22%, rgb(242 167 195 / 0.2), transparent 26%),
+    radial-gradient(circle at 84% 76%, rgb(158 216 168 / 0.18), transparent 28%);
+}
+
+.idol-page[data-world='hiro'] .idol-frames {
+  background: #fbf7ee;
+}
+
+.idol-page[data-world='hiro'] .idol-frames__grid {
+  background:
+    radial-gradient(circle at 16% 18%, rgb(242 167 195 / 0.2), transparent 30%),
+    radial-gradient(circle at 84% 82%, rgb(158 216 168 / 0.18), transparent 30%),
+    #fdfaf2;
+  border-color: rgb(43 41 38 / 0.24);
+}
+
+.idol-page[data-world='hiro'] .idol-frames__frame {
+  border-color: rgb(43 41 38 / 0.28);
+  box-shadow: 0 10px 24px rgb(43 41 38 / 0.08);
+}
+
+.idol-page[data-world='hiro'] .idol-frames__no {
+  background: rgb(251 247 238 / 0.9);
+  color: #2b2926;
+}
+
+/* 08 Ume Hanami / comic lunchbox */
+
+.idol-page[data-world='ume'] {
+  --dossier-tilt: 1.4deg;
+  --dossier-crop: 50% 10%;
+  --quote-crop: 50% 42%;
+  --wf1: 1 / 1 / 3 / 5;
+  --wf2: 3 / 6 / 7 / 13;
+  --wf3: 1 / 5 / 3 / 9;
+  --wf4: 3 / 1 / 5 / 6;
+  --wf5: 1 / 9 / 3 / 13;
+  --wf6: 5 / 1 / 7 / 6;
+  --fr1: 1.4deg;
+  --fr2: -1.7deg;
+  --fr3: 1.2deg;
+  --fr4: -2deg;
+  --fr5: 1.8deg;
+  --fr6: -1.3deg;
+  --fc1: 50% 34%;
+  --fc2: 48% 42%;
+  --fc3: 52% 40%;
+  --fc4: 50% 48%;
+  --fc5: 50% 42%;
+  --fc6: 50% 46%;
 }
 
 .idol-page[data-world='ume'] .idol-overture::before {
@@ -1228,8 +1726,55 @@
   transform: rotate(-1.6deg);
 }
 
+.idol-page[data-world='ume'] .idol-dossier__portrait img {
+  border: 4px solid #2b2926;
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 7px 8px 0 rgb(127 191 95 / 0.5);
+}
+
+.idol-page[data-world='ume'] .idol-frames {
+  background: #ffd9c0;
+}
+
+.idol-page[data-world='ume'] .idol-frames__grid {
+  background-color: #ffe3d1;
+  background-image: radial-gradient(circle at 8px 8px, rgb(43 41 38 / 0.12) 2px, transparent 2.4px);
+  background-size: 18px 18px;
+  border: 2px solid #2b2926;
+}
+
+.idol-page[data-world='ume'] .idol-frames__frame {
+  border: 3px solid #2b2926;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 rgb(43 41 38 / 0.85);
+}
+
+.idol-page[data-world='ume'] .idol-frames__no {
+  background: #ff8f6b;
+  color: #2b2926;
+}
+
 .idol-page[data-world='ume'] .idol-loop__frame {
   transform: rotate(1deg);
+}
+
+/* 09 Misuzu Hataya / ice observatory */
+
+.idol-page[data-world='misuzu'] {
+  --dossier-crop: 50% 4%;
+  --quote-crop: 50% 34%;
+  --wf1: 3 / 8 / 5 / 13;
+  --wf2: 5 / 9 / 7 / 13;
+  --wf3: 1 / 1 / 5 / 8;
+  --wf4: 5 / 1 / 7 / 5;
+  --wf5: 1 / 8 / 3 / 13;
+  --wf6: 5 / 5 / 7 / 9;
+  --fc1: 50% 36%;
+  --fc2: 50% 48%;
+  --fc3: 50% 40%;
+  --fc4: 48% 44%;
+  --fc5: 52% 46%;
+  --fc6: 50% 44%;
 }
 
 .idol-page[data-world='misuzu'] .idol-overture::before {
@@ -1239,9 +1784,55 @@
     linear-gradient(90deg, transparent 36%, rgb(26 58 92 / 0.42) 64%, rgb(26 58 92 / 0.9));
 }
 
+.idol-page[data-world='misuzu'] .idol-dossier__portrait img {
+  border-radius: 50% 50% 2px 2px;
+}
+
+.idol-page[data-world='misuzu'] .idol-frames {
+  background: #eaf9ff;
+}
+
+.idol-page[data-world='misuzu'] .idol-frames__grid {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 30px, rgb(26 58 92 / 0.08) 31px 32px),
+    #f3fcff;
+  border-color: rgb(26 58 92 / 0.24);
+}
+
+.idol-page[data-world='misuzu'] .idol-frames__frame {
+  border-color: rgb(26 58 92 / 0.3);
+}
+
+.idol-page[data-world='misuzu'] .idol-frames__frame:nth-child(2) {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+}
+
+.idol-page[data-world='misuzu'] .idol-frames__no {
+  background: #1a3a5c;
+}
+
 .idol-page[data-world='misuzu'] .idol-loop__frame {
   border-radius: 50%;
   overflow: hidden;
+}
+
+/* 10 Kanae Hiwatari / maid letter */
+
+.idol-page[data-world='kanae'] {
+  --dossier-crop: 50% 5%;
+  --quote-crop: 50% 40%;
+  --wf1: 5 / 5 / 7 / 9;
+  --wf2: 3 / 1 / 5 / 6;
+  --wf3: 5 / 9 / 7 / 13;
+  --wf4: 1 / 6 / 5 / 13;
+  --wf5: 5 / 1 / 7 / 5;
+  --wf6: 1 / 1 / 3 / 6;
+  --fc1: 50% 38%;
+  --fc2: 50% 34%;
+  --fc3: 50% 38%;
+  --fc4: 50% 42%;
+  --fc5: 50% 48%;
+  --fc6: 50% 44%;
 }
 
 .idol-page[data-world='kanae'] .idol-overture::before {
@@ -1251,12 +1842,66 @@
 }
 
 .idol-page[data-world='kanae'] .idol-overture__plate {
+  --ink: #1c2c24;
   border: 3px double rgb(212 168 58 / 0.8);
   background: rgb(255 248 239 / 0.94);
 }
 
-.idol-page[data-world='kanae'] .idol-profile__portrait img {
+.idol-page[data-world='kanae'] .idol-dossier__name {
+  font-family: var(--font-mincho);
+  letter-spacing: 0.03em;
+}
+
+.idol-page[data-world='kanae'] .idol-dossier__portrait img {
   filter: sepia(0.12) contrast(1.02);
+  border: 3px double rgb(212 168 58 / 0.72);
+}
+
+.idol-page[data-world='kanae'] .idol-frames {
+  background: #0d4a38;
+}
+
+.idol-page[data-world='kanae'] .idol-frames__grid {
+  background:
+    linear-gradient(135deg, rgb(255 248 239 / 0.06), transparent 52%),
+    #105340;
+  border: 3px double rgb(212 168 58 / 0.6);
+}
+
+.idol-page[data-world='kanae'] .idol-frames__frame {
+  border: 1px solid rgb(212 168 58 / 0.62);
+  outline: 1px dashed rgb(212 168 58 / 0.42);
+  outline-offset: -6px;
+}
+
+.idol-page[data-world='kanae'] .idol-frames__no {
+  background: #d4a83a;
+  color: #0d4a38;
+}
+
+/* 11 Mao Arimura / backstage mirror */
+
+.idol-page[data-world='mao'] {
+  --dossier-crop: 50% 3%;
+  --quote-crop: 50% 34%;
+  --wf1: 3 / 8 / 5 / 13;
+  --wf2: 1 / 5 / 3 / 9;
+  --wf3: 5 / 8 / 7 / 13;
+  --wf4: 1 / 9 / 3 / 13;
+  --wf5: 3 / 1 / 7 / 8;
+  --wf6: 1 / 1 / 3 / 5;
+  --fr1: -0.5deg;
+  --fr2: 0.6deg;
+  --fr3: -0.4deg;
+  --fr4: 0.5deg;
+  --fr5: -0.3deg;
+  --fr6: 0.4deg;
+  --fc1: 50% 38%;
+  --fc2: 50% 42%;
+  --fc3: 50% 34%;
+  --fc4: 50% 40%;
+  --fc5: 50% 44%;
+  --fc6: 50% 42%;
 }
 
 .idol-page[data-world='mao'] .idol-overture::before {
@@ -1265,8 +1910,7 @@
     linear-gradient(90deg, transparent 32%, rgb(42 34 48 / 0.78) 68%, rgb(42 34 48 / 0.96));
 }
 
-.idol-page[data-world='mao'] .idol-overture__song,
-.idol-page[data-world='mao'] .idol-fragment__title {
+.idol-page[data-world='mao'] .idol-overture__song {
   writing-mode: vertical-rl;
   text-orientation: mixed;
   max-height: 76svh;
@@ -1274,6 +1918,69 @@
 
 .idol-page[data-world='mao'] .idol-overture__plate {
   justify-self: end;
+}
+
+.idol-page[data-world='mao'] .idol-dossier__portrait::before {
+  background:
+    linear-gradient(135deg, rgb(245 233 216 / 0.5), transparent 58%),
+    linear-gradient(315deg, rgb(201 79 109 / 0.42), transparent 62%);
+}
+
+.idol-page[data-world='mao'] .idol-dossier__portrait img {
+  box-shadow: 0 0 0 1px rgb(201 79 109 / 0.5), 14px 16px 0 rgb(42 34 48 / 0.36);
+}
+
+.idol-page[data-world='mao'] .idol-frames {
+  background: #1d1622;
+}
+
+.idol-page[data-world='mao'] .idol-frames__grid {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11.8%, rgb(201 79 109 / 0.12) 11.8% 12.2%, transparent 12.2% 24%),
+    #241b2a;
+  border-color: rgb(201 79 109 / 0.4);
+}
+
+.idol-page[data-world='mao'] .idol-frames__frame {
+  border-color: rgb(201 79 109 / 0.46);
+}
+
+.idol-page[data-world='mao'] .idol-frames__frame:nth-child(1) {
+  border-top: 4px solid #c94f6d;
+}
+
+.idol-page[data-world='mao'] .idol-frames__no {
+  background: #c94f6d;
+}
+
+.idol-page[data-world='mao'] .idol-quote {
+  background: #241b2a;
+}
+
+/* 12 Rinami Himesaki / night call */
+
+.idol-page[data-world='rinami'] {
+  --dossier-tilt: -1deg;
+  --dossier-crop: 50% 6%;
+  --quote-crop: 50% 36%;
+  --wf1: 1 / 1 / 3 / 5;
+  --wf2: 3 / 1 / 5 / 6;
+  --wf3: 1 / 5 / 3 / 9;
+  --wf4: 5 / 1 / 7 / 6;
+  --wf5: 1 / 9 / 3 / 13;
+  --wf6: 3 / 6 / 7 / 13;
+  --fr1: -0.8deg;
+  --fr2: 1deg;
+  --fr3: -1deg;
+  --fr4: 0.8deg;
+  --fr5: -0.6deg;
+  --fr6: 0.5deg;
+  --fc1: 50% 38%;
+  --fc2: 50% 46%;
+  --fc3: 50% 40%;
+  --fc4: 50% 44%;
+  --fc5: 50% 42%;
+  --fc6: 50% 48%;
 }
 
 .idol-page[data-world='rinami'] .idol-overture::before {
@@ -1287,9 +1994,54 @@
   text-shadow: 0 0 22px rgb(255 143 196 / 0.6);
 }
 
+.idol-page[data-world='rinami'] .idol-dossier__portrait img {
+  border-color: rgb(255 143 196 / 0.6);
+}
+
+.idol-page[data-world='rinami'] .idol-frames {
+  background: #1a0620;
+}
+
+.idol-page[data-world='rinami'] .idol-frames__grid {
+  background:
+    radial-gradient(circle at 82% 18%, rgb(255 143 196 / 0.2), transparent 22%),
+    repeating-linear-gradient(90deg, transparent 0 40px, rgb(123 77 255 / 0.14) 41px 42px),
+    #210829;
+  border-color: rgb(255 143 196 / 0.36);
+}
+
+.idol-page[data-world='rinami'] .idol-frames__frame {
+  border-color: rgb(255 143 196 / 0.48);
+  box-shadow: 0 0 18px rgb(212 20 122 / 0.24);
+}
+
+.idol-page[data-world='rinami'] .idol-frames__no {
+  background: #ff8fc4;
+  color: #2a0a2e;
+}
+
 .idol-page[data-world='rinami'] .idol-loop__frame {
   border-color: rgb(255 143 196 / 0.72);
-  box-shadow: 0 0 48px rgb(212 20 122 / 0.34);
+  box-shadow: 0 0 44px rgb(212 20 122 / 0.3);
+}
+
+/* 13 Sena Juo / constellation council */
+
+.idol-page[data-world='sena'] {
+  --dossier-crop: 50% 3%;
+  --quote-crop: 50% 30%;
+  --wf1: 5 / 9 / 7 / 13;
+  --wf2: 1 / 1 / 5 / 8;
+  --wf3: 5 / 1 / 7 / 5;
+  --wf4: 1 / 8 / 3 / 13;
+  --wf5: 5 / 5 / 7 / 9;
+  --wf6: 3 / 8 / 5 / 13;
+  --fc1: 50% 38%;
+  --fc2: 50% 42%;
+  --fc3: 50% 38%;
+  --fc4: 50% 46%;
+  --fc5: 48% 44%;
+  --fc6: 52% 46%;
 }
 
 .idol-page[data-world='sena'] .idol-overture::before {
@@ -1304,6 +2056,54 @@
   border: 2px solid rgb(212 168 58 / 0.7);
 }
 
+.idol-page[data-world='sena'] .idol-dossier__portrait img {
+  border: 2px solid rgb(212 168 58 / 0.66);
+}
+
+.idol-page[data-world='sena'] .idol-frames {
+  background: #080c26;
+}
+
+.idol-page[data-world='sena'] .idol-frames__grid {
+  background:
+    radial-gradient(circle at 14% 24%, rgb(212 168 58 / 0.5) 1px, transparent 2px) 0 0 / 54px 54px,
+    radial-gradient(circle at 78% 76%, rgb(212 168 58 / 0.18), transparent 26%),
+    #0a0f2e;
+  border: 1px solid rgb(212 168 58 / 0.44);
+}
+
+.idol-page[data-world='sena'] .idol-frames__frame {
+  border-color: rgb(212 168 58 / 0.5);
+}
+
+.idol-page[data-world='sena'] .idol-frames__no {
+  background: #d4a83a;
+  color: #0b1030;
+}
+
+.idol-page[data-world='sena'] .idol-quote {
+  background: #0b1030;
+}
+
+/* 14 Tsubame Amaya / ink stage */
+
+.idol-page[data-world='tsubame'] {
+  --dossier-crop: 50% 6%;
+  --quote-crop: 50% 44%;
+  --wf1: 3 / 1 / 5 / 6;
+  --wf2: 5 / 9 / 7 / 13;
+  --wf3: 1 / 6 / 5 / 13;
+  --wf4: 5 / 1 / 7 / 5;
+  --wf5: 1 / 1 / 3 / 6;
+  --wf6: 5 / 5 / 7 / 9;
+  --fc1: 50% 40%;
+  --fc2: 50% 36%;
+  --fc3: 50% 40%;
+  --fc4: 48% 44%;
+  --fc5: 52% 42%;
+  --fc6: 50% 46%;
+}
+
 .idol-page[data-world='tsubame'] .idol-overture::before {
   background:
     radial-gradient(circle at 72% 38%, transparent 0 82px, rgb(200 16 46 / 0.24) 84px 86px, transparent 88px),
@@ -1316,9 +2116,40 @@
   letter-spacing: 0.04em;
 }
 
-.idol-page[data-world='tsubame'] .idol-profile__portrait img,
-.idol-page[data-world='tsubame'] .idol-fragment__frame img {
+.idol-page[data-world='tsubame'] .idol-dossier__portrait img {
   filter: grayscale(1) contrast(1.16);
+  border-color: rgb(200 16 46 / 0.5);
+}
+
+.idol-page[data-world='tsubame'] .idol-frames {
+  background: #080808;
+}
+
+.idol-page[data-world='tsubame'] .idol-frames__grid {
+  background:
+    repeating-linear-gradient(105deg, transparent 0 44px, rgb(242 242 239 / 0.05) 45px 46px),
+    #0b0b0b;
+  border-color: rgb(200 16 46 / 0.36);
+}
+
+.idol-page[data-world='tsubame'] .idol-frames__frame {
+  border-color: rgb(242 242 239 / 0.28);
+}
+
+.idol-page[data-world='tsubame'] .idol-frames__frame:nth-child(1) {
+  border: 2px solid rgb(200 16 46 / 0.72);
+}
+
+.idol-page[data-world='tsubame'] .idol-frames__frame img {
+  filter: grayscale(1) contrast(1.14);
+}
+
+.idol-page[data-world='tsubame'] .idol-frames__no {
+  background: #c8102e;
+}
+
+.idol-page[data-world='tsubame'] .idol-quote__bg img {
+  filter: grayscale(1) contrast(1.1);
 }
 
 /* ---------- responsive ---------- */
@@ -1332,10 +2163,6 @@
   .idol-hero__portrait {
     width: min(100%, 460px);
     justify-self: end;
-  }
-
-  .idol-sheet__grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .idol-overture {
@@ -1359,36 +2186,39 @@
     margin: -8vw var(--margin) clamp(30px, 6vw, 54px);
   }
 
-  .idol-profile {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  .idol-dossier__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      'head head head head head head'
+      'portrait portrait portrait portrait portrait portrait'
+      'pull pull pull pull pull pull'
+      'facts facts facts facts facts facts';
+    gap: clamp(24px, 4vw, 40px) 0;
   }
 
-  .idol-profile__side {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0 28px;
+  .idol-dossier__portrait {
+    width: min(74%, 440px);
   }
 
-  .idol-profile__stamp {
-    flex: 1 1 160px;
+  .idol-dossier__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .idol-loop {
+  .idol-frames__grid {
+    grid-auto-rows: clamp(36px, 6vw, 60px);
+  }
+
+  .idol-loop__grid {
     grid-template-columns: minmax(0, 1fr);
-    min-height: auto;
+    gap: clamp(26px, 5vw, 48px);
   }
 
   .idol-loop__copy {
     max-width: 64ch;
   }
 
-  .idol-fragment {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .idol-fragment__frame {
-    min-height: 58svh;
+  .idol-quote {
+    min-height: auto;
   }
 }
 
@@ -1406,26 +2236,6 @@
     justify-self: stretch;
   }
 
-  .idol-sheet__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-  }
-
-  .idol-film__meta {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .idol-film__still--b {
-    width: 100%;
-    margin-inline-start: 0;
-    transform: none;
-  }
-
-  .idol-film__loop {
-    width: 100%;
-  }
-
   .idol-overture__frame {
     height: 54svh;
     min-height: 300px;
@@ -1440,26 +2250,81 @@
     font-size: clamp(2.4rem, 10vw, 4.4rem);
   }
 
-  .idol-profile {
-    grid-template-columns: minmax(0, 1fr);
+  .idol-dossier {
     padding-block: clamp(60px, 12vw, 96px);
   }
 
-  .idol-profile__portrait {
-    width: min(72%, 360px);
+  .idol-dossier__name {
+    font-size: clamp(2.2rem, 10vw, 4.2rem);
   }
 
-  .idol-profile__copy {
-    margin-top: 8px;
+  .idol-dossier__portrait {
+    width: min(78%, 360px);
   }
 
-  .idol-profile__row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
+  .idol-dossier__pull p:first-child {
+    font-size: clamp(1.1rem, 4.6vw, 1.5rem);
   }
 
-  .idol-profile__side {
-    flex-direction: column;
+  .idol-dossier__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(12px, 3vw, 20px);
+  }
+
+  .idol-frames__head {
+    align-items: flex-start;
+  }
+
+  .idol-frames__note {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .idol-frames__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .idol-frames__frame:nth-child(n) {
+    grid-area: auto;
+    transform: none;
+  }
+
+  .idol-frames__frame:nth-child(1) {
+    grid-column: 1 / 7;
+    aspect-ratio: 16 / 10;
+  }
+
+  .idol-frames__frame:nth-child(2) {
+    grid-column: 1 / 4;
+    aspect-ratio: 4 / 5;
+  }
+
+  .idol-frames__frame:nth-child(3) {
+    grid-column: 4 / 7;
+    aspect-ratio: 4 / 5;
+  }
+
+  .idol-frames__frame:nth-child(4) {
+    grid-column: 1 / 3;
+    aspect-ratio: 3 / 4;
+  }
+
+  .idol-frames__frame:nth-child(5) {
+    grid-column: 3 / 5;
+    aspect-ratio: 3 / 4;
+  }
+
+  .idol-frames__frame:nth-child(6) {
+    grid-column: 5 / 7;
+    aspect-ratio: 3 / 4;
+  }
+
+  .idol-frames__frame:hover img,
+  .idol-frames__frame:focus-within img {
+    transform: none;
   }
 
   .idol-loop {
@@ -1470,20 +2335,22 @@
     font-size: 38vw;
   }
 
-  .idol-fragment__frame {
-    min-height: 48svh;
+  .idol-quote {
+    padding-block: clamp(60px, 12vw, 100px);
   }
 
-  .idol-fragment__copy {
-    padding: clamp(24px, 7vw, 44px) var(--margin);
+  .idol-quote__jp {
+    max-width: none;
+    font-size: clamp(1.6rem, 7vw, 2.6rem);
   }
 
-  .idol-page[data-world='mao'] .idol-overture__song,
-  .idol-page[data-world='mao'] .idol-fragment__title {
-    writing-mode: horizontal-tb;
-    max-height: none;
+  .idol-quote--short .idol-quote__jp {
+    font-size: clamp(1.6rem, 7.2vw, 2.8rem);
   }
 
+  .idol-quote--long .idol-quote__jp {
+    font-size: clamp(1.24rem, 5.2vw, 1.9rem);
+  }
   .idol-neighbours__grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1491,6 +2358,11 @@
   .idol-neighbours__link--next {
     align-items: flex-start;
     text-align: left;
+  }
+
+  .idol-page[data-world='mao'] .idol-overture__song {
+    writing-mode: horizontal-tb;
+    max-height: none;
   }
 }
 
@@ -1503,18 +2375,32 @@
     font-size: clamp(2.1rem, 12vw, 3.6rem);
   }
 
-  .idol-profile__title,
-  .idol-loop__title,
-  .idol-fragment__title {
-    font-size: clamp(2.1rem, 12vw, 3.6rem);
+  .idol-dossier__name {
+    font-size: clamp(2rem, 11vw, 3.4rem);
   }
 
-  .idol-profile__ghost {
+  .idol-dossier__ghost {
     font-size: 58vw;
+  }
+
+  .idol-dossier__portrait {
+    width: min(84%, 320px);
+  }
+
+  .idol-dossier__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .idol-loop__title {
+    font-size: clamp(2.1rem, 12vw, 3.6rem);
   }
 
   .idol-loop__ghost {
     font-size: 46vw;
+  }
+
+  .idol-quote__jp {
+    font-size: clamp(1.45rem, 6.6vw, 2.2rem);
   }
 }
 
@@ -1532,6 +2418,12 @@
   }
 
   .idol-hero__romaji {
+    opacity: 1;
+    transform: none;
+  }
+
+  .idol-frames__frame:hover img,
+  .idol-frames__frame:focus-within img {
     transform: none;
   }
 
@@ -1540,5 +2432,656 @@
   .idol-neighbours__link--next:hover .idol-neighbours__name-jp,
   .idol-neighbours__link--next:focus-visible .idol-neighbours__name-jp {
     transform: none;
+  }
+}
+
+/* ---------- layout signatures (desktop only) ---------- */
+
+@media (min-width: 981px) {
+  .idol-page .idol-hero__stage {
+    align-items: end;
+  }
+
+  .idol-page .idol-dossier__grid,
+  .idol-page .idol-loop__grid {
+    align-items: start;
+  }
+
+  .idol-page--saki .idol-hero__stage {
+    grid-template-columns: 1.24fr 0.76fr;
+  }
+  .idol-page--saki .idol-hero__portrait {
+    order: 0;
+    transform: rotate(-1deg);
+  }
+  .idol-page--saki .idol-dossier__grid {
+    grid-template-columns: 0.82fr 1.18fr 0.72fr;
+    grid-template-areas:
+      'head head portrait'
+      'facts facts portrait'
+      'pull pull pull';
+  }
+  .idol-page--saki .idol-loop__grid {
+    grid-template-columns: 1.45fr 0.55fr;
+  }
+  .idol-page--saki .idol-loop__frame {
+    order: 0;
+    transform: rotate(-0.8deg);
+  }
+  .idol-page--saki .idol-quote__inner {
+    max-width: 52%;
+    margin-left: 0;
+    text-align: left;
+  }
+  .idol-page--saki .idol-frames__grid {
+    grid-auto-rows: clamp(70px, 7vw, 118px);
+  }
+
+  .idol-page--temari .idol-hero__stage {
+    grid-template-columns: 0.78fr 1.22fr;
+  }
+  .idol-page--temari .idol-hero__portrait {
+    order: -1;
+    transform: rotate(2deg);
+  }
+  .idol-page--temari .idol-dossier__grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    grid-template-areas:
+      'portrait head'
+      'portrait pull'
+      'facts facts';
+  }
+  .idol-page--temari .idol-loop__grid {
+    grid-template-columns: 0.68fr 1.32fr;
+  }
+  .idol-page--temari .idol-loop__frame {
+    order: 2;
+    transform: rotate(1.2deg);
+  }
+  .idol-page--temari .idol-quote__inner {
+    max-width: 50%;
+    margin-left: auto;
+    margin-right: 0;
+    text-align: right;
+  }
+  .idol-page--temari .idol-frames__grid {
+    grid-auto-rows: clamp(34px, 3.4vw, 56px);
+    gap: 4px;
+  }
+
+  .idol-page--kotone .idol-hero__stage {
+    grid-template-columns: 0.94fr 1.06fr;
+  }
+  .idol-page--kotone .idol-hero__portrait {
+    order: -1;
+    transform: rotate(-3deg);
+  }
+  .idol-page--kotone .idol-dossier__grid {
+    grid-template-columns: 1.1fr 0.9fr 0.8fr;
+    grid-template-areas:
+      'head head portrait'
+      'pull pull portrait'
+      'facts facts facts';
+  }
+  .idol-page--kotone .idol-loop__grid {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+  .idol-page--kotone .idol-loop__frame {
+    order: 0;
+    transform: rotate(1.6deg);
+  }
+  .idol-page--kotone .idol-quote__inner {
+    max-width: 46%;
+    margin-left: 6%;
+    text-align: left;
+  }
+  .idol-page--kotone .idol-frames__grid {
+    grid-auto-rows: clamp(54px, 5.6vw, 94px);
+    gap: 7px;
+  }
+
+  .idol-page--lilja .idol-hero__stage {
+    grid-template-columns: 1.18fr 0.82fr;
+  }
+  .idol-page--lilja .idol-hero__portrait {
+    order: 0;
+    transform: translateY(-4vh);
+  }
+  .idol-page--lilja .idol-dossier__grid {
+    grid-template-columns: 1.16fr 0.84fr;
+    grid-template-areas:
+      'head portrait'
+      'pull portrait'
+      'facts facts';
+  }
+  .idol-page--lilja .idol-loop__grid {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+  .idol-page--lilja .idol-loop__frame {
+    order: 2;
+    transform: translateY(3vh);
+  }
+  .idol-page--lilja .idol-quote__inner {
+    max-width: 52%;
+    margin-left: auto;
+    margin-right: 0;
+    text-align: right;
+  }
+  .idol-page--lilja .idol-frames__grid {
+    grid-auto-rows: clamp(80px, 8.2vw, 138px);
+    gap: 10px;
+  }
+
+  .idol-page--sumika .idol-hero__stage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .idol-page--sumika .idol-hero__portrait {
+    order: -1;
+    transform: rotate(-1.5deg);
+  }
+  .idol-page--sumika .idol-hero__portrait img {
+    border-radius: 50% 50% 10% 10%;
+  }
+  .idol-page--sumika .idol-dossier__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-areas:
+      'head head'
+      'portrait portrait'
+      'pull facts';
+  }
+  .idol-page--sumika .idol-dossier__facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .idol-page--sumika .idol-loop__grid {
+    grid-template-columns: 1.52fr 0.48fr;
+  }
+  .idol-page--sumika .idol-loop__frame {
+    order: 0;
+    transform: translateY(2vh);
+  }
+  .idol-page--sumika .idol-quote__inner {
+    max-width: 64%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .idol-page--sumika .idol-frames__grid {
+    grid-auto-rows: clamp(48px, 4.8vw, 80px);
+    gap: 12px;
+  }
+
+  .idol-page--china .idol-hero__stage {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+  .idol-page--china .idol-hero__portrait {
+    order: 0;
+    transform: translateY(3vh);
+  }
+  .idol-page--china .idol-dossier__grid {
+    grid-template-columns: 0.96fr 1.04fr;
+    grid-template-areas:
+      'head head'
+      'portrait facts'
+      'pull pull';
+  }
+  .idol-page--china .idol-loop__grid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+  .idol-page--china .idol-loop__frame {
+    order: 0;
+    transform: rotate(-1.2deg);
+  }
+  .idol-page--china .idol-quote__inner {
+    max-width: 60%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .idol-page--china .idol-frames__grid {
+    grid-auto-rows: clamp(62px, 6.4vw, 108px);
+    gap: 6px;
+  }
+
+  .idol-page--hiro .idol-hero__stage {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+  .idol-page--hiro .idol-hero__portrait {
+    order: -1;
+    transform: translateY(2vh);
+  }
+  .idol-page--hiro .idol-dossier__grid {
+    grid-template-columns: 1.02fr 0.98fr;
+    grid-template-areas:
+      'head portrait'
+      'facts portrait'
+      'pull pull';
+  }
+  .idol-page--hiro .idol-loop__grid {
+    grid-template-columns: 0.74fr 1.26fr;
+  }
+  .idol-page--hiro .idol-loop__frame {
+    order: 2;
+    transform: rotate(0.8deg);
+  }
+  .idol-page--hiro .idol-quote__inner {
+    max-width: 54%;
+    margin-left: 0;
+    text-align: left;
+  }
+  .idol-page--hiro .idol-frames__grid {
+    grid-auto-rows: clamp(44px, 4.6vw, 76px);
+    gap: 9px;
+  }
+
+  .idol-page--ume .idol-hero__stage {
+    grid-template-columns: 1.12fr 0.88fr;
+  }
+  .idol-page--ume .idol-hero__portrait {
+    order: 0;
+    transform: rotate(2.2deg);
+  }
+  .idol-page--ume .idol-dossier__grid {
+    grid-template-columns: 1.02fr 0.98fr;
+    grid-template-areas:
+      'head portrait'
+      'pull portrait'
+      'facts facts';
+  }
+  .idol-page--ume .idol-loop__grid {
+    grid-template-columns: 1.26fr 0.74fr;
+  }
+  .idol-page--ume .idol-loop__frame {
+    order: 0;
+    transform: rotate(1.4deg);
+  }
+  .idol-page--ume .idol-quote__inner {
+    max-width: 48%;
+    margin-left: 40%;
+    text-align: left;
+  }
+  .idol-page--ume .idol-frames__grid {
+    grid-auto-rows: clamp(74px, 7.6vw, 126px);
+    gap: 8px;
+  }
+
+  .idol-page--misuzu .idol-hero__stage {
+    grid-template-columns: 0.88fr 1.12fr;
+  }
+  .idol-page--misuzu .idol-hero__portrait {
+    order: -1;
+    transform: translateY(-2vh);
+  }
+  .idol-page--misuzu .idol-dossier__grid {
+    grid-template-columns: 0.86fr 1.14fr;
+    grid-template-areas:
+      'head head'
+      'portrait facts'
+      'portrait pull';
+  }
+  .idol-page--misuzu .idol-loop__grid {
+    grid-template-columns: 0.72fr 1.28fr;
+  }
+  .idol-page--misuzu .idol-loop__frame {
+    order: 2;
+    transform: translateY(-2vh);
+  }
+  .idol-page--misuzu .idol-quote__inner {
+    max-width: 58%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .idol-page--misuzu .idol-frames__grid {
+    grid-auto-rows: clamp(36px, 3.6vw, 60px);
+    gap: 5px;
+  }
+
+  .idol-page--kanae .idol-hero__stage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .idol-page--kanae .idol-hero__portrait {
+    order: 0;
+    transform: translateY(4vh);
+  }
+  .idol-page--kanae .idol-dossier__grid {
+    grid-template-columns: 1.06fr 0.94fr;
+    grid-template-areas:
+      'head portrait'
+      'facts portrait'
+      'pull pull';
+  }
+  .idol-page--kanae .idol-loop__grid {
+    grid-template-columns: 1.22fr 0.78fr;
+  }
+  .idol-page--kanae .idol-loop__frame {
+    order: 0;
+    transform: rotate(-0.8deg);
+  }
+  .idol-page--kanae .idol-quote__inner {
+    max-width: 54%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .idol-page--kanae .idol-frames__grid {
+    grid-auto-rows: clamp(58px, 6vw, 100px);
+    gap: 6px;
+  }
+
+  .idol-page--mao .idol-hero__stage {
+    grid-template-columns: 0.86fr 1.14fr;
+  }
+  .idol-page--mao .idol-hero__portrait {
+    order: 0;
+    transform: rotate(-2deg);
+  }
+  .idol-page--mao .idol-dossier__grid {
+    grid-template-columns: 1.14fr 0.86fr;
+    grid-template-areas:
+      'portrait head'
+      'portrait facts'
+      'pull pull';
+  }
+  .idol-page--mao .idol-loop__grid {
+    grid-template-columns: 0.82fr 1.18fr;
+  }
+  .idol-page--mao .idol-loop__frame {
+    order: 0;
+    transform: rotate(-1.4deg);
+  }
+  .idol-page--mao .idol-quote__inner {
+    max-width: 50%;
+    margin-left: auto;
+    margin-right: 0;
+    text-align: right;
+  }
+  .idol-page--mao .idol-frames__grid {
+    grid-auto-rows: clamp(82px, 8.4vw, 140px);
+    gap: 8px;
+  }
+
+  .idol-page--rinami .idol-hero__stage {
+    grid-template-columns: 1.14fr 0.86fr;
+  }
+  .idol-page--rinami .idol-hero__portrait {
+    order: -1;
+    transform: translateY(-3vh);
+  }
+  .idol-page--rinami .idol-dossier__grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-areas:
+      'head head'
+      'portrait pull'
+      'facts facts';
+  }
+  .idol-page--rinami .idol-loop__grid {
+    grid-template-columns: 1.38fr 0.62fr;
+  }
+  .idol-page--rinami .idol-loop__frame {
+    order: 0;
+    transform: translateY(-1vh);
+  }
+  .idol-page--rinami .idol-quote__inner {
+    max-width: 54%;
+    margin-left: 34%;
+    text-align: left;
+  }
+  .idol-page--rinami .idol-frames__grid {
+    grid-auto-rows: clamp(42px, 4.4vw, 72px);
+    gap: 10px;
+  }
+
+  .idol-page--sena .idol-hero__stage {
+    grid-template-columns: 0.94fr 1.06fr;
+  }
+  .idol-page--sena .idol-hero__portrait {
+    order: 0;
+    transform: translateY(-3vh);
+  }
+  .idol-page--sena .idol-dossier__grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-areas:
+      'head portrait'
+      'pull portrait'
+      'facts facts';
+  }
+  .idol-page--sena .idol-loop__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .idol-page--sena .idol-loop__frame {
+    order: 0;
+    transform: rotate(0.6deg);
+  }
+  .idol-page--sena .idol-quote__inner {
+    max-width: 64%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .idol-page--sena .idol-frames__grid {
+    grid-auto-rows: clamp(60px, 6.2vw, 104px);
+    gap: 6px;
+  }
+
+  .idol-page--tsubame .idol-hero__stage {
+    grid-template-columns: 1.06fr 0.94fr;
+  }
+  .idol-page--tsubame .idol-hero__portrait {
+    order: -1;
+    transform: rotate(1.6deg);
+  }
+  .idol-page--tsubame .idol-dossier__grid {
+    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-areas:
+      'head head'
+      'portrait facts'
+      'pull pull';
+  }
+  .idol-page--tsubame .idol-loop__grid {
+    grid-template-columns: 0.78fr 1.22fr;
+  }
+  .idol-page--tsubame .idol-loop__frame {
+    order: 2;
+    transform: rotate(-1.8deg);
+  }
+  .idol-page--tsubame .idol-quote__inner {
+    max-width: 48%;
+    margin-left: 0;
+    text-align: left;
+  }
+  .idol-page--tsubame .idol-frames__grid {
+    grid-auto-rows: clamp(92px, 9.4vw, 156px);
+    gap: 4px;
+  }
+}
+
+/* Another film: a second official work in the character's own world. */
+.idol-more {
+  position: relative;
+  overflow: clip;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--field) 82%, var(--ink) 18%), var(--field) 58%),
+    var(--field);
+  color: var(--ink);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+.idol-more__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 86svh;
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 72px) clamp(18px, 4.2vw, 56px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 28px);
+  align-items: center;
+}
+
+.idol-more__index {
+  position: absolute;
+  left: clamp(8px, 1.8vw, 26px);
+  bottom: clamp(10px, 2vw, 30px);
+  font-family: var(--font-display, Archivo, sans-serif);
+  font-size: clamp(5rem, 15vw, 15rem);
+  font-weight: 800;
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 34%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.idol-more__frame {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink) 42%, transparent);
+  background: color-mix(in srgb, var(--field) 70%, #000 30%);
+  box-shadow: 12px 14px 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  z-index: 2;
+}
+
+.idol-more__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.idol-more__frame--a {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 2;
+  aspect-ratio: 4 / 3;
+  transform: rotate(var(--more-a, -1.4deg));
+  align-self: center;
+  margin-top: clamp(20px, 5vh, 64px);
+}
+
+.idol-more__frame--b {
+  grid-column: 8 / span 5;
+  grid-row: 2;
+  aspect-ratio: 4 / 5;
+  width: min(100%, 340px);
+  justify-self: end;
+  transform: rotate(var(--more-b, 2.2deg));
+  align-self: end;
+  margin-bottom: clamp(10px, 3vh, 40px);
+  z-index: 3;
+}
+
+.idol-more__copy {
+  grid-column: 7 / span 4;
+  grid-row: 1;
+  align-self: center;
+  position: relative;
+  z-index: 4;
+  max-width: 100%;
+  margin-top: clamp(20px, 5vh, 62px);
+}
+
+.idol-more__title {
+  margin: 10px 0 0;
+  font-family: var(--font-display, Archivo, sans-serif);
+  font-size: clamp(2.4rem, 5.4vw, 5.8rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+.idol-more__title span[lang='ja'] {
+  font-family: var(--font-jp, 'Noto Sans JP', sans-serif);
+  font-size: 0.82em;
+  letter-spacing: 0.01em;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.idol-more__en {
+  margin: 14px 0 0;
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(0.66rem, 0.9vw, 0.82rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+
+.idol-more__watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 26px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.idol-more__watch:hover,
+.idol-more__watch:focus-visible {
+  color: color-mix(in srgb, var(--ink) 64%, transparent);
+}
+
+.idol-page--saki { --more-a: -2.2deg; --more-b: 2.6deg; }
+.idol-page--temari { --more-a: 1.6deg; --more-b: -2.4deg; }
+.idol-page--kotone { --more-a: -1.2deg; --more-b: 3.2deg; }
+.idol-page--lilja { --more-a: 2.2deg; --more-b: -1.6deg; }
+.idol-page--sumika { --more-a: -2.8deg; --more-b: 1.8deg; }
+.idol-page--china { --more-a: 1.2deg; --more-b: -3.2deg; }
+.idol-page--hiro { --more-a: -1.6deg; --more-b: 2.4deg; }
+.idol-page--ume { --more-a: 2.8deg; --more-b: -2.2deg; }
+.idol-page--misuzu { --more-a: -2.4deg; --more-b: 1.4deg; }
+.idol-page--kanae { --more-a: 1.4deg; --more-b: 2.8deg; }
+.idol-page--mao { --more-a: -1.8deg; --more-b: -2.6deg; }
+.idol-page--rinami { --more-a: 2.4deg; --more-b: 1.2deg; }
+.idol-page--sena { --more-a: -1.2deg; --more-b: 2.8deg; }
+.idol-page--tsubame { --more-a: 2.6deg; --more-b: -1.8deg; }
+
+@media (max-width: 760px) {
+  .idol-more__inner {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 40px;
+    padding-bottom: 52px;
+  }
+
+  .idol-more__index {
+    font-size: clamp(4rem, 24vw, 8rem);
+    bottom: 6px;
+  }
+
+  .idol-more__frame--a,
+  .idol-more__frame--b,
+  .idol-more__copy {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .idol-more__frame--a {
+    aspect-ratio: 4 / 3;
+  }
+
+  .idol-more__frame--b {
+    aspect-ratio: 4 / 3;
+    width: 72%;
+    justify-self: end;
+  }
+
+  .idol-more__copy {
+    padding-block: 10px;
+  }
+
+  .idol-more__title {
+    font-size: clamp(2.4rem, 12vw, 4rem);
   }
 }

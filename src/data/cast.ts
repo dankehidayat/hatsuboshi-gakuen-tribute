@@ -17,6 +17,15 @@ export interface CastLoop {
   label: string;
 }
 
+export interface CastMoreWork {
+  jp?: string;
+  en: string;
+  videoId: string;
+  watchUrl: string;
+  label: string;
+  stills: CastStill[];
+}
+
 export interface Idol {
   slug: string;
   no: string;
@@ -41,6 +50,7 @@ export interface Idol {
   portrait: string;
   portraitSmall: string;
   stills: CastStill[];
+  moreWorks?: CastMoreWork[];
   loop: CastLoop;
   passage: string;
   layout: RoomLayout;
@@ -48,6 +58,20 @@ export interface Idol {
 }
 
 const media = (slug: string) => `/media/cast/${slug}`;
+
+const stillsFor = (
+  slug: string,
+  nameEn: string,
+  songEn: string,
+  height = 900,
+): CastStill[] =>
+  [1, 2, 3, 4, 5, 6].map((n) => ({
+    src: `${media(slug)}/still-0${n}.webp`,
+    alt: `Frame ${n} from the official ${songEn} film with ${nameEn}.`,
+    width: 1600,
+    height,
+  }));
+
 
 const officialFilm = (year: string) => `Official film / ${year}`;
 
@@ -75,20 +99,7 @@ export const cast: Idol[] = [
     accent2: '#7a0d12',
     portrait: '/media/cast/saki.webp',
     portraitSmall: '/media/cast/saki-420.webp',
-    stills: [
-      {
-        src: `${media('saki')}/still-01.webp`,
-        alt: 'Saki Hanami in the official Fighting My Way film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('saki')}/still-02.webp`,
-        alt: 'A second frame from the official Fighting My Way film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('saki', 'Saki Hanami', 'Fighting My Way', 900),
     loop: {
       av1: `${media('saki')}/loop.av1.mp4`,
       h264: `${media('saki')}/loop.h264.mp4`,
@@ -124,20 +135,7 @@ export const cast: Idol[] = [
     accent2: '#0a0a2a',
     portrait: '/media/cast/temari.webp',
     portraitSmall: '/media/cast/temari-420.webp',
-    stills: [
-      {
-        src: `${media('temari')}/still-01.webp`,
-        alt: 'Temari Tsukimura in the official Luna say maybe film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('temari')}/still-02.webp`,
-        alt: 'A second frame from the official Luna say maybe film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('temari', 'Temari Tsukimura', 'Luna say maybe', 900),
     loop: {
       av1: `${media('temari')}/loop.av1.mp4`,
       h264: `${media('temari')}/loop.h264.mp4`,
@@ -173,20 +171,7 @@ export const cast: Idol[] = [
     accent2: '#9fd8ff',
     portrait: '/media/cast/kotone.webp',
     portraitSmall: '/media/cast/kotone-420.webp',
-    stills: [
-      {
-        src: `${media('kotone')}/still-01.webp`,
-        alt: 'Kotone Fujita in the official Sekaiichi Kawaii Watashi film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('kotone')}/still-02.webp`,
-        alt: 'A second frame from the official Sekaiichi Kawaii Watashi film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('kotone', 'Kotone Fujita', 'Sekaiichi Kawaii Watashi', 900),
     loop: {
       av1: `${media('kotone')}/loop.av1.mp4`,
       h264: `${media('kotone')}/loop.h264.mp4`,
@@ -222,20 +207,7 @@ export const cast: Idol[] = [
     accent2: '#2b5d8a',
     portrait: '/media/cast/lilja.webp',
     portraitSmall: '/media/cast/lilja-420.webp',
-    stills: [
-      {
-        src: `${media('lilja')}/still-01.webp`,
-        alt: 'Lilja Katsuragi in the official Hakusen film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('lilja')}/still-02.webp`,
-        alt: 'A second frame from the official Hakusen film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('lilja', 'Lilja Katsuragi', 'Hakusen', 900),
     loop: {
       av1: `${media('lilja')}/loop.av1.mp4`,
       h264: `${media('lilja')}/loop.h264.mp4`,
@@ -271,20 +243,7 @@ export const cast: Idol[] = [
     accent2: '#ffe45e',
     portrait: '/media/cast/sumika.webp',
     portraitSmall: '/media/cast/sumika-420.webp',
-    stills: [
-      {
-        src: `${media('sumika')}/still-01.webp`,
-        alt: 'Sumika Shiun in the official Kimi to Semi Blue film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('sumika')}/still-02.webp`,
-        alt: 'A second frame from the official Kimi to Semi Blue film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('sumika', 'Sumika Shiun', 'Kimi to Semi Blue', 900),
     loop: {
       av1: `${media('sumika')}/loop.av1.mp4`,
       h264: `${media('sumika')}/loop.h264.mp4`,
@@ -320,20 +279,7 @@ export const cast: Idol[] = [
     accent2: '#8fbf6a',
     portrait: '/media/cast/china.webp',
     portraitSmall: '/media/cast/china-420.webp',
-    stills: [
-      {
-        src: `${media('china')}/still-01.webp`,
-        alt: 'China Kuramoto in the official Wonder Scale film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('china')}/still-02.webp`,
-        alt: 'A second frame from the official Wonder Scale film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('china', 'China Kuramoto', 'Wonder Scale', 900),
     loop: {
       av1: `${media('china')}/loop.av1.mp4`,
       h264: `${media('china')}/loop.h264.mp4`,
@@ -369,20 +315,7 @@ export const cast: Idol[] = [
     accent2: '#9ed8a8',
     portrait: '/media/cast/hiro.webp',
     portraitSmall: '/media/cast/hiro-420.webp',
-    stills: [
-      {
-        src: `${media('hiro')}/still-01.webp`,
-        alt: 'Hiro Shinosawa in the official Me film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('hiro')}/still-02.webp`,
-        alt: 'A second frame from the official Me film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('hiro', 'Hiro Shinosawa', 'Me', 900),
     loop: {
       av1: `${media('hiro')}/loop.av1.mp4`,
       h264: `${media('hiro')}/loop.h264.mp4`,
@@ -418,20 +351,7 @@ export const cast: Idol[] = [
     accent2: '#7fbf5f',
     portrait: '/media/cast/ume.webp',
     portraitSmall: '/media/cast/ume-420.webp',
-    stills: [
-      {
-        src: `${media('ume')}/still-01.webp`,
-        alt: 'Ume Hanami in the official The Rolling Riceball film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('ume')}/still-02.webp`,
-        alt: 'A second frame from the official The Rolling Riceball film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('ume', 'Ume Hanami', 'The Rolling Riceball', 900),
     loop: {
       av1: `${media('ume')}/loop.av1.mp4`,
       h264: `${media('ume')}/loop.h264.mp4`,
@@ -467,20 +387,7 @@ export const cast: Idol[] = [
     accent2: '#ffffff',
     portrait: '/media/cast/misuzu.webp',
     portraitSmall: '/media/cast/misuzu-420.webp',
-    stills: [
-      {
-        src: `${media('misuzu')}/still-01.webp`,
-        alt: 'Misuzu Hataya in the official Tsukinokame film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('misuzu')}/still-02.webp`,
-        alt: 'A second frame from the official Tsukinokame film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('misuzu', 'Misuzu Hataya', 'Tsukinokame', 900),
     loop: {
       av1: `${media('misuzu')}/loop.av1.mp4`,
       h264: `${media('misuzu')}/loop.h264.mp4`,
@@ -516,20 +423,7 @@ export const cast: Idol[] = [
     accent2: '#ffd6e7',
     portrait: '/media/cast/kanae.webp',
     portraitSmall: '/media/cast/kanae-420.webp',
-    stills: [
-      {
-        src: `${media('kanae')}/still-01.webp`,
-        alt: 'Kanae Hiwatari in the official Metamorphose film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('kanae')}/still-02.webp`,
-        alt: 'A second frame from the official Metamorphose film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('kanae', 'Kanae Hiwatari', 'Metamorphose', 900),
     loop: {
       av1: `${media('kanae')}/loop.av1.mp4`,
       h264: `${media('kanae')}/loop.h264.mp4`,
@@ -565,20 +459,7 @@ export const cast: Idol[] = [
     accent2: '#b9a7c9',
     portrait: '/media/cast/mao.webp',
     portraitSmall: '/media/cast/mao-420.webp',
-    stills: [
-      {
-        src: `${media('mao')}/still-01.webp`,
-        alt: 'Mao Arimura in the official Face Me film.',
-        width: 1600,
-        height: 680,
-      },
-      {
-        src: `${media('mao')}/still-02.webp`,
-        alt: 'A second frame from the official Face Me film.',
-        width: 1600,
-        height: 680,
-      },
-    ],
+    stills: stillsFor('mao', 'Mao Arimura', 'Face Me', 680),
     loop: {
       av1: `${media('mao')}/loop.av1.mp4`,
       h264: `${media('mao')}/loop.h264.mp4`,
@@ -614,20 +495,7 @@ export const cast: Idol[] = [
     accent2: '#7b4dff',
     portrait: '/media/cast/rinami.webp',
     portraitSmall: '/media/cast/rinami-420.webp',
-    stills: [
-      {
-        src: `${media('rinami')}/still-01.webp`,
-        alt: 'Rinami Himesaki in the official SUGAR FLAVOR film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('rinami')}/still-02.webp`,
-        alt: 'Rinami Himesaki and Mao Arimura in the official SUGAR FLAVOR film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('rinami', 'Rinami Himesaki', 'SUGAR FLAVOR', 900),
     loop: {
       av1: `${media('rinami')}/loop.av1.mp4`,
       h264: `${media('rinami')}/loop.h264.mp4`,
@@ -663,20 +531,7 @@ export const cast: Idol[] = [
     accent2: '#a51c30',
     portrait: '/media/cast/sena.webp',
     portraitSmall: '/media/cast/sena-420.webp',
-    stills: [
-      {
-        src: `${media('sena')}/still-01.webp`,
-        alt: 'Sena Juo in the official Chiisana Yabou film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('sena')}/still-02.webp`,
-        alt: 'A second frame from the official Chiisana Yabou film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('sena', 'Sena Juo', 'Chiisana Yabou', 900),
     loop: {
       av1: `${media('sena')}/loop.av1.mp4`,
       h264: `${media('sena')}/loop.h264.mp4`,
@@ -712,20 +567,7 @@ export const cast: Idol[] = [
     accent2: '#1f6b4a',
     portrait: '/media/cast/tsubame.webp',
     portraitSmall: '/media/cast/tsubame-420.webp',
-    stills: [
-      {
-        src: `${media('tsubame')}/still-01.webp`,
-        alt: 'Tsubame Amaya in the official Kuraiai film.',
-        width: 1600,
-        height: 900,
-      },
-      {
-        src: `${media('tsubame')}/still-02.webp`,
-        alt: 'A second frame from the official Kuraiai film.',
-        width: 1600,
-        height: 900,
-      },
-    ],
+    stills: stillsFor('tsubame', 'Tsubame Amaya', 'Kuraiai', 900),
     loop: {
       av1: `${media('tsubame')}/loop.av1.mp4`,
       h264: `${media('tsubame')}/loop.h264.mp4`,
@@ -739,6 +581,126 @@ export const cast: Idol[] = [
     motion: 'brush',
   },
 ];
+
+const moreStills = (slug: string, title: string, height = 900): CastStill[] =>
+  [1, 2].map((n) => ({
+    src: `${media(slug)}/more-0${n}.webp`,
+    alt: `A frame from the official ${title} video.`,
+    width: 1600,
+    height,
+  }));
+
+const moreWorks: Record<string, CastMoreWork[]> = {
+  saki: [{
+    jp: 'Wildest Flower',
+    en: 'Wildest Flower',
+    videoId: 'iiiLtE4w2pE',
+    watchUrl: 'https://www.youtube.com/watch?v=iiiLtE4w2pE',
+    label: 'Official art track',
+    stills: [...moreStills('saki', 'Wildest Flower')].reverse(),
+  }],
+  temari: [{
+    jp: 'Unhappy Light',
+    en: 'Unhappy Light',
+    videoId: 'QYgxhkq7Xos',
+    watchUrl: 'https://www.youtube.com/watch?v=QYgxhkq7Xos',
+    label: 'Another official film',
+    stills: moreStills('temari', 'Unhappy Light'),
+  }],
+  kotone: [{
+    jp: 'ふわふわ',
+    en: 'Fuwafuwa',
+    videoId: 'yS-fsWrARw8',
+    watchUrl: 'https://www.youtube.com/watch?v=yS-fsWrARw8',
+    label: 'Another official film',
+    stills: [...moreStills('kotone', 'Fuwafuwa')].reverse(),
+  }],
+  lilja: [{
+    jp: 'Fragile Heart',
+    en: 'Fragile Heart',
+    videoId: 'LNFkXBmr44g',
+    watchUrl: 'https://www.youtube.com/watch?v=LNFkXBmr44g',
+    label: 'Another official film',
+    stills: moreStills('lilja', 'Fragile Heart'),
+  }],
+  sumika: [{
+    jp: 'Tame-Lie-One-Step',
+    en: 'Tame-Lie-One-Step',
+    videoId: 'O0Ylv6GNWMQ',
+    watchUrl: 'https://www.youtube.com/watch?v=O0Ylv6GNWMQ',
+    label: 'Another official film',
+    stills: moreStills('sumika', 'Tame-Lie-One-Step'),
+  }],
+  china: [{
+    jp: '日々、発見的ステップ！',
+    en: 'Hibi, Hakken-teki Step!',
+    videoId: 'scgbx2NKyjY',
+    watchUrl: 'https://www.youtube.com/watch?v=scgbx2NKyjY',
+    label: 'Official art track',
+    stills: moreStills('china', 'Hibi, Hakken-teki Step!'),
+  }],
+  ume: [{
+    jp: 'つよつよ最強エクササイズ',
+    en: 'Tsuyotsuyo Saikyou Exercise',
+    videoId: 'a1cspozHmeQ',
+    watchUrl: 'https://www.youtube.com/watch?v=a1cspozHmeQ',
+    label: 'Official art track',
+    stills: moreStills('ume', 'Tsuyotsuyo Saikyou Exercise', 1600),
+  }],
+  misuzu: [{
+    jp: 'VEIL',
+    en: 'VEIL',
+    videoId: 'AbxzlgJTM-I',
+    watchUrl: 'https://www.youtube.com/watch?v=AbxzlgJTM-I',
+    label: 'Another official film',
+    stills: [...moreStills('misuzu', 'VEIL')].reverse(),
+  }],
+  kanae: [{
+    jp: 'Campus mode!!',
+    en: 'Campus mode!!',
+    videoId: 'l1T_2zCHTk0',
+    watchUrl: 'https://www.youtube.com/watch?v=l1T_2zCHTk0',
+    label: 'Ensemble film',
+    stills: moreStills('kanae', 'Campus mode!!'),
+  }],
+  mao: [{
+    jp: 'Top Secret',
+    en: 'Top Secret',
+    videoId: 'J8fGYM03jsU',
+    watchUrl: 'https://www.youtube.com/watch?v=J8fGYM03jsU',
+    label: 'Another official film',
+    stills: [...moreStills('mao', 'Top Secret')].reverse(),
+  }],
+  rinami: [{
+    jp: 'L.U.V (石濱翔 Remix)',
+    en: 'L.U.V (Ishihama Sho Remix)',
+    videoId: 'XUGo3ifkaiU',
+    watchUrl: 'https://www.youtube.com/watch?v=XUGo3ifkaiU',
+    label: 'Official visualiser',
+    stills: moreStills('rinami', 'L.U.V'),
+  }],
+  sena: [{
+    jp: 'Choo Choo Choo',
+    en: 'Choo Choo Choo',
+    videoId: 'ZhIlyzx9pK8',
+    watchUrl: 'https://www.youtube.com/watch?v=ZhIlyzx9pK8',
+    label: 'Another official film',
+    stills: [...moreStills('sena', 'Choo Choo Choo')].reverse(),
+  }],
+  tsubame: [{
+    jp: 'Agitato',
+    en: 'Agitato',
+    videoId: 'hSg9Yb28vZA',
+    watchUrl: 'https://www.youtube.com/watch?v=hSg9Yb28vZA',
+    label: 'Ensemble film',
+    stills: moreStills('tsubame', 'Agitato'),
+  }],
+};
+
+for (const idol of cast) {
+  const works = moreWorks[idol.slug];
+  if (works) idol.moreWorks = works;
+}
 
 export const bySlug = Object.fromEntries(cast.map((idol) => [idol.slug, idol])) as Record<
   string,

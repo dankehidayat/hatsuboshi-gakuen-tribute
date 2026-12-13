@@ -21,6 +21,8 @@ type Props = {
 
 const { idol, profile, prev, next } = Astro.props;
 
+const hasJapanese = (value: string) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(value);
+
 const pageStyle = [
   `--field:${idol.field}`,
   `--ink:${idol.ink}`,
@@ -53,6 +55,101 @@ const luminance = (hex: string) => {
 const inkOnDark = luminance(idol.ink) > 0.5;
 const pageClass = inkOnDark ? 'idol-page idol-page--deep' : 'idol-page';
 
+const sectionCopy: Record<
+  string,
+  { framesKicker: string; framesTitle: string; loopTitle: string; quoteKicker: string }
+> = {
+  saki: {
+    framesKicker: 'Starting lane',
+    framesTitle: 'The run',
+    loopTitle: 'Run it again',
+    quoteKicker: 'The wager',
+  },
+  temari: {
+    framesKicker: 'Moon signal',
+    framesTitle: 'Moon plates',
+    loopTitle: 'Moon replay',
+    quoteKicker: 'The promise',
+  },
+  kotone: {
+    framesKicker: 'Sticker sheet',
+    framesTitle: 'Six stickers',
+    loopTitle: 'One more sticker',
+    quoteKicker: 'The applause',
+  },
+  lilja: {
+    framesKicker: 'Sky window',
+    framesTitle: 'Sky frames',
+    loopTitle: 'Drift again',
+    quoteKicker: 'The line',
+  },
+  sumika: {
+    framesKicker: 'Poolside',
+    framesTitle: 'Summer frames',
+    loopTitle: 'Another summer',
+    quoteKicker: 'The dance',
+  },
+  china: {
+    framesKicker: 'Storybook',
+    framesTitle: 'Storybook plates',
+    loopTitle: 'Turn the page',
+    quoteKicker: 'The wonder',
+  },
+  hiro: {
+    framesKicker: 'Watercolour',
+    framesTitle: 'Watercolour frames',
+    loopTitle: 'Bloom again',
+    quoteKicker: 'The garden',
+  },
+  ume: {
+    framesKicker: 'Lunchbox',
+    framesTitle: 'Comic panels',
+    loopTitle: 'Second helping',
+    quoteKicker: 'The lunchbox',
+  },
+  misuzu: {
+    framesKicker: 'Observatory',
+    framesTitle: 'Ice plates',
+    loopTitle: 'Moon return',
+    quoteKicker: 'The quiet',
+  },
+  kanae: {
+    framesKicker: 'The letter',
+    framesTitle: 'Letter frames',
+    loopTitle: 'Another letter',
+    quoteKicker: 'The vow',
+  },
+  mao: {
+    framesKicker: 'Backstage',
+    framesTitle: 'Stage frames',
+    loopTitle: 'Encore',
+    quoteKicker: 'The spotlight',
+  },
+  rinami: {
+    framesKicker: 'Night call',
+    framesTitle: 'Night frames',
+    loopTitle: 'Call again',
+    quoteKicker: 'The sugar',
+  },
+  sena: {
+    framesKicker: 'Star chart',
+    framesTitle: 'Star plates',
+    loopTitle: 'Constellation',
+    quoteKicker: 'The seal',
+  },
+  tsubame: {
+    framesKicker: 'Ink stage',
+    framesTitle: 'Ink frames',
+    loopTitle: 'Ink again',
+    quoteKicker: 'The brush',
+  },
+};
+
+const copy = sectionCopy[idol.slug];
+
+const quoteLength = idol.quoteJp.length;
+const quoteSize = quoteLength > 34 ? 'long' : quoteLength > 22 ? 'mid' : 'short';
+
 const [stillA, stillB] = idol.stills;
 
 const facts = [
@@ -64,6 +161,9 @@ const facts = [
   ['Hobby', profile.hobby],
   ['Skill', profile.skill],
 ];
+
+const frameNo = (index: number) => String(index + 1).padStart(2, '0');
+const factNo = (index: number) => String(index + 1).padStart(2, '0');
 
 const title = `${idol.nameJp} / ${idol.nameEn}. Hatsuboshi Gakuen tribute.`;
 const description = `An unofficial character tribute to ${idol.nameEn} of 初星学園, with the official portrait and the signature film ${idol.songEn}.`;
@@ -143,7 +243,7 @@ const description = `An unofficial character tribute to ${idol.nameEn} of 初星
             alt={stillA.alt}
             width={stillA.width}
             height={stillA.height}
-            fetchpriority="high"
+            loading="lazy"
             decoding="async"
           />
           <figcaption>Official film still</figcaption>
@@ -166,79 +266,196 @@ const description = `An unofficial character tribute to ${idol.nameEn} of 初星
         </div>
       </section>
 
-      <section class="idol-profile" aria-labelledby="idol-profile-title" data-reveal>
-        <span class="idol-profile__ghost" aria-hidden="true">{idol.no}</span>
+      <section class="idol-dossier" aria-labelledby="idol-dossier-title" data-reveal>
+        <span class="idol-dossier__ghost" aria-hidden="true">{idol.no}</span>
 
-        <figure class="idol-profile__portrait">
-          <img
-            src={idol.portrait}
-            srcset={`${idol.portraitSmall} 420w, ${idol.portrait} 690w`}
-            sizes="(max-width: 900px) 60vw, 28vw"
-            width="690"
-            height="947"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+        <div class="idol-dossier__grid">
+          <header class="idol-dossier__head">
+            <p class="idol-kicker">Dossier / No. {idol.no}</p>
+            <h2 class="idol-dossier__name" id="idol-dossier-title" lang="ja">
+              {idol.nameJp}
+            </h2>
+            <p class="idol-dossier__name-en">{idol.nameEn}</p>
 
-        <div class="idol-profile__copy">
-          <p class="idol-kicker">At a glance</p>
-          <h2 class="idol-profile__title" id="idol-profile-title">Profile</h2>
+            <dl class="idol-dossier__meta">
+              <div>
+                <dt>Voice</dt>
+                <dd>{idol.cvEn} <span lang="ja">{idol.cvJp}</span></dd>
+              </div>
+              <div>
+                <dt>Class</dt>
+                <dd>{idol.classId}</dd>
+              </div>
+              <div>
+                <dt>Room</dt>
+                <dd>{idol.room}</dd>
+              </div>
+            </dl>
+          </header>
 
-          <dl class="idol-profile__rows">
+          <figure class="idol-dossier__portrait">
+            <img
+              src={idol.portrait}
+              srcset={`${idol.portraitSmall} 420w, ${idol.portrait} 690w`}
+              sizes="(max-width: 760px) 74vw, (max-width: 980px) 52vw, 32vw"
+              width="690"
+              height="947"
+              alt={`Official portrait of ${idol.nameEn}.`}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Official portrait</figcaption>
+          </figure>
+
+          <blockquote class="idol-dossier__pull">
+            <p lang="ja">{idol.quoteJp}</p>
+            <p class="idol-dossier__pull-en">{idol.quoteEn}</p>
+            <footer>Hatsuboshi Gakuen official profile</footer>
+          </blockquote>
+
+          <dl class="idol-dossier__facts">
             {
-              facts.map(([label, value]) => (
-                <div class="idol-profile__row">
-                  <dt>{label}</dt>
+              facts.map(([label, value], index) => (
+                <div class="idol-dossier__fact">
+                  <dt>
+                    <span class="idol-dossier__fact-no" aria-hidden="true">
+                      {factNo(index)}
+                    </span>
+                    {label}
+                  </dt>
                   <dd lang="ja">{value}</dd>
                 </div>
               ))
             }
           </dl>
         </div>
+      </section>
 
-        <div class="idol-profile__side">
-          <p class="idol-profile__stamp">
-            <span>Class</span>
-            <strong>{idol.classId}</strong>
-          </p>
-          <p class="idol-profile__stamp">
-            <span>Room</span>
-            <strong>{idol.no}</strong>
-          </p>
-          <p class="idol-profile__stamp">
-            <span>Voice</span>
-            <strong>{idol.cvEn}</strong>
-            <em lang="ja">{idol.cvJp}</em>
-          </p>
+      <section class="idol-frames" aria-labelledby="idol-frames-title" data-reveal>
+        <div class="idol-frames__inner">
+          <header class="idol-frames__head">
+            <p class="idol-kicker">{copy?.framesKicker ?? 'Film wall'}</p>
+            <h2 class="idol-frames__title" id="idol-frames-title">{copy?.framesTitle ?? 'Six frames'}</h2>
+            <p class="idol-frames__note">Official film stills</p>
+          </header>
+
+          <div class="idol-frames__grid">
+            {
+              idol.stills.map((still, index) => (
+                <figure class:list={['idol-frames__frame', `idol-frames__frame--${index + 1}`]}>
+                  <img
+                    src={still.src}
+                    alt={still.alt}
+                    width={still.width}
+                    height={still.height}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 760px) 46vw, (max-width: 980px) 32vw, 28vw"
+                  />
+                  <span class="idol-frames__no" aria-hidden="true">
+                    {frameNo(index)}
+                  </span>
+                </figure>
+              ))
+            }
+          </div>
         </div>
       </section>
+
+      {
+        idol.moreWorks?.map((work, index) => (
+          <section class="idol-more" aria-labelledby={`idol-more-title-${index}`} data-reveal>
+            <div class="idol-more__inner">
+              <span class="idol-more__index" aria-hidden="true">
+                {String(index + 2).padStart(2, '0')}
+              </span>
+
+              <figure class="idol-more__frame idol-more__frame--a">
+                <img
+                  src={work.stills[0].src}
+                  alt={work.stills[0].alt}
+                  width={work.stills[0].width}
+                  height={work.stills[0].height}
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 760px) 92vw, 48vw"
+                />
+              </figure>
+
+              <div class="idol-more__copy">
+                <p class="idol-kicker">{work.label}</p>
+                <h2 class="idol-more__title" id={`idol-more-title-${index}`}>
+                  <span lang={hasJapanese(work.jp ?? work.en) ? 'ja' : undefined}>
+                    {work.jp ?? work.en}
+                  </span>
+                </h2>
+                {work.jp && work.jp !== work.en && <p class="idol-more__en">{work.en}</p>}
+                <a
+                  class="idol-more__watch"
+                  href={work.watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Watch <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+
+              <figure class="idol-more__frame idol-more__frame--b">
+                <img
+                  src={work.stills[1].src}
+                  alt={work.stills[1].alt}
+                  width={work.stills[1].width}
+                  height={work.stills[1].height}
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(max-width: 760px) 44vw, 24vw"
+                />
+              </figure>
+            </div>
+          </section>
+        ))
+      }
 
       <section class="idol-loop" aria-labelledby="idol-loop-title" data-reveal>
         <span class="idol-loop__ghost" aria-hidden="true" lang="ja">{idol.nameJp}</span>
 
-        <figure class="idol-loop__frame">
-          <LoopWindow loop={idol.loop} />
-          <figcaption>Official film loop</figcaption>
-        </figure>
+        <div class="idol-loop__grid">
+          <figure class="idol-loop__frame">
+            <LoopWindow loop={idol.loop} />
+            <figcaption>Official film</figcaption>
+          </figure>
 
-        <div class="idol-loop__copy">
-          <p class="idol-kicker">The loop</p>
-          <h2 class="idol-loop__title" id="idol-loop-title">One more turn</h2>
-          <p class="idol-loop__song">
-            <span lang="ja">{idol.songJp}</span>
-            <span>{idol.songEn}</span>
-          </p>
-          <SoundPassage src={idol.passage} label={idol.nameEn} />
+          <div class="idol-loop__copy">
+            <p class="idol-kicker">The refrain</p>
+            <h2 class="idol-loop__title" id="idol-loop-title">{copy?.loopTitle ?? 'One more turn'}</h2>
+            <p class="idol-loop__song">
+              <span lang="ja">{idol.songJp}</span>
+              <span>{idol.songEn}</span>
+            </p>
+            <div class="idol-loop__tools">
+              <SoundPassage src={idol.passage} label={idol.nameEn} />
+              <a
+                class="idol-loop__watch"
+                href={idol.watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Watch the film <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="idol-fragment" aria-labelledby="idol-fragment-title" data-reveal>
-        <figure class="idol-fragment__frame">
+      <section
+        class:list={['idol-quote', `idol-quote--${quoteSize}`]}
+        aria-labelledby="idol-quote-title"
+        data-reveal
+      >
+        <figure class="idol-quote__bg" aria-hidden="true">
           <img
             src={stillB.src}
-            alt={stillB.alt}
+            alt=""
             width={stillB.width}
             height={stillB.height}
             loading="lazy"
@@ -246,13 +463,13 @@ const description = `An unofficial character tribute to ${idol.nameEn} of 初星
           />
         </figure>
 
-        <div class="idol-fragment__copy">
-          <p class="idol-kicker">One more frame</p>
-          <h2 class="idol-fragment__title" id="idol-fragment-title">The face</h2>
-          <blockquote class="idol-fragment__quote">
-            <p lang="ja">{idol.quoteJp}</p>
-            <p class="idol-fragment__quote-en">{idol.quoteEn}</p>
+        <div class="idol-quote__inner">
+          <p class="idol-kicker" id="idol-quote-title">{copy?.quoteKicker ?? 'In her words'}</p>
+          <blockquote class="idol-quote__body">
+            <p class="idol-quote__jp" lang="ja">{idol.quoteJp}</p>
+            <p class="idol-quote__en">{idol.quoteEn}</p>
           </blockquote>
+          <p class="idol-quote__cite">{idol.nameEn} / Hatsuboshi Gakuen official profile</p>
         </div>
       </section>
 

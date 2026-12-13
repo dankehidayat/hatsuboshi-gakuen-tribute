@@ -6,7 +6,7 @@ An unofficial tribute to the 14 playable idols of Hatsuboshi Gakuen from Gakuen 
 
 This is a fan-made tribute, not an official product. It presents the fourteen playable idols of 初星学園 (Hatsuboshi Gakuen) in their three classes, using official portraits, film stills, silent clips, and short audio passages. The site is static and has no backend.
 
-It is not a wiki or a complete discography. Each idol gets one signature film. Every idol has a page of their own, with Hiro Shinosawa's page holding her seven works.
+It is not a wiki or a complete discography. Each idol page opens with one signature film and adds a second official work, with a visual world built from that idol's own films. Every idol has a page of their own, with Hiro Shinosawa's page holding her seven works.
 
 ## The fourteen idols
 
@@ -35,19 +35,19 @@ Class 1-1 and Class 1-2 each have five idols. Class 3-1 has four. SUGAR FLAVOR i
 
 ### Home (`/`)
 
-The home page opens with a full-height dark hero: the 初星学園 title, the line "Fourteen students. Three classes. One school.", a 14-window portrait board, and a 14-name register. The portrait board cycles through the cast and pauses on hover or focus.
+The home page opens with a bright periwinkle hero: the 初星学園 title, the line "Fourteen students. Three classes. One school.", a 14-window portrait board, and a 14-name register. The portrait board cycles through the cast and pauses on hover or focus.
 
-The cast is grouped into three class wings. Class 1-1 uses a corridor of alternating doors, Class 1-2 a noticeboard of pinned cards, and Class 3-1 a four-column stage. Two animated, scroll-driven stairwells connect the wings. Each door carries an official portrait, the idol's number and class, Japanese and English name, voice actor, a verified quote, and the signature film, with an Open page link.
+The cast is grouped into three class wings. Class 1-1 uses a corridor rhythm, Class 1-2 a pinboard rhythm, and Class 3-1 a mirrored stage rhythm. The wings follow one another directly; there is no staircase or elevator transition. Each room is a full-bleed world with the signature song as its huge title, the idol's name and voice actor, a verified quote, a sound control, official links, four film stills, a silent loop, a clear official portrait, and a quiet ambient pattern. Film frames sit behind the copy and never cover the face.
 
 ### Idol pages (`/saki`, `/temari`, and so on)
 
-Thirteen idols have a standard page. Each page leads with an official portrait, the class and number, Japanese and English name, voice actor, a verified quote in both languages, and a link to the official profile. A profile table lists age, birthday, height, blood type, hometown, hobby, and skill. The film section shows two official stills from the signature film, the song title, a Watch link to the official upload, a 60 second audio passage, and a silent loop. Previous and next links move through the other idol pages.
+Thirteen idols have a dedicated page. Each page has seven acts: a full-bleed hero, a signature film overture, a dossier with age, birthday, height, blood type, hometown, hobby, and skill, a six-frame film wall, a signature loop room with a 60 second audio passage, a quote monument, and previous and next links. A further section presents a second official work with two more stills and an honest label, so every idol has more than one film world. The layout geometry, frame order, type treatment, and surface pattern change per idol while the shared shell stays consistent.
 
-For Hiro Shinosawa, the door opens `/hiro`, the separate seven-work page described below.
+For Hiro Shinosawa, the room opens `/hiro`, the separate seven-work page described below.
 
 ### Hiro's seven works (`/hiro`)
 
-Hiro's page opens with a cover and a profile sheet, then a contents index and seven chapters in release order: 光景, メクルメ, コントラスト, サンフェーデッド, コンテンポラリのダンス, め, and みちなるひろがる. The set is six solo songs, five solo films, and one duet with 倉本千奈. コントラスト is audio only and has no images. Each chapter has a 60 second passage; the film chapters also have stills and a silent loop. Watch and Listen links open the official uploads.
+Hiro's page opens with the same hero shell as the idol pages, then a profile sheet, a contents index, and seven chapters in release order: 光景, メクルメ, コントラスト, サンフェーデッド, コンテンポラリのダンス, め, and みちなるひろがる. The set is six solo songs, five solo films, and one duet with 倉本千奈. コントラスト is audio only and has no images. Each chapter has a 60 second passage; the film chapters also have stills and a silent loop. Watch and Listen links open the official uploads.
 
 ### Sound
 
@@ -55,7 +55,7 @@ Every standard idol page and every Hiro chapter has one 60 second passage. A pas
 
 ### Motion
 
-The hero portrait board stops cycling when `prefers-reduced-motion: reduce` is set. The stairwells become static, entrance reveals show immediately, and silent loops do not start. Without that preference, loops play only while at least half visible and pause when they leave view. The two stairwells respond to scroll position but do not take over scrolling.
+The hero portrait board stops cycling when `prefers-reduced-motion: reduce` is set. Entrance reveals show immediately, ambient room patterns stop, and silent loops do not start. Without that preference, loops play only while at least half visible and pause when they leave view.
 
 ### Footer credits
 
@@ -70,11 +70,11 @@ Astro 5 with static output. No client-side framework, no React, no GSAP, no YouT
 | `src/pages/index.astro` | Cast home page |
 | `src/pages/[slug].astro` | Standard idol pages, generated from the cast data |
 | `src/pages/hiro.astro` | Hiro's seven-work page |
-| `src/components/cast/` | Home hero, class wings, doors, stairwells, footer |
+| `src/components/cast/` | Home hero, class wings, full-bleed rooms, footer |
 | `src/components/idol/` | Idol page layout |
 | `src/components/chapters/` | Seven Hiro work chapters |
 | `src/data/` | Cast, profile, and Hiro work data |
-| `src/scripts/` | Reveals, stairwell motion, loop visibility, and sound |
+| `src/scripts/` | Reveals, loop visibility, and sound |
 | `src/styles/` | `global.css`, `cast.css`, `idol.css`, `footer.css` |
 | `public/media/` | Local portraits, stills, loops, passages |
 | `scripts/` | Media manifests and source notes |
