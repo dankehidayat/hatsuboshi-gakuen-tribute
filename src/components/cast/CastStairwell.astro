@@ -1,0 +1,48 @@
+---
+type Props = {
+  from: string;
+  to: string;
+  label: string;
+  inverted?: boolean;
+};
+
+const { from, to, label, inverted = false } = Astro.props;
+const steps = Array.from({ length: 14 }, (_, index) => index);
+---
+
+<section
+  class:list={['stair', inverted && 'stair--up']}
+  data-stair
+  aria-label={`Stairwell ${from} to ${to}`}
+>
+  <div class="stair__stage">
+    <div class="stair__scene" aria-hidden="true">
+      <div class="stair__flight">
+        {
+          steps.map((step) => (
+            <span class="stair__step" style={`--i:${step}`}>
+              <span class="stair__tread"></span>
+              <span class="stair__riser"></span>
+            </span>
+          ))
+        }
+      </div>
+      <span class="stair__rail"></span>
+      <span class="stair__rail stair__rail--two"></span>
+    </div>
+
+    <div class="stair__sign">
+      <span class="stair__kicker">Stairwell</span>
+      <span class="stair__numbers">{from} / {to}</span>
+      <span class="stair__label" lang="ja">{label}</span>
+      <span class="stair__direction" aria-hidden="true">{inverted ? 'Up' : 'Down'}</span>
+    </div>
+
+    <span class="stair__floor stair__floor--one">{from}</span>
+    <span class="stair__floor stair__floor--two">{to}</span>
+
+    <div class="stair__dust" aria-hidden="true">
+      {Array.from({ length: 18 }, (_, index) => <span style={`--d:${index}`}></span>)}
+    </div>
+  </div>
+</section>

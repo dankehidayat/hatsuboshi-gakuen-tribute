@@ -1,0 +1,205 @@
+---
+import Chapter from '../Chapter.astro';
+import LoopWindow from '../LoopWindow.astro';
+import Plate from '../Plate.astro';
+import { bySlug } from '../../data/programme';
+
+const work = bySlug.contemporary;
+const next = bySlug.me;
+---
+
+<Chapter work={work} next={next}>
+  <div class="contemporary__strip">
+    <div class="contemporary__panel contemporary__panel--red">
+      <header class="contemporary__marker">
+        <span>07</span>
+        <span>2026</span>
+        <span lang="ja">コンテンポラリのダンス</span>
+        <span>Contemporary dance</span>
+      </header>
+      <div class="contemporary__plate">
+        <Plate still={work.stills[0]} eager sizes="(max-width: 800px) 100vw, 34vw" />
+      </div>
+      <span class="contemporary__index">01</span>
+    </div>
+
+    <div class="contemporary__panel contemporary__panel--cyan">
+      <div class="contemporary__window">
+        <LoopWindow loop={work.loop!} />
+      </div>
+      <span class="contemporary__index">02</span>
+    </div>
+
+    <div class="contemporary__panel contemporary__panel--orange">
+      <div class="contemporary__plate">
+        <Plate still={work.stills[1]} sizes="(max-width: 800px) 100vw, 34vw" />
+      </div>
+      <span class="contemporary__index">03</span>
+    </div>
+  </div>
+
+  <div class="pad contemporary__copy">
+    <p class="contemporary__lede">{work.lede}</p>
+    <p class="contemporary__note">
+      The film is drawn in three flat panels. She dances, falls, and keeps moving.
+    </p>
+  </div>
+</Chapter>
+
+<style>
+  :global(.chapter--contemporary) {
+    background: var(--field);
+    color: var(--ink);
+    padding-top: 0;
+  }
+
+  .contemporary__strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+  }
+
+  .contemporary__panel {
+    position: relative;
+    min-height: clamp(420px, 62vh, 760px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .contemporary__panel--red {
+    background: #e94b35;
+  }
+
+  .contemporary__panel--cyan {
+    background: #2aa9c4;
+  }
+
+  .contemporary__panel--orange {
+    background: #f08a2e;
+  }
+
+  .contemporary__marker {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    max-width: calc(100% - 44px);
+    padding: 8px 10px 9px;
+    border: 1px solid #1c1c1c;
+    background: #f7efd7;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1c1c1c;
+  }
+
+  .contemporary__marker span:nth-child(3) {
+    flex: 1 0 100%;
+    margin-top: 8px;
+    font-family: var(--font-jp);
+    font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-transform: none;
+  }
+
+  .contemporary__marker span:nth-child(4) {
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+  }
+
+  .contemporary__plate,
+  .contemporary__window {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .contemporary__plate :global(.plate),
+  .contemporary__window :global(.loop-window) {
+    height: 100%;
+    margin: 0;
+  }
+
+  .contemporary__plate :global(.plate__img),
+  .contemporary__window :global(video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contemporary__plate :global(.plate__img),
+  .contemporary__window :global(video) {
+    mix-blend-mode: multiply;
+  }
+
+  .contemporary__plate :global(.plate__img) {
+    filter: saturate(1.05) contrast(1.04);
+  }
+
+  .contemporary__index {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    z-index: 4;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    color: #1c1c1c;
+    mix-blend-mode: difference;
+  }
+
+  .contemporary__copy {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    padding-block: clamp(28px, 4vw, 54px);
+  }
+
+  .contemporary__lede {
+    grid-column: 1 / span 8;
+    max-width: 26ch;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .contemporary__note {
+    grid-column: 10 / -1;
+    align-self: end;
+    max-width: 26ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 800px) {
+    .contemporary__strip {
+      grid-template-columns: 1fr;
+    }
+
+    .contemporary__panel {
+      min-height: 72vw;
+    }
+
+    .contemporary__copy {
+      grid-template-columns: 1fr;
+    }
+
+    .contemporary__lede,
+    .contemporary__note {
+      grid-column: 1 / -1;
+    }
+
+    .contemporary__note {
+      margin-top: 12px;
+    }
+  }
+</style>

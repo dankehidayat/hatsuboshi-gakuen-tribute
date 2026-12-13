@@ -1,0 +1,30 @@
+---
+import type { Still } from '../data/programme';
+
+type Props = {
+  still: Still;
+  class?: string;
+  eager?: boolean;
+  dither?: 'soft' | 'hard';
+  sizes?: string;
+};
+
+const { still, class: className, eager = false, dither, sizes } = Astro.props;
+---
+
+<figure class:list={['plate', className]}>
+  <img
+    class:list={[
+      'plate__img',
+      dither === 'hard' && 'ink-print',
+      dither === 'soft' && 'ink-print-soft',
+    ]}
+    src={still.src}
+    alt={still.alt}
+    width={still.width}
+    height={still.height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    sizes={sizes}
+  />
+</figure>

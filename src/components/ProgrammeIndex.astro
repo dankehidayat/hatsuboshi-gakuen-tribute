@@ -1,0 +1,43 @@
+---
+import { works } from '../data/programme';
+---
+
+<section class="programme pad" id="programme" aria-labelledby="programme-title">
+  <header class="marker marker--paper">
+    <span class="marker__no">02</span>
+    <span class="marker__jp" lang="ja" id="programme-title">楽曲</span>
+    <span class="marker__en">The works</span>
+  </header>
+
+  <p class="programme__thesis">
+    Seven works, in the order they were released.
+  </p>
+
+  <ol class="programme__list">
+    {
+      works.map((work) => (
+        <>
+          {work.format === 'duet' && <li class="programme__encore">Encore</li>}
+          <li class:list={['programme__row', work.format === 'duet' && 'programme__row--duet']}>
+            <a href={`#${work.slug}`}>
+              <span class="programme__chip" aria-hidden="true">
+                {work.swatches.map((colour) => (
+                  <span style={`background:${colour}`} />
+                ))}
+              </span>
+              <span class="programme__no">{work.no}</span>
+              <span class="programme__year">{work.year}</span>
+              <span class="programme__title">
+                <span class="programme__jp" lang="ja">{work.jp}</span>
+                <span class="programme__en">{work.en}</span>
+              </span>
+              <span class="programme__format">{work.formatLabel}</span>
+              <span class="programme__writer" lang="ja">{work.writer ?? ''}</span>
+              <span class="programme__arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        </>
+      ))
+    }
+  </ol>
+</section>

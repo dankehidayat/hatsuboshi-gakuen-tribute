@@ -1,0 +1,104 @@
+{
+  "note": "Source mapping for the official material. Never render these values as copy on the page.",
+  "works": [
+    {
+      "slug": "koukei",
+      "title": "光景",
+      "videoId": "VJk2etK8I1w",
+      "stills": [
+        { "file": "still-01.webp", "at": 40.8 },
+        { "file": "still-02.webp", "at": 68 },
+        { "file": "still-03.webp", "at": 95.2 },
+        { "file": "still-04.webp", "at": 155 }
+      ],
+      "loop": { "file": "loop", "from": 148, "to": 160 },
+      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+    },
+    {
+      "slug": "mekurume",
+      "title": "メクルメ",
+      "videoId": "DLkNQgh4Ons",
+      "stills": [
+        { "file": "still-01.webp", "at": 45.6 },
+        { "file": "still-02.webp", "at": 91 }
+      ],
+      "loop": { "file": "loop", "from": 42, "to": 54 },
+      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+    },
+    {
+      "slug": "contrast",
+      "title": "コントラスト",
+      "videoId": "4a6oeXjh8-E",
+      "stills": [],
+      "loop": null,
+      "passage": { "file": "passage.mp3", "from": 25, "seconds": 60 }
+    },
+    {
+      "slug": "sunfaded",
+      "title": "サンフェーデッド",
+      "videoId": "XLwmEuM0dIw",
+      "stills": [
+        { "file": "still-01.webp", "at": 40 },
+        { "file": "still-02.webp", "at": 93 },
+        { "file": "still-03.webp", "at": 107 },
+        { "file": "still-04.webp", "at": 192 }
+      ],
+      "loop": {
+        "file": "loop",
+        "from": 156,
+        "to": 169,
+        "crop": "960:720:160:0",
+        "note": "4:3 source pillarboxed inside 16:9"
+      },
+      "passage": { "file": "passage.mp3", "from": 45, "seconds": 60 }
+    },
+    {
+      "slug": "contemporary",
+      "title": "コンテンポラリのダンス",
+      "videoId": "82SGsHkhySg",
+      "stills": [
+        { "file": "still-01.webp", "at": 60 },
+        { "file": "still-03.webp", "at": 95 }
+      ],
+      "loop": { "file": "loop", "from": 58, "to": 70 },
+      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+    },
+    {
+      "slug": "me",
+      "title": "め",
+      "videoId": "lYafXo-rjU8",
+      "stills": [
+        { "file": "still-01.webp", "at": 45 },
+        { "file": "still-02.webp", "at": 158 },
+        { "file": "still-03.webp", "at": 178 }
+      ],
+      "loop": { "file": "loop", "from": 42, "to": 54 },
+      "closingLoop": { "file": "garden", "from": 263, "to": 272 },
+      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+    },
+    {
+      "slug": "duet",
+      "title": "みちなるひろがる",
+      "videoId": "qwfpgEhngVI",
+      "stills": [
+        {
+          "file": "still-01.webp",
+          "at": 20.5,
+          "crop": "1920:960:0:60"
+        }
+      ],
+      "loop": {
+        "file": "loop",
+        "from": 176,
+        "to": 188,
+        "crop": "1920:960:0:60"
+      },
+      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+    }
+  ],
+  "audio": {
+    "format": "128 kbps stereo",
+    "fadeIn": 1.5,
+    "fadeOut": 5
+  }
+}

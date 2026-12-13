@@ -1,0 +1,304 @@
+---
+import Chapter from '../Chapter.astro';
+import LoopWindow from '../LoopWindow.astro';
+import Plate from '../Plate.astro';
+import { bySlug } from '../../data/programme';
+
+const work = bySlug.sunfaded;
+const next = bySlug.contemporary;
+const labels = ['01 / コマ', '02 / 分割', '03 / 破片', '04 / 題字'];
+---
+
+<Chapter work={work} next={next}>
+  <header class="sunfaded__marker">
+    <span>06</span>
+    <span>2026</span>
+    <span lang="ja">サンフェーデッド</span>
+    <span>SUNFADED</span>
+  </header>
+
+  <div class="pad sunfaded__opener">
+    <p class="sunfaded__jp" lang="ja">サンフェーデッド</p>
+    <h2 class="sunfaded__word">SUNFADED</h2>
+    <div class="sunfaded__opener-foot micro">
+      <span>3rd single</span>
+      <span>2026.01.28</span>
+      <span lang="ja">長谷川白紙</span>
+    </div>
+  </div>
+
+  <div class="pad sunfaded__spread">
+    <div class="sunfaded__col">
+      <div class="sunfaded__screen">
+        <LoopWindow loop={work.loop!} />
+      </div>
+
+      <div class="sunfaded__motifs">
+        {
+          work.stills.map((still, index) => (
+            <div class="sunfaded__motif">
+              <Plate still={still} dither="soft" sizes="(max-width: 900px) 50vw, 24vw" />
+              <span class="sunfaded__label micro">{labels[index]}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <aside class="sunfaded__rail">
+      <p class="sunfaded__vert" lang="ja">サンフェーデッド</p>
+      <div class="sunfaded__rail-copy">
+        <p>{work.lede}</p>
+        <p class="sunfaded__rail-meta micro">Official film / 2026</p>
+      </div>
+    </aside>
+  </div>
+</Chapter>
+
+<style>
+  :global(.chapter--sunfaded) {
+    background: var(--field);
+    color: var(--ink);
+  }
+
+  .sunfaded__marker {
+    position: absolute;
+    top: clamp(22px, 4vw, 48px);
+    right: var(--margin);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    height: clamp(130px, 18vw, 220px);
+  }
+
+  .sunfaded__marker span:nth-child(3) {
+    font-family: var(--font-jp);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: none;
+  }
+
+  .sunfaded__opener {
+    padding-top: clamp(36px, 6vw, 82px);
+    padding-right: clamp(52px, 7vw, 110px);
+  }
+
+  .sunfaded__jp {
+    font-family: var(--font-jp);
+    font-size: clamp(0.75rem, 1.2vw, 0.9375rem);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: var(--muted-ink);
+  }
+
+  .sunfaded__word {
+    margin-top: 4px;
+    margin-left: calc(var(--margin) * -0.16);
+    font-family: var(--font-latin);
+    font-size: clamp(3.8rem, 16.4vw, 15rem);
+    font-weight: 800;
+    line-height: 0.72;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .sunfaded__opener-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-strong);
+    color: var(--muted-ink);
+  }
+
+  .sunfaded__spread {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+    margin-top: clamp(26px, 4vw, 58px);
+  }
+
+  .sunfaded__col {
+    grid-column: 1 / span 8;
+  }
+
+  .sunfaded__screen {
+    position: relative;
+    overflow: hidden;
+    background: var(--deep);
+  }
+
+  .sunfaded__screen :global(video) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: grayscale(0.5) contrast(1.12) brightness(1.03);
+    mix-blend-mode: multiply;
+  }
+
+  .sunfaded__screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      rgb(229 137 43 / 0.24),
+      transparent 42%,
+      rgb(146 159 221 / 0.22)
+    );
+    mix-blend-mode: color;
+  }
+
+  .sunfaded__screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%23000'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23000'/%3E%3C/svg%3E");
+    background-size: 2px 2px;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+  }
+
+  .sunfaded__motifs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gutter);
+    margin-top: clamp(12px, 2vw, 22px);
+  }
+
+  .sunfaded__motif {
+    position: relative;
+  }
+
+  .sunfaded__motif :global(.plate__img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .sunfaded__label {
+    position: absolute;
+    left: 8px;
+    bottom: 8px;
+    z-index: 3;
+    padding: 3px 5px 4px;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .sunfaded__rail {
+    grid-column: 9 / -1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    padding-left: var(--gutter);
+    border-left: 1px solid var(--line);
+  }
+
+  .sunfaded__vert {
+    align-self: flex-end;
+    font-family: var(--font-jp);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    writing-mode: vertical-rl;
+  }
+
+  .sunfaded__rail-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 28ch;
+  }
+
+  .sunfaded__rail-copy p:first-child {
+    font-size: clamp(1.125rem, 1.7vw, 1.4rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .sunfaded__rail-meta {
+    color: var(--muted-ink);
+  }
+
+  @media (max-width: 900px) {
+    .sunfaded__opener {
+      padding-right: var(--margin);
+      padding-top: 66px;
+    }
+
+    .sunfaded__word {
+      font-size: clamp(3.8rem, 17vw, 9rem);
+    }
+
+    .sunfaded__spread {
+      grid-template-columns: 1fr;
+    }
+
+    .sunfaded__col,
+    .sunfaded__rail {
+      grid-column: 1 / -1;
+    }
+
+    .sunfaded__rail {
+      flex-direction: row;
+      align-items: flex-start;
+      padding-left: 0;
+      padding-top: 16px;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .sunfaded__vert {
+      align-self: flex-start;
+      writing-mode: horizontal-tb;
+      letter-spacing: 0.12em;
+    }
+
+    .sunfaded__rail-copy {
+      max-width: 44ch;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .sunfaded__motifs {
+      grid-template-columns: 1fr;
+    }
+
+    .sunfaded__rail {
+      flex-direction: column;
+    }
+
+    .sunfaded__marker {
+      writing-mode: horizontal-tb;
+      flex-direction: row;
+      align-items: baseline;
+      height: auto;
+      gap: 8px;
+      top: 18px;
+    }
+  }
+</style>

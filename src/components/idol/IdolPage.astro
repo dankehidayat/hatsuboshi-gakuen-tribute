@@ -1,0 +1,296 @@
+---
+import Base from '../../layouts/Base.astro';
+import LoopWindow from '../LoopWindow.astro';
+import SoundPassage from '../SoundPassage.astro';
+import '../../styles/idol.css';
+import type { Idol } from '../../data/cast';
+import type { IdolProfile } from '../../data/profiles';
+
+type Neighbour = {
+  nameJp: string;
+  nameEn: string;
+  href: string;
+};
+
+type Props = {
+  idol: Idol;
+  profile: IdolProfile;
+  prev: Neighbour;
+  next: Neighbour;
+};
+
+const { idol, profile, prev, next } = Astro.props;
+
+const pageStyle = [
+  `--field:${idol.field}`,
+  `--ink:${idol.ink}`,
+  `--accent:${idol.accent}`,
+  `--accent-2:${idol.accent2}`,
+].join(';');
+
+const channel = (value: number) => {
+  const s = value / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
+
+const luminance = (hex: string) => {
+  const clean = hex.replace('#', '');
+  const full =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((piece) => piece + piece)
+          .join('')
+      : clean;
+  const int = Number.parseInt(full, 16);
+  const r = (int >> 16) & 255;
+  const g = (int >> 8) & 255;
+  const b = int & 255;
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+
+// A light ink signals a field that needs a darker text bed for small copy.
+const inkOnDark = luminance(idol.ink) > 0.5;
+const pageClass = inkOnDark ? 'idol-page idol-page--deep' : 'idol-page';
+
+const [stillA, stillB] = idol.stills;
+
+const facts = [
+  ['Age', profile.age],
+  ['Birthday', profile.birthday],
+  ['Height', profile.height],
+  ['Blood type', profile.blood],
+  ['Hometown', profile.hometown],
+  ['Hobby', profile.hobby],
+  ['Skill', profile.skill],
+];
+
+const title = `${idol.nameJp} / ${idol.nameEn}. Hatsuboshi Gakuen tribute.`;
+const description = `An unofficial character tribute to ${idol.nameEn} of 初星学園, with the official portrait and the signature film ${idol.songEn}.`;
+---
+
+<Base title={title} description={description}>
+  <div
+    class:list={[pageClass, `idol-page--${idol.slug}`]}
+    style={pageStyle}
+    data-world={idol.slug}
+  >
+    <main id="main">
+      <header class="idol-hero" data-no={idol.no}>
+        <div class="idol-hero__top idol-wrap">
+          <a class="idol-hero__home" href="/">
+            <span class="idol-hero__home-jp" lang="ja">初星学園</span>
+            <span>Unofficial tribute</span>
+          </a>
+          <div class="idol-hero__index">
+            <span>No. {idol.no}</span>
+          </div>
+        </div>
+
+        <div class="idol-hero__stage idol-wrap">
+          <div class="idol-hero__copy">
+            <p class="idol-hero__classline">
+              <span>Class {idol.classId}</span>
+              <span>Hatsuboshi Gakuen</span>
+            </p>
+
+            <h1 class="idol-hero__name">
+              <span class="idol-hero__name-jp" lang="ja">{idol.nameJp}</span>
+              <span class="idol-hero__romaji">{idol.nameEn}</span>
+            </h1>
+
+            <p class="idol-hero__cv">
+              <span class="idol-hero__cv-label">CV</span>
+              <span>{idol.cvEn}</span>
+              <span class="idol-hero__cv-jp" lang="ja">{idol.cvJp}</span>
+            </p>
+
+            <blockquote class="idol-hero__quote">
+              <p class="idol-hero__quote-jp" lang="ja">{idol.quoteJp}</p>
+              <p class="idol-hero__quote-en">{idol.quoteEn}</p>
+            </blockquote>
+
+            <a
+              class="idol-hero__profile"
+              href={idol.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Official profile <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <figure class="idol-hero__portrait">
+            <img
+              src={idol.portrait}
+              srcset={`${idol.portraitSmall} 420w, ${idol.portrait} 690w`}
+              sizes="(max-width: 980px) 88vw, 40vw"
+              width="690"
+              height="947"
+              alt={`Official portrait of ${idol.nameEn}.`}
+              fetchpriority="high"
+              decoding="async"
+            />
+            <figcaption>Official portrait</figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <section class="idol-overture" aria-labelledby="idol-overture-title" data-reveal>
+        <figure class="idol-overture__frame">
+          <img
+            src={stillA.src}
+            alt={stillA.alt}
+            width={stillA.width}
+            height={stillA.height}
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>Official film still</figcaption>
+        </figure>
+
+        <div class="idol-overture__plate">
+          <p class="idol-kicker">Signature film</p>
+          <h2 class="idol-overture__song" id="idol-overture-title" lang="ja">
+            {idol.songJp}
+          </h2>
+          <p class="idol-overture__song-en">{idol.songEn}</p>
+          <a
+            class="idol-overture__watch"
+            href={idol.watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch the film <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="idol-profile" aria-labelledby="idol-profile-title" data-reveal>
+        <span class="idol-profile__ghost" aria-hidden="true">{idol.no}</span>
+
+        <figure class="idol-profile__portrait">
+          <img
+            src={idol.portrait}
+            srcset={`${idol.portraitSmall} 420w, ${idol.portrait} 690w`}
+            sizes="(max-width: 900px) 60vw, 28vw"
+            width="690"
+            height="947"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <div class="idol-profile__copy">
+          <p class="idol-kicker">At a glance</p>
+          <h2 class="idol-profile__title" id="idol-profile-title">Profile</h2>
+
+          <dl class="idol-profile__rows">
+            {
+              facts.map(([label, value]) => (
+                <div class="idol-profile__row">
+                  <dt>{label}</dt>
+                  <dd lang="ja">{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="idol-profile__side">
+          <p class="idol-profile__stamp">
+            <span>Class</span>
+            <strong>{idol.classId}</strong>
+          </p>
+          <p class="idol-profile__stamp">
+            <span>Room</span>
+            <strong>{idol.no}</strong>
+          </p>
+          <p class="idol-profile__stamp">
+            <span>Voice</span>
+            <strong>{idol.cvEn}</strong>
+            <em lang="ja">{idol.cvJp}</em>
+          </p>
+        </div>
+      </section>
+
+      <section class="idol-loop" aria-labelledby="idol-loop-title" data-reveal>
+        <span class="idol-loop__ghost" aria-hidden="true" lang="ja">{idol.nameJp}</span>
+
+        <figure class="idol-loop__frame">
+          <LoopWindow loop={idol.loop} />
+          <figcaption>Official film loop</figcaption>
+        </figure>
+
+        <div class="idol-loop__copy">
+          <p class="idol-kicker">The loop</p>
+          <h2 class="idol-loop__title" id="idol-loop-title">One more turn</h2>
+          <p class="idol-loop__song">
+            <span lang="ja">{idol.songJp}</span>
+            <span>{idol.songEn}</span>
+          </p>
+          <SoundPassage src={idol.passage} label={idol.nameEn} />
+        </div>
+      </section>
+
+      <section class="idol-fragment" aria-labelledby="idol-fragment-title" data-reveal>
+        <figure class="idol-fragment__frame">
+          <img
+            src={stillB.src}
+            alt={stillB.alt}
+            width={stillB.width}
+            height={stillB.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <div class="idol-fragment__copy">
+          <p class="idol-kicker">One more frame</p>
+          <h2 class="idol-fragment__title" id="idol-fragment-title">The face</h2>
+          <blockquote class="idol-fragment__quote">
+            <p lang="ja">{idol.quoteJp}</p>
+            <p class="idol-fragment__quote-en">{idol.quoteEn}</p>
+          </blockquote>
+        </div>
+      </section>
+
+      <nav class="idol-neighbours" aria-labelledby="idol-neighbours-title" data-reveal>
+        <div class="idol-wrap">
+          <div class="idol-neighbours__head">
+            <p class="idol-neighbours__kicker">The cast</p>
+            <h2 class="idol-neighbours__title" id="idol-neighbours-title">More from the cast</h2>
+          </div>
+
+          <div class="idol-neighbours__grid">
+            <a
+              class="idol-neighbours__link idol-neighbours__link--prev"
+              href={prev.href}
+              aria-label={`Previous idol: ${prev.nameEn}`}
+            >
+              <span class="idol-neighbours__dir"><span aria-hidden="true">&#8592;</span> Previous</span>
+              <span class="idol-neighbours__name-jp" lang="ja">{prev.nameJp}</span>
+              <span class="idol-neighbours__name-en">{prev.nameEn}</span>
+            </a>
+
+            <a
+              class="idol-neighbours__link idol-neighbours__link--next"
+              href={next.href}
+              aria-label={`Next idol: ${next.nameEn}`}
+            >
+              <span class="idol-neighbours__dir">Next <span aria-hidden="true">&#8594;</span></span>
+              <span class="idol-neighbours__name-jp" lang="ja">{next.nameJp}</span>
+              <span class="idol-neighbours__name-en">{next.nameEn}</span>
+            </a>
+          </div>
+
+          <p class="idol-neighbours__note">
+            Unofficial tribute. Official portraits, films, and songs belong to their rights
+            holders.
+          </p>
+        </div>
+      </nav>
+    </main>
+  </div>
+</Base>

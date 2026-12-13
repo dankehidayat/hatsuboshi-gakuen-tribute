@@ -1,0 +1,141 @@
+---
+import { cast } from '../../data/cast';
+import '../../styles/footer.css';
+
+const makerLinks = [
+  {
+    href: 'https://dankehidayat.my.id',
+    label: 'Website',
+    meta: 'dankehidayat.my.id',
+  },
+  {
+    href: 'https://github.com/dankehidayat',
+    label: 'GitHub',
+    meta: 'github.com/dankehidayat',
+  },
+  {
+    href: 'https://github.com/dankehidayat/hatsuboshi-gakuen-tribute',
+    label: 'Repository',
+    meta: 'hatsuboshi-gakuen-tribute',
+  },
+];
+
+const sourceLinks = [
+  {
+    href: 'https://www.youtube.com/@hatsuboshi_gakuen',
+    label: 'YouTube',
+    meta: '@hatsuboshi_gakuen',
+  },
+  {
+    href: 'https://gakuen.idolmaster-official.jp/',
+    label: 'Official site',
+    meta: 'gakuen.idolmaster-official.jp',
+  },
+  {
+    href: 'https://gakuen-label.idolmaster-official.jp/',
+    label: 'Official label',
+    meta: 'gakuen-label.idolmaster-official.jp',
+  },
+];
+---
+
+<footer class="cast-colophon" id="credits" aria-labelledby="cast-colophon-title">
+  <span class="cast-colophon__ghost" aria-hidden="true" lang="ja">初星学園</span>
+
+  <div class="cast-colophon__frame">
+    <div class="cast-colophon__mast">
+      <p class="cast-colophon__exit">Exit / 出口</p>
+      <p class="cast-colophon__issue">Unofficial fan tribute</p>
+    </div>
+
+    <div class="cast-colophon__stage">
+      <div class="cast-colophon__credit" data-reveal>
+        <h2 class="visually-hidden" id="cast-colophon-title">
+          Hatsuboshi Gakuen colophon, created by Danke Hidayat
+        </h2>
+
+        <p class="cast-colophon__kicker">Created by</p>
+
+        <p class="cast-colophon__name">
+          <a
+            href="https://dankehidayat.my.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Danke Hidayat, creator website"
+          >
+            <span>DANKE</span>
+            <span>HIDAYAT</span>
+          </a>
+        </p>
+      </div>
+
+      <nav class="cast-colophon__nav" aria-label="Creator and official source links">
+        <div class="cast-colophon__group">
+          <h3 class="cast-colophon__label">The maker</h3>
+          <ul class="cast-colophon__list">
+            {
+              makerLinks.map((link) => (
+                <li>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    <span class="cast-colophon__link-label">
+                      {link.label} <span aria-hidden="true">↗</span>
+                    </span>
+                    <span class="cast-colophon__link-meta">{link.meta}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="cast-colophon__group">
+          <h3 class="cast-colophon__label">Official sources</h3>
+          <ul class="cast-colophon__list">
+            {
+              sourceLinks.map((link) => (
+                <li>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    <span class="cast-colophon__link-label">
+                      {link.label} <span aria-hidden="true">↗</span>
+                    </span>
+                    <span class="cast-colophon__link-meta">{link.meta}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="cast-colophon__register">
+      <div class="cast-colophon__register-head">
+        <span>Colour register / 十四人</span>
+        <span>01 / 14</span>
+      </div>
+      <div class="cast-colophon__swatches" aria-hidden="true">
+        {
+          cast.map((idol) => (
+            <span
+              class="cast-colophon__swatch"
+              style={`--field:${idol.field};--accent:${idol.accent};--accent2:${idol.accent2};`}
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="cast-colophon__base">
+      <p class="cast-colophon__motto">
+        Fourteen students. Three classes. One school.
+      </p>
+      <p class="cast-colophon__stamp">2026</p>
+    </div>
+
+    <p class="cast-colophon__disclaimer">
+      An unofficial fan tribute. Not affiliated with Bandai Namco Entertainment
+      or ASOBINOTES. Portraits, films, and songs belong to their credited
+      owners.
+    </p>
+  </div>
+</footer>

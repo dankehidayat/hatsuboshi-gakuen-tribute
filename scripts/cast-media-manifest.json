@@ -1,0 +1,202 @@
+{
+  "note": "Source mapping for the official cast material. Never render these values as copy on the page.",
+  "rights": "Bandai Namco Entertainment, ASOBINOTES, and the respective creators",
+  "cast": [
+    {
+      "slug": "saki",
+      "name": "Saki Hanami",
+      "class": "1-1",
+      "film": "Fighting My Way",
+      "videoId": "T1GK55fsIhw",
+      "year": 2024,
+      "stills": [
+        { "file": "still-01.webp", "at": 20 },
+        { "file": "still-02.webp", "at": 130 }
+      ],
+      "loop": { "file": "loop", "from": 18, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+    },
+    {
+      "slug": "temari",
+      "name": "Temari Tsukimura",
+      "class": "1-1",
+      "film": "Luna say maybe",
+      "videoId": "Sq5Dj0U06vQ",
+      "year": 2024,
+      "stills": [
+        { "file": "still-01.webp", "at": 39.9 },
+        { "file": "still-02.webp", "at": 132.9 }
+      ],
+      "loop": { "file": "loop", "from": 38, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+    },
+    {
+      "slug": "kotone",
+      "name": "Kotone Fujita",
+      "class": "1-1",
+      "film": "世界一可愛い私",
+      "videoId": "cHaEJgn4HYc",
+      "year": 2024,
+      "stills": [
+        { "file": "still-01.webp", "at": 23.8 },
+        { "file": "still-02.webp", "at": 131 }
+      ],
+      "loop": { "file": "loop", "from": 20, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+    },
+    {
+      "slug": "lilja",
+      "name": "Lilja Katsuragi",
+      "class": "1-1",
+      "film": "白線",
+      "videoId": "m4VahiqP9vA",
+      "year": 2024,
+      "stills": [
+        { "file": "still-01.webp", "at": 10.9 },
+        { "file": "still-02.webp", "at": 130.5 }
+      ],
+      "loop": { "file": "loop", "from": 8, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+    },
+    {
+      "slug": "sumika",
+      "name": "Sumika Shiun",
+      "class": "1-1",
+      "film": "キミとセミブルー",
+      "videoId": "Z-LWjF5J6Mw",
+      "year": 2026,
+      "stills": [
+        { "file": "still-01.webp", "at": 59 },
+        { "file": "still-02.webp", "at": 177.2 }
+      ],
+      "loop": { "file": "loop", "from": 55, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+    },
+    {
+      "slug": "china",
+      "name": "China Kuramoto",
+      "class": "1-2",
+      "film": "Wonder Scale",
+      "videoId": "NkC8ahzYm3k",
+      "year": 2024,
+      "stills": [
+        { "file": "still-01.webp", "at": 27.3 },
+        { "file": "still-02.webp", "at": 191.3 }
+      ],
+      "loop": { "file": "loop", "from": 24, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+    },
+    {
+      "slug": "hiro",
+      "name": "Hiro Shinosawa",
+      "class": "1-2",
+      "film": "め",
+      "videoId": "lYafXo-rjU8",
+      "year": 2026,
+      "stills": [
+        { "file": "still-01.webp", "at": 45 },
+        { "file": "still-02.webp", "at": 178 }
+      ],
+      "loop": { "file": "loop", "from": 42, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+    },
+    {
+      "slug": "ume",
+      "name": "Ume Hanami",
+      "class": "1-2",
+      "film": "The Rolling Riceball",
+      "videoId": "FL-NhmFGQYw",
+      "year": 2024,
+      "stills": [
+        { "file": "still-01.webp", "at": 67.1 },
+        { "file": "still-02.webp", "at": 143.9 }
+      ],
+      "loop": { "file": "loop", "from": 64, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+    },
+    {
+      "slug": "misuzu",
+      "name": "Misuzu Hataya",
+      "class": "1-2",
+      "film": "ツキノカメ",
+      "videoId": "E74wm1P6CPI",
+      "year": 2025,
+      "stills": [
+        { "file": "still-01.webp", "at": 85.2 },
+        { "file": "still-02.webp", "at": 199 }
+      ],
+      "loop": { "file": "loop", "from": 82, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+    },
+    {
+      "slug": "kanae",
+      "name": "Kanae Hiwatari",
+      "class": "1-2",
+      "film": "メタモルフォーゼ",
+      "videoId": "Y_I_NOHVwzI",
+      "year": 2026,
+      "stills": [
+        { "file": "still-01.webp", "at": 61.5 },
+        { "file": "still-02.webp", "at": 143.4 }
+      ],
+      "loop": { "file": "loop", "from": 60, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 35, "seconds": 60 }
+    },
+    {
+      "slug": "mao",
+      "name": "Mao Arimura",
+      "class": "3-1",
+      "film": "見て",
+      "videoId": "nKO8cTM9jrI",
+      "year": 2025,
+      "stills": [
+        { "file": "still-01.webp", "at": 45.8 },
+        { "file": "still-02.webp", "at": 244.4 }
+      ],
+      "loop": { "file": "loop", "from": 42, "seconds": 10, "width": 960, "height": 408 },
+      "passage": { "file": "passage.mp3", "from": 40, "seconds": 60 }
+    },
+    {
+      "slug": "rinami",
+      "name": "Rinami Himesaki",
+      "class": "3-1",
+      "film": "SUGAR FLAVOR",
+      "videoId": "z2WzTPOIWkE",
+      "year": 2026,
+      "stills": [
+        { "file": "still-01.webp", "at": 28.2 },
+        { "file": "still-02.webp", "at": 112.8 }
+      ],
+      "loop": { "file": "loop", "from": 108, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+    },
+    {
+      "slug": "sena",
+      "name": "Sena Juo",
+      "class": "3-1",
+      "film": "小さな野望",
+      "videoId": "UwA_4TafA_g",
+      "year": 2024,
+      "stills": [
+        { "file": "still-01.webp", "at": 81.3 },
+        { "file": "still-02.webp", "at": 211.5 }
+      ],
+      "loop": { "file": "loop", "from": 78, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 45, "seconds": 60 }
+    },
+    {
+      "slug": "tsubame",
+      "name": "Tsubame Amaya",
+      "class": "3-1",
+      "film": "クライアイ",
+      "videoId": "Ik1VyCRlAts",
+      "year": 2026,
+      "stills": [
+        { "file": "still-01.webp", "at": 10.6 },
+        { "file": "still-02.webp", "at": 159.3 }
+      ],
+      "loop": { "file": "loop", "from": 8, "seconds": 10 },
+      "passage": { "file": "passage.mp3", "from": 30, "seconds": 60 }
+    }
+  ]
+}

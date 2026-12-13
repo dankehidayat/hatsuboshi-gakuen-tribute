@@ -1,0 +1,52 @@
+---
+import type { Work } from '../data/programme';
+import SoundPassage from './SoundPassage.astro';
+
+type Props = {
+  work: Work;
+  next?: Work;
+  class?: string;
+  caption?: string;
+};
+
+const { work, next, class: className, caption = work.credits } = Astro.props;
+---
+
+<section
+  class:list={['chapter', `chapter--${work.slug}`, className]}
+  id={work.slug}
+  style={`--field:${work.field};--deep:${work.deep};--accent:${work.accent};--ink:${work.ink};`}
+>
+  <slot />
+
+  <footer class="chapter__foot pad">
+    <p class="chapter__caption">{caption}</p>
+    <div class="chapter__tools">
+      {work.passage && <SoundPassage src={work.passage} label={work.jp} />}
+      {
+        work.watchUrl && (
+          <a
+            class="chapter__watch"
+            href={work.watchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {work.watchLabel} <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  </footer>
+
+  {
+    next && (
+      <a class="chapter__next pad" href={`#${next.slug}`}>
+        <span class="micro">Next</span>
+        <span class="chapter__next-name">
+          <span lang="ja">{next.jp}</span> <em>{next.en}</em>
+        </span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    )
+  }
+</section>

@@ -1,0 +1,28 @@
+---
+import type { Loop } from '../data/programme';
+
+type Props = {
+  loop: Loop;
+  class?: string;
+};
+
+const { loop, class: className } = Astro.props;
+---
+
+<div class:list={['loop-window', className]}>
+  <video
+    class="loop-window__video"
+    data-loop-window
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={loop.poster}
+    width={loop.width}
+    height={loop.height}
+    aria-label={loop.label}
+  >
+    <source src={loop.av1} type='video/mp4; codecs="av01.0.05M.10"' />
+    <source src={loop.h264} type='video/mp4; codecs="avc1.4D4032"' />
+  </video>
+</div>

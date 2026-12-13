@@ -1,0 +1,207 @@
+---
+import Chapter from '../Chapter.astro';
+import LoopWindow from '../LoopWindow.astro';
+import Plate from '../Plate.astro';
+import { bySlug } from '../../data/programme';
+
+const work = bySlug.koukei;
+const next = bySlug.mekurume;
+---
+
+<Chapter work={work} next={next}>
+  <header class="koukei__marker marker">
+    <span class="marker__no">03</span>
+    <span class="marker__jp" lang="ja">光景</span>
+    <span class="marker__en">Koukei</span>
+    <span class="marker__year">2024</span>
+  </header>
+
+  <div class="pad koukei__grid">
+    <div class="koukei__a">
+      <Plate still={work.stills[0]} eager sizes="(max-width: 900px) 100vw, 58vw" />
+    </div>
+
+    <div class="koukei__copy">
+      <p class="koukei__lede">{work.lede}</p>
+      <p class="koukei__note">
+        Cut-paper walls, flowers, a hand, a crow. Each shot adds another piece to the
+        same frame.
+      </p>
+    </div>
+
+    <div class="koukei__b">
+      <Plate still={work.stills[1]} sizes="(max-width: 900px) 100vw, 42vw" />
+    </div>
+
+    <div class="koukei__window">
+      <LoopWindow loop={work.loop!} />
+    </div>
+
+    <div class="koukei__c">
+      <Plate still={work.stills[2]} sizes="(max-width: 900px) 50vw, 24vw" />
+    </div>
+    <div class="koukei__d">
+      <Plate still={work.stills[3]} dither="hard" sizes="(max-width: 900px) 50vw, 18vw" />
+    </div>
+  </div>
+</Chapter>
+
+<style>
+  :global(.chapter--koukei) {
+    background: var(--field);
+    color: var(--ink);
+  }
+
+  .koukei__marker {
+    position: absolute;
+    top: clamp(22px, 4vw, 48px);
+    left: var(--margin);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+    padding: 8px 12px 9px;
+    background: #f4ecd8;
+    border: 1px solid var(--ink);
+    box-shadow: 4px 4px 0 rgb(34 48 44 / 0.16);
+  }
+
+  .koukei__marker .marker__no,
+  .koukei__marker .marker__year {
+    color: #4d6a60;
+  }
+
+  .koukei__marker .marker__jp {
+    font-size: 1.0625rem;
+    font-weight: 900;
+  }
+
+  .koukei__marker .marker__en {
+    color: #4d6a60;
+  }
+
+  .koukei__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+    padding-top: clamp(78px, 9vw, 118px);
+  }
+
+  .koukei__a {
+    grid-column: 1 / span 7;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  .koukei__copy {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    padding-top: 6px;
+  }
+
+  .koukei__lede {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+  }
+
+  .koukei__note {
+    margin-top: 18px;
+    max-width: 34ch;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #40584f;
+  }
+
+  .koukei__b {
+    grid-column: 9 / -1;
+    grid-row: 2;
+    margin-top: clamp(8px, 2vw, 26px);
+  }
+
+  .koukei__window {
+    grid-column: 1 / span 7;
+    grid-row: 3;
+    margin-top: clamp(12px, 2.5vw, 34px);
+    background: #0d1714;
+  }
+
+  .koukei__c {
+    grid-column: 8 / span 3;
+    grid-row: 3;
+    margin-top: clamp(12px, 2.5vw, 34px);
+  }
+
+  .koukei__d {
+    grid-column: 11 / -1;
+    grid-row: 3;
+    margin-top: clamp(12px, 2.5vw, 34px);
+  }
+
+  .koukei__c :global(.plate__img),
+  .koukei__d :global(.plate__img) {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  @media (max-width: 900px) {
+    .koukei__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .koukei__a,
+    .koukei__copy,
+    .koukei__b,
+    .koukei__window,
+    .koukei__c,
+    .koukei__d {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .koukei__copy {
+      padding-top: 4px;
+    }
+
+    .koukei__lede,
+    .koukei__note {
+      max-width: 46ch;
+    }
+
+    .koukei__b,
+    .koukei__window,
+    .koukei__c,
+    .koukei__d {
+      margin-top: 0;
+    }
+
+    .koukei__c,
+    .koukei__d {
+      display: inline-block;
+      width: calc(50% - var(--gutter) / 2);
+      margin-right: var(--gutter);
+      vertical-align: top;
+    }
+
+    .koukei__d {
+      margin-right: 0;
+    }
+
+    .koukei__c :global(.plate__img),
+    .koukei__d :global(.plate__img) {
+      aspect-ratio: 4 / 5;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .koukei__c,
+    .koukei__d {
+      display: block;
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+</style>

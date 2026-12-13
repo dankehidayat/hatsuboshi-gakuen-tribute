@@ -1,0 +1,43 @@
+---
+import CastPanel from './CastPanel.astro';
+import type { Idol } from '../../data/cast';
+
+type Wing = {
+  id: string;
+  jp: string;
+  en: string;
+  layout: 'corridor' | 'notice' | 'stage';
+  line: string;
+  idols: Idol[];
+};
+
+type Props = {
+  wing: Wing;
+  no: string;
+};
+
+const { wing, no } = Astro.props;
+---
+
+<section class:list={['cast-class', `cast-class--${wing.id}`]} id={`class-${wing.id}`}>
+  <header class="cast-class__intro pad" data-reveal>
+    <span class="cast-class__no" aria-hidden="true">{no}</span>
+    <div class="cast-class__title">
+      <p class="cast-class__eyebrow micro">{wing.en}</p>
+      <h2 class="cast-class__jp" lang="ja">{wing.jp}</h2>
+      <p class="cast-class__line">{wing.line}</p>
+    </div>
+    <span class="cast-class__rule" aria-hidden="true"></span>
+  </header>
+
+  <div
+    class:list={['cast-class__wing', `cast-class__wing--${wing.layout}`]}
+    data-stage={wing.layout === 'stage' ? '' : undefined}
+  >
+    {
+      wing.idols.map((idol, index) => (
+        <CastPanel idol={idol} eager={wing.id === '1-1' && index === 0} />
+      ))
+    }
+  </div>
+</section>

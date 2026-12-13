@@ -1,0 +1,428 @@
+/* ============================================================
+   CAST COLOPHON / CLOSING PLATE
+   A full viewport ink field. One credit, one school, fourteen
+   colours. Every selector stays inside .cast-colophon; tokens
+   come from global.css and are never redefined there.
+   ============================================================ */
+
+.cast-colophon {
+  --footer-rule: color-mix(in srgb, var(--paper) 22%, transparent);
+  --footer-rule-soft: color-mix(in srgb, var(--paper) 13%, transparent);
+  --footer-body: color-mix(in srgb, var(--paper) 80%, transparent);
+  --footer-meta: color-mix(in srgb, var(--paper) 68%, transparent);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(26px, 4.2vw, 58px) var(--margin) clamp(22px, 3.2vw, 42px);
+  overflow: clip;
+  background-color: var(--ink);
+  background-image: radial-gradient(
+    92% 72% at 100% 0%,
+    color-mix(in srgb, var(--amber) 10%, transparent),
+    transparent 62%
+  );
+  color: var(--paper);
+  border-top: 1px solid color-mix(in srgb, var(--amber) 62%, transparent);
+}
+
+/* ---------- the school, as a background layer ---------- */
+
+.cast-colophon__ghost {
+  position: absolute;
+  z-index: 0;
+  top: clamp(84px, 14vh, 180px);
+  right: calc(var(--margin) * -0.5);
+  margin: 0;
+  font-family: var(--font-mincho);
+  font-size: clamp(6.5rem, 18vw, 20rem);
+  font-weight: 600;
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--paper) 4%, transparent);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--paper) 13%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cast-colophon__frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: clamp(24px, 4.5vh, 56px);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+/* ---------- mast ---------- */
+
+.cast-colophon__mast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-bottom: clamp(10px, 1.6vh, 18px);
+  border-bottom: 1px solid var(--footer-rule);
+}
+
+.cast-colophon__exit,
+.cast-colophon__issue {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.cast-colophon__exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper);
+}
+
+.cast-colophon__exit::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--amber);
+}
+
+.cast-colophon__issue {
+  color: var(--footer-meta);
+  text-align: right;
+}
+
+/* ---------- credit stage ---------- */
+
+.cast-colophon__stage {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.6fr) minmax(min(280px, 100%), 0.7fr);
+  gap: clamp(34px, 5vw, 92px);
+  align-items: end;
+  align-content: end;
+  padding-block: clamp(18px, 3vh, 36px) clamp(8px, 2vh, 24px);
+}
+
+.cast-colophon__credit {
+  min-width: 0;
+}
+
+.cast-colophon__kicker {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.cast-colophon__kicker::after {
+  content: '';
+  flex: 1;
+  max-width: min(240px, 30vw);
+  height: 1px;
+  background: color-mix(in srgb, var(--amber) 55%, transparent);
+}
+
+.cast-colophon__name {
+  margin: clamp(10px, 1.8vh, 22px) 0 0;
+  font-family: var(--font-latin);
+  font-size: clamp(3.25rem, 13.2vw, 14.5rem);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.055em;
+}
+
+.cast-colophon__name a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.04em;
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: clamp(2px, 0.55vw, 7px);
+  text-underline-offset: clamp(6px, 1vw, 14px);
+  transition:
+    color 0.3s var(--ease),
+    text-decoration-color 0.35s var(--ease);
+}
+
+.cast-colophon__name a:hover,
+.cast-colophon__name a:focus-visible {
+  color: var(--paper);
+  text-decoration-color: var(--amber);
+}
+
+.cast-colophon__name span {
+  display: block;
+}
+
+.cast-colophon__name span + span {
+  margin-left: clamp(0px, 7vw, 120px);
+}
+
+/* ---------- link groups ---------- */
+
+.cast-colophon__nav {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3.4vh, 40px);
+  padding-left: clamp(0px, 3vw, 44px);
+  border-left: 1px solid var(--footer-rule-soft);
+  padding-bottom: 0.35em;
+}
+
+.cast-colophon__group {
+  display: grid;
+  gap: 8px;
+}
+
+.cast-colophon__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--peri);
+}
+
+.cast-colophon__list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cast-colophon__list li {
+  border-bottom: 1px solid var(--footer-rule-soft);
+}
+
+.cast-colophon__list a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 9px 0 10px;
+  color: var(--paper);
+  text-decoration: none;
+  transition: color 0.25s var(--ease);
+}
+
+.cast-colophon__link-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-latin);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.cast-colophon__link-label > span {
+  font-size: 0.85em;
+  color: var(--amber);
+}
+
+.cast-colophon__link-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--footer-meta);
+  overflow-wrap: anywhere;
+  transition: color 0.25s var(--ease);
+}
+
+.cast-colophon__list a:hover {
+  color: var(--amber);
+}
+
+.cast-colophon__list a:hover .cast-colophon__link-meta,
+.cast-colophon__list a:focus-visible .cast-colophon__link-meta {
+  color: color-mix(in srgb, var(--paper) 86%, transparent);
+}
+
+/* ---------- fourteen colour register ---------- */
+
+.cast-colophon__register-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 9px 11px;
+  border-top: 1px solid var(--footer-rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--footer-meta);
+}
+
+.cast-colophon__register-head span:last-child {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.cast-colophon__swatches {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px;
+  height: clamp(22px, 3.2vh, 38px);
+}
+
+.cast-colophon__swatch {
+  min-width: 0;
+  background: linear-gradient(
+    180deg,
+    var(--field) 0 58%,
+    var(--accent) 58% 82%,
+    var(--accent2) 82% 100%
+  );
+}
+
+/* ---------- base line ---------- */
+
+.cast-colophon__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: clamp(12px, 1.8vh, 20px);
+  border-top: 1px solid var(--footer-rule);
+}
+
+.cast-colophon__motto {
+  margin: 0;
+  font-family: var(--font-mincho);
+  font-size: clamp(1.1rem, 1.9vw, 1.55rem);
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: var(--paper);
+}
+
+.cast-colophon__stamp {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--peri);
+}
+
+.cast-colophon__disclaimer {
+  max-width: 74ch;
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: 0.82rem;
+  line-height: 1.62;
+  color: var(--footer-body);
+  text-wrap: pretty;
+}
+
+/* ---------- reveal, shared with the page script ---------- */
+
+.cast-colophon [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.cast-colophon [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+html.no-js .cast-colophon [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .cast-colophon__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(30px, 5vh, 54px);
+    align-items: start;
+  }
+
+  .cast-colophon__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 40px);
+    padding-left: 0;
+    padding-top: clamp(20px, 3vh, 30px);
+    padding-bottom: 0;
+    border-left: 0;
+    border-top: 1px solid var(--footer-rule-soft);
+  }
+}
+
+@media (max-width: 560px) {
+  .cast-colophon__ghost {
+    top: 16%;
+    right: -28vw;
+    font-size: clamp(7rem, 30vw, 12rem);
+  }
+
+  .cast-colophon__name {
+    font-size: clamp(2.9rem, 15.4vw, 5rem);
+  }
+
+  .cast-colophon__name span + span {
+    margin-left: 0.06em;
+  }
+
+  .cast-colophon__nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cast-colophon__register-head span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-colophon [data-reveal],
+  .cast-colophon [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cast-colophon,
+  .cast-colophon *,
+  .cast-colophon *::before,
+  .cast-colophon *::after {
+    transition: none !important;
+  }
+}

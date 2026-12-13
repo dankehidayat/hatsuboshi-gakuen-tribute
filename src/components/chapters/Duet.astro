@@ -1,0 +1,181 @@
+---
+import Chapter from '../Chapter.astro';
+import LoopWindow from '../LoopWindow.astro';
+import Plate from '../Plate.astro';
+import { bySlug } from '../../data/programme';
+
+const work = bySlug.duet;
+---
+
+<Chapter work={work}>
+  <header class="duet__marker">
+    <span>09</span>
+    <span>2026</span>
+    <span lang="ja">みちなるひろがる</span>
+    <span>Unknown Unbound</span>
+  </header>
+
+  <div class="pad duet__names">
+    <h2 lang="ja">篠澤広</h2>
+    <span>and</span>
+    <h2 lang="ja">倉本千奈</h2>
+  </div>
+
+  <div class="pad duet__spread">
+    <div class="duet__wide">
+      <Plate still={work.stills[0]} eager sizes="(max-width: 900px) 100vw, 64vw" />
+    </div>
+    <div class="duet__window">
+      <LoopWindow loop={work.loop!} />
+    </div>
+  </div>
+
+  <div class="pad duet__copy">
+    <p class="duet__lede">{work.lede}</p>
+    <p class="duet__credit">Written by <span lang="ja">いよわ</span></p>
+  </div>
+</Chapter>
+
+<style>
+  :global(.chapter--duet) {
+    background: linear-gradient(180deg, #f4e6cf 0%, #e8d2b3 62%, #f4e6cf 100%);
+    color: var(--ink);
+    padding-top: 0;
+  }
+
+  .duet__marker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px 14px;
+    padding: 24px var(--margin) 0;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7b4a3c;
+  }
+
+  .duet__marker span:nth-child(3) {
+    font-family: var(--font-jp);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: none;
+  }
+
+  .duet__names {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px clamp(14px, 2.4vw, 30px);
+    padding-top: clamp(30px, 5vw, 64px);
+    padding-bottom: clamp(18px, 3vw, 34px);
+  }
+
+  .duet__names h2 {
+    font-family: var(--font-jp);
+    font-size: clamp(2rem, 5vw, 4.6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .duet__names span {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7b4a3c;
+  }
+
+  .duet__spread {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: end;
+  }
+
+  .duet__wide {
+    grid-column: 1 / span 8;
+    margin: 0;
+  }
+
+  .duet__wide :global(.plate__img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    filter: saturate(0.95) contrast(1.03);
+  }
+
+  .duet__window {
+    grid-column: 9 / -1;
+    align-self: end;
+    border-top: 2px solid #e98a4a;
+    padding-top: 6px;
+  }
+
+  .duet__window :global(video) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .duet__copy {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    padding-top: clamp(20px, 3vw, 36px);
+    padding-bottom: clamp(30px, 5vw, 60px);
+  }
+
+  .duet__lede {
+    grid-column: 1 / span 7;
+    max-width: 24ch;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+
+  .duet__credit {
+    grid-column: 9 / -1;
+    align-self: end;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7b4a3c;
+  }
+
+  @media (max-width: 900px) {
+    .duet__spread {
+      grid-template-columns: 1fr;
+    }
+
+    .duet__wide,
+    .duet__window {
+      grid-column: 1 / -1;
+    }
+
+    .duet__window {
+      margin-top: 4px;
+    }
+
+    .duet__copy {
+      grid-template-columns: 1fr;
+    }
+
+    .duet__lede,
+    .duet__credit {
+      grid-column: 1 / -1;
+    }
+
+    .duet__credit {
+      margin-top: 10px;
+    }
+  }
+</style>

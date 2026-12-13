@@ -1,0 +1,120 @@
+---
+import type { Idol } from '../../data/cast';
+import LoopWindow from '../LoopWindow.astro';
+import SoundPassage from '../SoundPassage.astro';
+
+type Props = {
+  idol: Idol;
+  eager?: boolean;
+};
+
+const { idol, eager = false } = Astro.props;
+const href = idol.slug === 'hiro' ? '/hiro' : `/${idol.slug}`;
+const sameSong = idol.songJp === idol.songEn;
+const nameWords = idol.nameEn.split(' ');
+---
+
+<article
+  class:list={['room', `room--${idol.layout}`, `room--${idol.slug}`]}
+  id={idol.slug}
+  style={`--field:${idol.field};--ink:${idol.ink};--accent:${idol.accent};--accent-2:${idol.accent2};`}
+  data-room={idol.slug}
+  data-world={idol.slug}
+  data-reveal
+>
+  <header class="room__top">
+    <span>Room {idol.no}</span>
+    <span class="room__signal">{idol.songEn}</span>
+    <span>{idol.year}</span>
+  </header>
+
+  <div class="room__stage">
+    <div class="room__copy">
+      <p class="room__jp" lang="ja">{idol.nameJp}</p>
+      <h3 class="room__en">
+        {nameWords.map((word) => <span>{word}</span>)}
+      </h3>
+
+      <p class="room__cv">
+        CV {idol.cvEn} <span lang="ja">{idol.cvJp}</span>
+      </p>
+
+      <blockquote class="room__quote">
+        <p lang="ja">{idol.quoteJp}</p>
+        <p class="room__quote-en">{idol.quoteEn}</p>
+      </blockquote>
+
+      <p class="room__film">
+        <span class="room__label">Signature film</span>
+        <span lang="ja">{idol.songJp}</span>
+        {!sameSong && <span class="room__film-en">{idol.songEn}</span>}
+      </p>
+
+      <div class="room__sound">
+        <SoundPassage src={idol.passage} label={`${idol.nameEn}, ${idol.songEn}`} />
+      </div>
+
+      <div class="room__links">
+        <a class="room__open" href={href}>
+          Open page <span aria-hidden="true">→</span>
+        </a>
+        <a class="room__link" href={idol.watchUrl} target="_blank" rel="noopener noreferrer">
+          Watch
+        </a>
+        <a class="room__link" href={idol.profileUrl} target="_blank" rel="noopener noreferrer">
+          Profile
+        </a>
+        {
+          idol.slug === 'hiro' && (
+            <span class="room__extra">
+              Seven works / <span lang="ja">全七作</span>
+            </span>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="room__art">
+      <span class="room__ghost" aria-hidden="true">{nameWords[0]}</span>
+
+      <figure class="room__still room__still--first">
+        <img
+          src={idol.stills[0].src}
+          alt={idol.stills[0].alt}
+          width={idol.stills[0].width}
+          height={idol.stills[0].height}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <figure class="room__still room__still--second">
+        <img
+          src={idol.stills[1].src}
+          alt={idol.stills[1].alt}
+          width={idol.stills[1].width}
+          height={idol.stills[1].height}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="room__loop">
+        <LoopWindow loop={idol.loop} />
+      </div>
+
+      <a class="room__portrait" href={href} aria-label={`Open the page of ${idol.nameEn}`}>
+        <img
+          src={idol.portrait}
+          srcset={`${idol.portraitSmall} 420w, ${idol.portrait} 690w`}
+          sizes="(max-width: 700px) 72vw, 42vw"
+          width="690"
+          height="947"
+          alt={`Official portrait of ${idol.nameEn}.`}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : 'auto'}
+        />
+      </a>
+    </div>
+  </div>
+</article>

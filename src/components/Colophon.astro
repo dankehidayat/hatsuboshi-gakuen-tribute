@@ -1,0 +1,44 @@
+---
+const links = [
+  {
+    href: 'https://www.youtube.com/@hatsuboshi_gakuen',
+    label: '初星学園, official channel',
+  },
+  {
+    href: 'https://gakuen.idolmaster-official.jp/idol/hiro/',
+    label: '篠澤広, character page',
+  },
+  {
+    href: 'https://gakuen-label.idolmaster-official.jp/',
+    label: '初星学園 label',
+  },
+];
+---
+
+<footer class="colophon pad" id="margin" aria-labelledby="colophon-title">
+  <header class="marker marker--paper">
+    <span class="marker__no">10</span>
+    <span class="marker__jp" lang="ja" id="colophon-title">余白</span>
+    <span class="marker__en">The margin</span>
+  </header>
+
+  <div class="colophon__grid">
+    <p class="colophon__claim">
+      Unofficial. The songs, films, and character belong to Bandai Namco Entertainment and
+      the credited writers, directors, and performers.
+    </p>
+
+    <nav class="colophon__links" aria-label="Official sources">
+      {links.map((link) => (
+        <a href={link.href} target="_blank" rel="noopener noreferrer">
+          {link.label} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <div class="colophon__end">
+    <span class="micro">篠澤広 / 2026</span>
+    <span class="micro">A tribute in seven parts</span>
+  </div>
+</footer>

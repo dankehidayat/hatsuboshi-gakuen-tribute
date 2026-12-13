@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Filters from '../components/Filters.astro';
+import ProgrammeCover from '../components/ProgrammeCover.astro';
+import Profile from '../components/Profile.astro';
+import ProgrammeIndex from '../components/ProgrammeIndex.astro';
+import Koukei from '../components/chapters/Koukei.astro';
+import Mekurume from '../components/chapters/Mekurume.astro';
+import Contrast from '../components/chapters/Contrast.astro';
+import Sunfaded from '../components/chapters/Sunfaded.astro';
+import Contemporary from '../components/chapters/Contemporary.astro';
+import Me from '../components/chapters/Me.astro';
+import Duet from '../components/chapters/Duet.astro';
+import Colophon from '../components/Colophon.astro';
+import CastColophon from '../components/cast/CastColophon.astro';
+---
+
+<Base
+  title="篠澤広 / Hiro Shinosawa. Seven works. An unofficial tribute."
+  description="A tribute to seven works by 篠澤広 of 初星学園: six solo songs, five solo films, and one duet. Official stills and passages."
+>
+  <Filters />
+  <ProgrammeCover backHref="/" />
+
+  <main id="main">
+    <Profile />
+    <ProgrammeIndex />
+    <Koukei />
+    <Mekurume />
+    <Contrast />
+    <Sunfaded />
+    <Contemporary />
+    <Me />
+    <Duet />
+    <Colophon />
+  </main>
+
+  <CastColophon />
+</Base>

@@ -1,0 +1,90 @@
+---
+type Props = {
+  src: string;
+  label: string;
+};
+
+const { src, label } = Astro.props;
+---
+
+<div class="sound" data-passage data-passage-title={label}>
+  <button
+    class="sound__button"
+    type="button"
+    data-passage-toggle
+    data-passage-title={label}
+    aria-pressed="false"
+    aria-label={`Unmute the passage of ${label}`}
+  >
+    <svg class="sound__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 9h4l5-4v14l-5-4H4z" />
+      <path class="sound__wave" d="M16.5 8.2a5 5 0 0 1 0 7.6" />
+      <path class="sound__wave" d="M18.8 5.8a8.4 8.4 0 0 1 0 12.4" />
+      <path class="sound__slash" d="M3.5 3.5l17 17" />
+    </svg>
+    <span class="sound__label" data-passage-label>Sound off</span>
+  </button>
+  <audio data-passage-audio muted preload="none" src={src}></audio>
+</div>
+
+<style>
+  .sound {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sound__button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 10px 6px 8px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .sound__button:hover,
+  .sound__button:focus-visible {
+    background: currentColor;
+  }
+
+  .sound__button:hover .sound__label,
+  .sound__button:hover .sound__icon,
+  .sound__button:focus-visible .sound__label,
+  .sound__button:focus-visible .sound__icon {
+    color: var(--field, #f5f0e4);
+  }
+
+  .sound__icon {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    flex: none;
+  }
+
+  .sound__wave {
+    display: none;
+  }
+
+  .sound__slash {
+    display: block;
+  }
+
+  .sound__button[aria-pressed='true'] .sound__wave {
+    display: block;
+  }
+
+  .sound__button[aria-pressed='true'] .sound__slash {
+    display: none;
+  }
+</style>

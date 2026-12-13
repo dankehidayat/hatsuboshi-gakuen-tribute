@@ -1,0 +1,149 @@
+---
+import { cast } from '../../data/cast';
+
+const first = cast[0];
+---
+
+<header class="tribute-hero" id="cover">
+  <div class="tribute-hero__rule pad">
+    <span>初星学園 / HATSUBOSHI GAKUEN</span>
+    <span>AN UNOFFICIAL TRIBUTE / 2026</span>
+  </div>
+
+  <div class="tribute-hero__stage pad">
+    <div class="tribute-hero__title">
+      <p class="tribute-hero__eyebrow micro">An unofficial tribute</p>
+      <h1 class="tribute-hero__name" lang="ja">
+        <span>初星</span>
+        <span>学園</span>
+      </h1>
+      <p class="tribute-hero__latin">HATSUBOSHI GAKUEN</p>
+      <p class="tribute-hero__lede">Fourteen students.<br />Three classes.<br />One school.</p>
+      <p class="tribute-hero__note">
+        Official portraits, films, and songs.<br />
+        Links to the official pages.
+      </p>
+      <a class="tribute-hero__enter" href="#class-1-1">
+        <span>Choose a door</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+
+    <div class="tribute-hero__board" data-hero>
+      <a
+        class="tribute-hero__portrait"
+        href={`#${first.slug}`}
+        data-hero-link
+        aria-label={`Open the door of ${first.nameEn}`}
+      >
+        {
+          cast.map((idol, index) => (
+            <img
+              class:list={['tribute-hero__layer', index === 0 && 'is-active']}
+              src={idol.portrait}
+              width="690"
+              height="947"
+              alt=""
+              loading={index < 4 ? 'eager' : 'lazy'}
+              data-hero-layer
+            />
+          ))
+        }
+        <span class="tribute-hero__shade" aria-hidden="true"></span>
+        <span class="tribute-hero__caption">
+          <span class="tribute-hero__jp" lang="ja" data-hero-name-jp>{first.nameJp}</span>
+          <span class="tribute-hero__en" data-hero-name-en>{first.nameEn}</span>
+          <span class="tribute-hero__class" data-hero-class>{first.classId}</span>
+        </span>
+      </a>
+
+      <nav class="tribute-hero__windows" aria-label="Choose a student">
+        {
+          cast.map((idol, index) => (
+            <a
+              class:list={['tribute-hero__window', index === 0 && 'is-active']}
+              href={`#${idol.slug}`}
+              data-hero-window
+              data-index={index}
+              data-name-jp={idol.nameJp}
+              data-name-en={idol.nameEn}
+              data-class={idol.classId}
+              data-slug={idol.slug}
+              aria-label={`${idol.no} ${idol.nameJp}, ${idol.nameEn}`}
+            >
+              <img src={idol.portraitSmall} width="420" height="577" alt="" loading="lazy" />
+              <span>{idol.no}</span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+
+  <nav class="tribute-register pad" aria-label="All fourteen students">
+    {
+      cast.map((idol) => (
+        <a class="tribute-register__item" href={`#${idol.slug}`}>
+          <span class="tribute-register__no">{idol.no}</span>
+          <span class="tribute-register__jp" lang="ja">{idol.nameJp}</span>
+          <span class="tribute-register__en">{idol.nameEn}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <script>
+    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    if (hero) {
+      const layers = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-layer]'));
+      const windows = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-window]'));
+      const link = hero.querySelector<HTMLAnchorElement>('[data-hero-link]');
+      const nameJp = hero.querySelector<HTMLElement>('[data-hero-name-jp]');
+      const nameEn = hero.querySelector<HTMLElement>('[data-hero-name-en]');
+      const klass = hero.querySelector<HTMLElement>('[data-hero-class]');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let active = 0;
+      let timer = 0;
+
+      const show = (index: number) => {
+        active = index;
+        layers.forEach((layer, i) => layer.classList.toggle('is-active', i === index));
+        windows.forEach((win, i) => win.classList.toggle('is-active', i === index));
+        const win = windows[index];
+        if (!win) return;
+        if (nameJp) nameJp.textContent = win.dataset.nameJp ?? '';
+        if (nameEn) nameEn.textContent = win.dataset.nameEn ?? '';
+        if (klass) klass.textContent = win.dataset.class ?? '';
+        if (link) {
+          link.href = `#${win.dataset.slug ?? ''}`;
+          link.setAttribute('aria-label', `Open the door of ${win.dataset.nameEn ?? ''}`);
+        }
+      };
+
+      const stop = () => window.clearInterval(timer);
+      const start = () => {
+        stop();
+        if (reduced.matches) return;
+        timer = window.setInterval(() => show((active + 1) % windows.length), 4600);
+      };
+
+      windows.forEach((win, index) => {
+        win.addEventListener('pointerenter', () => {
+          show(index);
+          stop();
+        });
+        win.addEventListener('focus', () => {
+          show(index);
+          stop();
+        });
+        win.addEventListener('pointerleave', start);
+        win.addEventListener('blur', start);
+      });
+
+      hero.addEventListener('pointerenter', stop);
+      hero.addEventListener('pointerleave', start);
+      reduced.addEventListener('change', start);
+      start();
+    }
+  </script>
+</header>

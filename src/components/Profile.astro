@@ -1,0 +1,94 @@
+---
+const rows: [string, string][] = [
+  ['Age', '15'],
+  ['Birthday', 'December 21'],
+  ['Height', '159 cm'],
+  ['Blood type', 'AB'],
+  ['Hometown', 'Akita'],
+  ['Class', '1-2'],
+  ['Affiliation', 'Hatsuboshi Gakuen High School, Idol Department'],
+  ['Unit', 'Yumepathy'],
+  ['Image colour', 'Light blue'],
+  ['Voice', 'Rena Kawamura'],
+];
+
+const footnote = [
+  'Weight 41 kg',
+  'Handedness Left',
+  'Zodiac Sagittarius',
+  'Skills general academics, physics, mathematics, puzzles',
+  'Hobbies taking on subjects she is bad at, growing houseplants',
+];
+---
+
+<section class="profile pad" id="profile" aria-labelledby="profile-title">
+  <header class="marker marker--paper">
+    <span class="marker__no">01</span>
+    <span class="marker__jp" lang="ja" id="profile-title">学籍</span>
+    <span class="marker__en">The girl</span>
+  </header>
+
+  <div class="profile__grid">
+    <div class="profile__text">
+      <p class="profile__bio">
+        She had finished a science university abroad at fourteen. There was nothing left
+        in that world she could not do, so she enrolled at Hatsuboshi Gakuen to try the
+        one field she was bad at. Her entrance examination was perfect on paper and
+        scoreless in practice.
+      </p>
+
+      <p class="profile__bio">
+        Her body does not cooperate. She has no stamina, no muscle, and no coordination.
+        In a class of performers she is the one who cannot do the physical work, which is
+        why she is there. She says the painful lessons are the ones she likes.
+      </p>
+
+      <p class="profile__bio">
+        She shares Class 1-2 with Kuramoto China and Hanami Ume. The three are known as
+        the remedial group. The game describes the other two as her first friends. With
+        China she forms the unit Yumepathy, whose song Michinaru Hirogaru was written by
+        Iyowa.
+      </p>
+
+      <blockquote class="profile__pull">
+        <p class="profile__quote" lang="ja">「いちばん、<br />わたしに向いてなさそうだから。」</p>
+        <p class="profile__translation">Because it seemed like the thing I would be worst at.</p>
+        <footer class="profile__cite">
+          The reason she gives for becoming an idol. Official character page.
+        </footer>
+      </blockquote>
+
+      <div class="profile__line">
+        <span class="micro">Profile line</span>
+        <p lang="ja">プロデューサーはひどい。鬼。悪魔。そういうところが……すき。</p>
+        <p class="profile__translation">The producer is awful. A demon. A devil. That is the part I like.</p>
+      </div>
+    </div>
+
+    <aside class="profile__sheet" aria-label="Record sheet">
+      <div class="profile__sheet-head">
+        <h2 class="profile__name" lang="ja">篠澤広</h2>
+        <span class="profile__romaji">Shinosawa Hiro</span>
+      </div>
+
+      <dl class="profile__rows">
+        {
+          rows.map(([key, value]) => (
+            <div class="profile__row">
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="profile__footnote">{footnote.join(' / ')}</p>
+
+      <div class="profile__voice">
+        <span class="micro">Voice and singing</span>
+        <p class="profile__voice-name" lang="ja">川村玲奈</p>
+        <p class="profile__voice-note">Rena Kawamura voices Hiro and sings her songs.</p>
+      </div>
+    </aside>
+  </div>
+</section>

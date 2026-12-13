@@ -1,0 +1,92 @@
+---
+import { works } from '../data/programme';
+
+type Props = {
+  backHref?: string;
+};
+
+const { backHref } = Astro.props;
+
+const contents = [
+  '01 学籍',
+  '02 楽曲',
+  '03 光景',
+  '04 メクルメ',
+  '05 コントラスト',
+  '06 サンフェーデッド',
+  '07 コンテンポラリのダンス',
+  '08 め',
+  '09 みちなるひろがる',
+  '10 余白',
+];
+---
+
+<header class="cover" id="cover">
+  <div class="cover__rule pad">
+    <span>篠澤広 / HIRO SHINOSAWA</span>
+    <span>UNOFFICIAL TRIBUTE / 2026</span>
+  </div>
+
+  <div class="cover__stage pad">
+    {
+      backHref && (
+        <a class="cover__back" href={backHref}>
+          <span aria-hidden="true">←</span> All students / <span lang="ja">全員</span>
+        </a>
+      )
+    }
+
+    <div class="cover__name-wrap">
+      <h1 class="cover__name" lang="ja">篠澤広</h1>
+      <p class="cover__latin">Hiro Shinosawa</p>
+    </div>
+
+    <div class="cover__copy">
+      <p class="cover__lede">An unofficial tribute. Six solo songs, five solo films, one duet.</p>
+      <p class="cover__contents micro">{contents.join(' · ')}</p>
+    </div>
+  </div>
+
+  <nav class="cover__bar" aria-label="Tribute contents">
+    {
+      works.map((work) => (
+        <a
+          class="cover__strip"
+          href={`#${work.slug}`}
+          aria-label={`${work.no} ${work.jp}, ${work.en}`}
+        >
+          <span class="cover__bands" aria-hidden="true">
+            {work.swatches.map((colour) => (
+              <span style={`background:${colour}`} />
+            ))}
+          </span>
+          <span class="cover__strip-label">
+            <span class="cover__strip-no">{work.no}</span>
+            <span class="cover__strip-jp" lang="ja">{work.jp}</span>
+            <span class="cover__strip-en">{work.en}</span>
+          </span>
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .cover__back {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(18px, 3vw, 34px);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+
+  .cover__back:hover,
+  .cover__back:focus-visible {
+    color: var(--amber-deep);
+  }
+</style>

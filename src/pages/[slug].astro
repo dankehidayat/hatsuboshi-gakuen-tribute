@@ -1,0 +1,39 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import IdolPage from '../components/idol/IdolPage.astro';
+import { cast, type Idol } from '../data/cast';
+import { profiles } from '../data/profiles';
+
+export function getStaticPaths() {
+  const total = cast.length;
+
+  const toNeighbour = (idol: Idol) => ({
+    nameJp: idol.nameJp,
+    nameEn: idol.nameEn,
+    href: idol.slug === 'hiro' ? '/hiro' : `/${idol.slug}`,
+  });
+
+  return cast
+    .map((idol, index) => ({ idol, index }))
+    .filter(({ idol }) => idol.slug !== 'hiro')
+    .map(({ idol, index }) => {
+      const prevIdol = cast[(index - 1 + total) % total];
+      const nextIdol = cast[(index + 1) % total];
+
+      return {
+        params: { slug: idol.slug },
+        props: {
+          idol,
+          profile: profiles[idol.slug],
+          prev: toNeighbour(prevIdol),
+          next: toNeighbour(nextIdol),
+        },
+      };
+    });
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { idol, profile, prev, next } = Astro.props as Props;
+---
+
+<IdolPage idol={idol} profile={profile} prev={prev} next={next} />
