@@ -178,7 +178,7 @@ const style = [
     font-size: 0.56rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--signal-accent);
+    color: color-mix(in srgb, var(--signal-accent) 28%, var(--signal-ink) 72%);
   }
 
   .temari-heat__title {
@@ -306,7 +306,14 @@ const style = [
     display: contents;
   }
 
-  .temari-heat--vertical .temari-heat__kicker,
+  .temari-heat--vertical .temari-heat__kicker {
+    order: 0;
+    grid-column: 1 / -1;
+    writing-mode: horizontal-tb;
+    align-self: start;
+    margin-bottom: 12px;
+  }
+
   .temari-heat--vertical .temari-heat__title {
     order: 1;
     writing-mode: vertical-rl;
