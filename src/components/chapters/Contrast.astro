@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 import Chapter from '../Chapter.astro';
 import { bySlug } from '../../data/programme';
 
@@ -54,7 +55,7 @@ const bars = Array.from({ length: 28 }, (_, i) => i);
         The song is about the one thing ability cannot give her. She asks for it anyway.
       </p>
       <a href={work.watchUrl} target="_blank" rel="noopener noreferrer">
-        Listen <span aria-hidden="true">↗</span>
+        Listen <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
       </a>
     </div>
 

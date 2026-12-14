@@ -1,15 +1,11 @@
 ---
+import { ArrowRight } from '@lucide/astro';
 import { cast } from '../../data/cast';
 
 const first = cast[0];
 ---
 
 <header class="tribute-hero" id="cover">
-  <div class="tribute-hero__rule pad">
-    <span>初星学園 / HATSUBOSHI GAKUEN</span>
-    <span>AN UNOFFICIAL TRIBUTE / 2026</span>
-  </div>
-
   <div class="tribute-hero__stage pad">
     <div class="tribute-hero__title">
       <p class="tribute-hero__eyebrow micro">An unofficial tribute</p>
@@ -20,12 +16,14 @@ const first = cast[0];
       <p class="tribute-hero__latin">HATSUBOSHI GAKUEN</p>
       <p class="tribute-hero__lede">Fourteen students.<br />Three classes.<br />One school.</p>
       <p class="tribute-hero__note">
-        Official portraits, films, and songs.<br />
+        Official portraits, music videos, and songs.<br />
         Links to the official pages.
       </p>
       <a class="tribute-hero__enter" href="#class-1-1">
         <span>Choose a door</span>
-        <span aria-hidden="true">→</span>
+        <span class="tribute-hero__enter-icon" aria-hidden="true">
+          <ArrowRight size={18} strokeWidth={1.8} />
+        </span>
       </a>
     </div>
 

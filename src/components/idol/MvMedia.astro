@@ -1,0 +1,53 @@
+---
+import type { MvLoop } from '../../data/mvLoops';
+
+type Props = {
+  image: string;
+  loop?: MvLoop;
+  alt: string;
+  class?: string;
+  eager?: boolean;
+};
+
+const { image, loop, alt, class: className, eager = false } = Astro.props;
+---
+
+{
+  loop ? (
+    <video
+      class:list={['mv-media', className]}
+      data-loop-window
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster={loop.poster}
+      width={loop.width}
+      height={loop.height}
+      aria-label={alt}
+    >
+      {loop.av1 && <source src={loop.av1} type="video/mp4; codecs=av01.0.05M.10" />}
+      <source src={loop.h264} type="video/mp4; codecs=avc1.4D4032" />
+    </video>
+  ) : (
+    <img
+      class:list={['mv-media', className]}
+      src={image}
+      alt={alt}
+      width="1600"
+      height="900"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  )
+}
+
+<style>
+  .mv-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+</style>

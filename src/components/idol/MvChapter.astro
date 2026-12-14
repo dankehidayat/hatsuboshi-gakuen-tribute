@@ -1,0 +1,1210 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { designForVideo } from '../../data/mvDesigns';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from './MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+  frames: string[];
+};
+
+const { video, index, total, poster, frames } = Astro.props;
+const theme = themeFor(video.id);
+const design = designForVideo(video.id);
+const loop = loopFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+const titleId = `mv-title-${video.id}`;
+const hasJapanese = (value: string) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(value);
+
+const curatedFamilies: Record<string, string> = {
+  T1GK55fsIhw: 'overlay',
+  Sq5Dj0U06vQ: 'diagonal',
+  cHaEJgn4HYc: 'poster',
+  NkC8ahzYm3k: 'frame',
+  UwA_4TafA_g: 'vertical',
+  nKO8cTM9jrI: 'overlay',
+  Ik1VyCRlAts: 'diagonal',
+  Y_I_NOHVwzI: 'split',
+  VJk2etK8I1w: 'diptych',
+  DLkNQgh4Ons: 'vertical',
+  XLwmEuM0dIw: 'overlay',
+  '82SGsHkhySg': 'split',
+  'lYafXo-rjU8': 'poster',
+};
+
+const familySequence = ['overlay', 'poster', 'diptych', 'contact', 'vertical', 'split', 'frame', 'diagonal'];
+const family =
+  video.kind === 'remix'
+    ? 'remix'
+    : video.kind === 'ensemble'
+      ? 'contact'
+      : video.kind === 'shared'
+        ? index % 2 === 0
+          ? 'diptych'
+          : 'split'
+        : (curatedFamilies[video.id] ?? familySequence[index % familySequence.length]);
+
+const titleSequence = ['sans', 'serif', 'jp', 'outline', 'stacked', 'offset'];
+const curatedTitles: Record<string, string> = {
+  VJk2etK8I1w: 'serif',
+  DLkNQgh4Ons: 'jp',
+  XLwmEuM0dIw: 'sans',
+  '82SGsHkhySg': 'sans',
+  'lYafXo-rjU8': 'serif',
+};
+const titleStyle =
+  family === 'vertical'
+    ? 'vertical'
+    : (curatedTitles[video.id] ?? titleSequence[index % titleSequence.length]);
+
+const alignSequence = ['left', 'right', 'center'];
+const align = design.align ?? alignSequence[index % alignSequence.length];
+const framesStyle = family === 'contact' ? (index % 2 === 0 ? 'collage' : 'strip') : design.frames;
+
+const names = video.appearsIn
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+
+const note =
+  mvNotes[video.id] ??
+  (video.kind === 'shared'
+    ? `A shared music video with ${names.join(' / ')}.`
+    : video.kind === 'ensemble'
+      ? 'A Hatsuboshi Gakuen ensemble music video with the full cast.'
+      : video.kind === 'remix'
+        ? `An official remix visualiser featuring ${names.join(' / ')}.`
+        : `An official solo music video for ${video.en}.`);
+
+const mainImage = poster;
+const secondImage = frames[1] ?? frames[0] ?? poster;
+const thirdImage = frames[2] ?? secondImage;
+const contactFrames = (frames.length > 1 ? frames.slice(0, 6) : [poster]).slice(0, 6);
+
+const style = [
+  `--mv-field:${theme.field}`,
+  `--mv-ink:${theme.ink}`,
+  `--mv-accent:${theme.accent}`,
+  `--mv-accent-2:${theme.accent2}`,
+].join(';');
+
+const sectionClass = [
+  'mv-chapter',
+  `mv-chapter--${family}`,
+  `mv-chapter--${video.kind}`,
+  `mv--layout-${design.layout}`,
+  `mv--title-${titleStyle}`,
+  `mv--align-${align}`,
+  `mv--plate-${design.plate}`,
+  `mv--pattern-${design.pattern}`,
+  `mv--frames-${framesStyle}`,
+];
+
+const titleClass = [
+  'mv__title',
+  `mv__title--${titleStyle}`,
+  `mv__align--${align}`,
+];
+---
+
+<section
+  class:list={sectionClass}
+  id={`mv-${video.id}`}
+  style={style}
+  aria-labelledby={titleId}
+  data-reveal
+>
+  <span class="mv__ghost" aria-hidden="true">{no}</span>
+
+  <header class="mv__top">
+    <span>MV {no} / {total}</span>
+    <span>{kindLabel[video.kind]}</span>
+    <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+  </header>
+
+  {
+    family === 'overlay' && (
+      <>
+        <div class="mv__overlay-media">
+          <MvMedia
+            image={mainImage}
+            loop={loop}
+            alt={`Official still from ${video.en}.`}
+            eager={index === 0}
+          />
+        </div>
+        <div class="mv__overlay-veil" aria-hidden="true" />
+        <div class="mv__overlay-copy">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+      </>
+    )
+  }
+
+  {
+    family === 'poster' && (
+      <div class="mv__poster">
+        <div class="mv__poster-head">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+        </div>
+        <figure class="mv__poster-media">
+          <MvMedia image={mainImage} loop={loop} alt={`Official still from ${video.en}.`} eager={index === 0} />
+        </figure>
+        <div class="mv__poster-copy">
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    family === 'diptych' && (
+      <div class="mv__diptych">
+        <figure class="mv__diptych-a">
+          <MvMedia image={mainImage} loop={loop} alt={`Official still from ${video.en}.`} eager={index === 0} />
+        </figure>
+        <figure class="mv__diptych-b">
+          <MvMedia image={secondImage} alt={`Another official still from ${video.en}.`} />
+        </figure>
+        <div class="mv__diptych-copy">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    family === 'contact' && (
+      <div class="mv__contact">
+        <div class="mv__contact-copy">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+        <div class="mv__contact-grid">
+          <figure class="mv__contact-frame mv__contact-frame--1">
+            <MvMedia
+              image={mainImage}
+              loop={loop}
+              alt={`Official still from ${video.en}.`}
+              eager={index === 0}
+            />
+          </figure>
+          {contactFrames.slice(1).map((frame, i) => (
+            <figure class={`mv__contact-frame mv__contact-frame--${i + 2}`}>
+              <img src={frame} alt="" width="1200" height="675" loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {
+    family === 'vertical' && (
+      <div class="mv__vertical">
+        <div class="mv__vertical-title">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+        </div>
+        <figure class="mv__vertical-media">
+          <MvMedia image={mainImage} loop={loop} alt={`Official still from ${video.en}.`} eager={index === 0} />
+        </figure>
+        <div class="mv__vertical-copy">
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    family === 'split' && (
+      <div class="mv__split">
+        <figure class="mv__split-media">
+          <MvMedia image={mainImage} loop={loop} alt={`Official still from ${video.en}.`} eager={index === 0} />
+        </figure>
+        <div class="mv__split-copy">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    family === 'frame' && (
+      <div class="mv__frame">
+        <figure class="mv__frame-media">
+          <MvMedia image={mainImage} loop={loop} alt={`Official still from ${video.en}.`} eager={index === 0} />
+        </figure>
+        <div class="mv__frame-copy">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+          <div class="mv__frame-side">
+            <p class="mv__note">{note}</p>
+            <div class="mv__foot">
+              <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+                Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+              </a>
+              <span class="mv__kind">{kindLabel[video.kind]}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    family === 'remix' && (
+      <div class="mv__remix">
+        <figure class="mv__remix-media">
+          <MvMedia image={poster} loop={loop} alt={`Official visual for ${video.en}.`} />
+        </figure>
+        <div class="mv__remix-copy">
+          <p class="mv__kicker">{names.join(' / ')} / Remix</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    family === 'diagonal' && (
+      <div class="mv__diagonal">
+        <figure class="mv__diagonal-media">
+          <MvMedia image={mainImage} loop={loop} alt={`Official still from ${video.en}.`} eager={index === 0} />
+        </figure>
+        <figure class="mv__diagonal-second">
+          <MvMedia image={secondImage} alt={`Another official still from ${video.en}.`} />
+        </figure>
+        <div class="mv__diagonal-copy">
+          <p class="mv__kicker">{names.join(' / ')}</p>
+          <h2 class:list={titleClass} id={titleId}>
+            {video.jp === video.en ? (
+              <span class="mv__en">{video.en}</span>
+            ) : (
+              <>
+                <span class="mv__jp" lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
+                <span class="mv__en">{video.en}</span>
+              </>
+            )}
+          </h2>
+          <p class="mv__note">{note}</p>
+          <div class="mv__foot">
+            <a class="mv__watch" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener noreferrer">
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="mv__kind">{kindLabel[video.kind]}</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .mv-chapter {
+    position: relative;
+    min-height: clamp(660px, 92svh, 1040px);
+    padding: clamp(18px, 3vw, 40px) var(--margin) clamp(30px, 5vw, 70px);
+    background: var(--mv-field);
+    color: var(--mv-ink);
+    border-top: 1px solid color-mix(in srgb, var(--mv-ink) 16%, transparent);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .mv-chapter::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.16;
+  }
+
+  .mv--pattern-grid::before {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--mv-ink) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--mv-ink) 14%, transparent) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .mv--pattern-dots::before {
+    background-image: radial-gradient(color-mix(in srgb, var(--mv-ink) 24%, transparent) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  .mv--pattern-lines::before {
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--mv-ink) 10%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+  }
+
+  .mv--pattern-frame::before {
+    inset: clamp(14px, 2vw, 26px);
+    border: 1px solid color-mix(in srgb, var(--mv-ink) 22%, transparent);
+    opacity: 0.5;
+  }
+
+  .mv__top {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--mv-ink) 20%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .mv__ghost {
+    position: absolute;
+    right: -1%;
+    bottom: -4%;
+    z-index: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(10rem, 26vw, 30rem);
+    font-weight: 800;
+    line-height: 0.68;
+    letter-spacing: -0.08em;
+    color: color-mix(in srgb, var(--mv-ink) 7%, transparent);
+    pointer-events: none;
+  }
+
+  .mv__kicker {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    line-height: 1.5;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mv-accent) 28%, var(--mv-ink) 72%);
+  }
+
+  .mv__note {
+    max-width: 42ch;
+    margin: 0;
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.7;
+  }
+
+  .mv__foot {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+
+  .mv__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--mv-ink);
+    background: var(--mv-ink);
+    color: var(--mv-field);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--mv-accent);
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .mv__watch:hover,
+  .mv__watch:focus-visible {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 var(--mv-accent);
+  }
+
+  .mv__kind {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mv-ink) 58%, transparent);
+  }
+
+  .mv__title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.04em;
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(2.4rem, 6vw, 7rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .mv__jp {
+    font-family: var(--font-jp);
+    font-size: 0.46em;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+
+  .mv__en {
+    display: block;
+  }
+
+  .mv__title--serif .mv__en,
+  .mv__title--serif .mv__jp {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: -0.03em;
+  }
+
+  .mv__title--jp .mv__jp {
+    font-size: 0.82em;
+  }
+
+  .mv__title--jp .mv__jp + .mv__en {
+    font-family: var(--font-mono);
+    font-size: 0.24em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mv__title--outline .mv__en {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--mv-ink);
+  }
+
+  .mv__title--stacked .mv__en {
+    max-width: 10ch;
+  }
+
+  .mv__title--vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .mv__title--vertical .mv__en {
+    text-transform: none;
+  }
+
+  .mv__title--offset .mv__en {
+    margin-left: 0.8em;
+  }
+
+  .mv__align--right {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .mv__align--center {
+    text-align: center;
+    align-items: center;
+  }
+
+  /* Overlay: full-bleed moving image, type on a field plate */
+  .mv__overlay-media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .mv--plate-medium .mv__overlay-media {
+    inset: 7% 0 0 16%;
+  }
+
+  .mv--plate-small .mv__overlay-media {
+    inset: 10% 6% 8% 32%;
+  }
+
+  .mv__overlay-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mv-field) 8%, transparent) 0 28%,
+      color-mix(in srgb, var(--mv-field) 86%, transparent) 72%,
+      var(--mv-field) 100%
+    );
+    pointer-events: none;
+  }
+
+  .mv__overlay-copy {
+    position: absolute;
+    left: var(--margin);
+    bottom: clamp(30px, 6vw, 80px);
+    z-index: 4;
+    width: min(66%, 860px);
+    padding: clamp(18px, 2.4vw, 32px);
+    border-top: 2px solid var(--mv-accent);
+    background: color-mix(in srgb, var(--mv-field) 88%, transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .mv__overlay-copy .mv__title {
+    font-size: clamp(2.8rem, 8vw, 9.6rem);
+  }
+
+  /* Poster: type dominates, small image inset */
+  .mv__poster {
+    position: relative;
+    z-index: 2;
+    min-height: clamp(620px, 80svh, 920px);
+  }
+
+  .mv__poster-head {
+    position: relative;
+    z-index: 4;
+    width: min(76%, 1100px);
+    padding-top: clamp(26px, 5vw, 70px);
+  }
+
+  .mv__poster-head .mv__title {
+    font-size: clamp(3.2rem, 10vw, 13rem);
+    line-height: 0.76;
+  }
+
+  .mv__poster-media {
+    position: absolute;
+    right: 0;
+    bottom: 6%;
+    z-index: 2;
+    width: clamp(240px, 30vw, 470px);
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    border: 1px solid var(--mv-ink);
+    box-shadow: 14px 14px 0 color-mix(in srgb, var(--mv-accent) 64%, transparent);
+    transform: rotate(2deg);
+    overflow: hidden;
+  }
+
+  .mv__poster-copy {
+    position: absolute;
+    left: 0;
+    bottom: 8%;
+    z-index: 3;
+    width: min(40%, 520px);
+  }
+
+  /* Diptych: two frames, type across */
+  .mv__diptych {
+    position: relative;
+    z-index: 2;
+    min-height: clamp(640px, 82svh, 940px);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(18px, 3vw, 46px);
+    align-items: center;
+    padding-top: clamp(24px, 4vw, 54px);
+  }
+
+  .mv__diptych-a,
+  .mv__diptych-b {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--mv-ink);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  }
+
+  .mv__diptych-a {
+    aspect-ratio: 16 / 10;
+    transform: rotate(-1.6deg);
+  }
+
+  .mv__diptych-b {
+    aspect-ratio: 4 / 5;
+    transform: translateY(8%) rotate(2.4deg);
+  }
+
+  .mv__diptych-copy {
+    position: absolute;
+    left: 4%;
+    bottom: 7%;
+    z-index: 5;
+    width: min(56%, 760px);
+    padding: clamp(16px, 2vw, 28px);
+    background: color-mix(in srgb, var(--mv-field) 92%, transparent);
+    border-left: 3px solid var(--mv-accent);
+  }
+
+  .mv__diptych-copy .mv__title {
+    font-size: clamp(2.8rem, 7vw, 8rem);
+  }
+
+  /* Contact: title margin, frame grid */
+  .mv__contact {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(22px, 4vw, 64px);
+    align-items: start;
+    padding-top: clamp(26px, 4vw, 58px);
+  }
+
+  .mv__contact-copy {
+    position: sticky;
+    top: 28px;
+    align-self: start;
+  }
+
+  .mv__contact-copy .mv__title {
+    font-size: clamp(2.4rem, 5.4vw, 6.4rem);
+  }
+
+  .mv__contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+    align-items: start;
+  }
+
+  .mv__contact-frame {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--mv-ink);
+    background: color-mix(in srgb, var(--mv-ink) 8%, transparent);
+  }
+
+  .mv__contact-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mv__contact-frame--1 {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .mv__contact-frame--2 {
+    aspect-ratio: 4 / 5;
+    transform: translateY(6%);
+  }
+
+  .mv__contact-frame--3 {
+    aspect-ratio: 4 / 5;
+  }
+
+  .mv__contact-frame--4,
+  .mv__contact-frame--5,
+  .mv__contact-frame--6 {
+    aspect-ratio: 1;
+  }
+
+  .mv--frames-stack .mv__contact-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+  }
+
+  .mv--frames-diagonal .mv__contact-frame:nth-child(odd) {
+    transform: translateX(8%) rotate(1.6deg);
+  }
+
+  .mv--frames-collage .mv__contact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mv--frames-collage .mv__contact-frame--1 {
+    grid-column: span 2;
+  }
+
+  .mv--frames-none .mv__contact-grid {
+    display: none;
+  }
+
+  /* Vertical: vertical title, tall image */
+  .mv__vertical {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 0.4fr 0.6fr;
+    grid-template-rows: auto 1fr;
+    gap: clamp(18px, 3vw, 46px);
+    align-items: start;
+    padding-top: clamp(26px, 4vw, 58px);
+  }
+
+  .mv__vertical-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .mv__vertical-title .mv__title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: clamp(2.8rem, 6.2vw, 6.8rem);
+    height: auto;
+  }
+
+  .mv__vertical-title .mv__jp {
+    font-size: 0.5em;
+  }
+
+  .mv__vertical-media {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    height: min(76svh, 820px);
+    overflow: hidden;
+    border: 1px solid var(--mv-ink);
+  }
+
+  .mv__vertical-copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    position: static;
+    width: 100%;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px solid var(--mv-accent);
+  }
+
+  /* Split: image band, type band */
+  .mv__split {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(20px, 4vw, 60px);
+    align-items: center;
+    padding-top: clamp(26px, 4vw, 58px);
+  }
+
+  .mv__split-media {
+    margin: 0;
+    height: min(70svh, 760px);
+    overflow: hidden;
+    border: 1px solid var(--mv-ink);
+  }
+
+  .mv__split-copy .mv__title {
+    font-size: clamp(2.8rem, 6.8vw, 8rem);
+  }
+
+  .mv-chapter--band .mv__split {
+    background: var(--mv-accent);
+    color: var(--mv-field);
+    padding: clamp(24px, 4vw, 56px);
+    border: 1px solid var(--mv-field);
+  }
+
+  .mv-chapter--band .mv__kicker,
+  .mv-chapter--band .mv__kind {
+    color: var(--mv-field);
+  }
+
+  .mv-chapter--band .mv__watch {
+    background: var(--mv-field);
+    color: var(--mv-accent);
+    border-color: var(--mv-field);
+    box-shadow: 5px 5px 0 var(--mv-ink);
+  }
+
+  /* Frame: large margin, framed image, copy below */
+  .mv__frame {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 1120px);
+    margin: clamp(26px, 5vw, 70px) auto 0;
+    padding: clamp(16px, 2.4vw, 34px);
+    border: 1px solid color-mix(in srgb, var(--mv-ink) 42%, transparent);
+  }
+
+  .mv__frame-media {
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--mv-ink);
+  }
+
+  .mv__frame-copy {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(18px, 3vw, 46px);
+    align-items: end;
+    padding-top: clamp(18px, 2.4vw, 34px);
+  }
+
+  .mv__frame-copy .mv__title {
+    font-size: clamp(2.2rem, 5.4vw, 6.6rem);
+  }
+
+  .mv__frame-side {
+    padding-bottom: 4px;
+  }
+
+  /* Remix: compact, type-led strip */
+  .mv__remix {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 0.38fr 0.62fr;
+    gap: clamp(20px, 3.4vw, 52px);
+    align-items: center;
+    padding-top: clamp(24px, 4vw, 52px);
+  }
+
+  .mv__remix-media {
+    margin: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--mv-ink);
+    transform: rotate(-2deg);
+  }
+
+  .mv__remix-copy .mv__title {
+    font-size: clamp(2rem, 4.6vw, 5.4rem);
+  }
+
+  /* Diagonal: clipped image, second frame, type across */
+  .mv__diagonal {
+    position: relative;
+    z-index: 2;
+    min-height: clamp(640px, 82svh, 940px);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(18px, 3vw, 46px);
+    align-items: center;
+    padding-top: clamp(24px, 4vw, 54px);
+  }
+
+  .mv__diagonal-media {
+    margin: 0;
+    height: min(72svh, 780px);
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+    border-left: 3px solid var(--mv-accent);
+  }
+
+  .mv__diagonal-second {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--mv-ink);
+    transform: translateY(12%) rotate(2.6deg);
+  }
+
+  .mv__diagonal-copy {
+    position: absolute;
+    left: 3%;
+    bottom: 7%;
+    z-index: 5;
+    width: min(58%, 760px);
+    padding: clamp(16px, 2vw, 28px);
+    background: color-mix(in srgb, var(--mv-field) 92%, transparent);
+    border-left: 3px solid var(--mv-accent);
+  }
+
+  .mv__diagonal-copy .mv__title {
+    font-size: clamp(2.6rem, 6.4vw, 7.4rem);
+  }
+
+  @media (max-width: 900px) {
+    .mv-chapter {
+      min-height: auto;
+      padding: 20px var(--margin) 42px;
+    }
+
+    .mv__top {
+      position: relative;
+      font-size: 0.5rem;
+    }
+
+    .mv__ghost {
+      font-size: 44vw;
+      bottom: -2%;
+    }
+
+    .mv__overlay-media,
+    .mv--plate-medium .mv__overlay-media,
+    .mv--plate-small .mv__overlay-media {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 16 / 9;
+      margin-top: 18px;
+    }
+
+    .mv__overlay-veil {
+      display: none;
+    }
+
+    .mv__overlay-copy,
+    .mv__poster-copy,
+    .mv__diptych-copy,
+    .mv__vertical-copy,
+    .mv__diagonal-copy {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      margin-top: 18px;
+      padding: 0;
+      background: transparent;
+      border-left: 0;
+      border-top: 2px solid var(--mv-accent);
+      padding-top: 18px;
+      backdrop-filter: none;
+    }
+
+    .mv__overlay-copy .mv__title,
+    .mv__poster-head .mv__title,
+    .mv__diptych-copy .mv__title,
+    .mv__contact-copy .mv__title,
+    .mv__vertical-title .mv__title,
+    .mv__split-copy .mv__title,
+    .mv__frame-copy .mv__title,
+    .mv__remix-copy .mv__title,
+    .mv__diagonal-copy .mv__title {
+      font-size: clamp(2.4rem, 12vw, 5rem);
+    }
+
+    .mv__poster {
+      min-height: auto;
+    }
+
+    .mv__poster-head {
+      width: 100%;
+      padding-top: 0;
+    }
+
+    .mv__poster-media {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: min(100%, 420px);
+      margin: 22px 0 0 auto;
+      transform: none;
+    }
+
+    .mv__diptych,
+    .mv__vertical,
+    .mv__split,
+    .mv__remix,
+    .mv__diagonal {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      min-height: auto;
+      padding-top: 18px;
+    }
+
+    .mv__diptych-a,
+    .mv__diptych-b,
+    .mv__vertical-media,
+    .mv__split-media,
+    .mv__diagonal-media,
+    .mv__diagonal-second {
+      height: auto;
+      aspect-ratio: 16 / 9;
+      transform: none;
+      clip-path: none;
+    }
+
+    .mv__vertical-title,
+    .mv__vertical-media,
+    .mv__vertical-copy {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .mv__vertical-title .mv__title {
+      writing-mode: horizontal-tb;
+      height: auto;
+    }
+
+    .mv__vertical-media {
+      width: 100%;
+    }
+
+    .mv__contact {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-top: 18px;
+    }
+
+    .mv__contact-copy {
+      position: relative;
+      top: auto;
+    }
+
+    .mv__contact-grid,
+    .mv--frames-collage .mv__contact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mv__contact-frame--1 {
+      grid-column: 1 / -1;
+    }
+
+    .mv--frames-stack .mv__contact-grid {
+      max-width: none;
+      margin-left: 0;
+    }
+
+    .mv__frame {
+      margin-top: 18px;
+      padding: 12px;
+    }
+
+    .mv__frame-copy {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .mv__title--vertical {
+      writing-mode: horizontal-tb;
+    }
+
+    .mv__title--offset .mv__en {
+      margin-left: 0;
+    }
+
+    .mv__note {
+      max-width: none;
+    }
+  }
+</style>

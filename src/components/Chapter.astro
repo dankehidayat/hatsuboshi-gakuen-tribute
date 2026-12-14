@@ -1,4 +1,5 @@
 ---
+import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 import type { Work } from '../data/programme';
 import SoundPassage from './SoundPassage.astro';
 
@@ -31,7 +32,7 @@ const { work, next, class: className, caption = work.credits } = Astro.props;
             target="_blank"
             rel="noopener noreferrer"
           >
-            {work.watchLabel} <span aria-hidden="true">↗</span>
+            {work.watchLabel} <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
           </a>
         )
       }
@@ -45,7 +46,7 @@ const { work, next, class: className, caption = work.credits } = Astro.props;
         <span class="chapter__next-name">
           <span lang="ja">{next.jp}</span> <em>{next.en}</em>
         </span>
-        <span aria-hidden="true">↓</span>
+        <ArrowDown size={14} strokeWidth={1.7} aria-hidden="true" />
       </a>
     )
   }

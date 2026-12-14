@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 const links = [
   {
     href: 'https://www.youtube.com/@hatsuboshi_gakuen',
@@ -24,14 +25,14 @@ const links = [
 
   <div class="colophon__grid">
     <p class="colophon__claim">
-      Unofficial. The songs, films, and character belong to Bandai Namco Entertainment and
+      Unofficial. The songs, music videos, and character belong to Bandai Namco Entertainment and
       the credited writers, directors, and performers.
     </p>
 
     <nav class="colophon__links" aria-label="Official sources">
       {links.map((link) => (
         <a href={link.href} target="_blank" rel="noopener noreferrer">
-          {link.label} <span aria-hidden="true">↗</span>
+          {link.label} <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
         </a>
       ))}
     </nav>

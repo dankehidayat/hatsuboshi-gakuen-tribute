@@ -176,8 +176,35 @@
   display: block;
 }
 
+.cast-colophon__name span:first-child {
+  font-family: var(--font-latin);
+  font-weight: 800;
+}
+
 .cast-colophon__name span + span {
   margin-left: clamp(0px, 7vw, 120px);
+  font-family: var(--font-mincho);
+  font-size: 0.88em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+}
+
+.cast-colophon__year {
+  position: absolute;
+  z-index: 2;
+  top: 34%;
+  right: 0;
+  padding-left: 10px;
+  border-left: 1px solid color-mix(in srgb, var(--amber) 60%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.38em;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  color: var(--peri);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
 /* ---------- link groups ---------- */
@@ -325,17 +352,6 @@
   color: var(--paper);
 }
 
-.cast-colophon__stamp {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--peri);
-}
-
 .cast-colophon__disclaimer {
   max-width: 74ch;
   margin: 0;
@@ -400,6 +416,10 @@ html.no-js .cast-colophon [data-reveal] {
 
   .cast-colophon__name span + span {
     margin-left: 0.06em;
+  }
+
+  .cast-colophon__year {
+    display: none;
   }
 
   .cast-colophon__nav {

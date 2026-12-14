@@ -1,4 +1,5 @@
 ---
+import { ArrowUpRight } from '@lucide/astro';
 import { cast } from '../../data/cast';
 import '../../styles/footer.css';
 
@@ -78,7 +79,7 @@ const sourceLinks = [
                 <li>
                   <a href={link.href} target="_blank" rel="noopener noreferrer">
                     <span class="cast-colophon__link-label">
-                      {link.label} <span aria-hidden="true">↗</span>
+                      {link.label} <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span class="cast-colophon__link-meta">{link.meta}</span>
                   </a>
@@ -96,7 +97,7 @@ const sourceLinks = [
                 <li>
                   <a href={link.href} target="_blank" rel="noopener noreferrer">
                     <span class="cast-colophon__link-label">
-                      {link.label} <span aria-hidden="true">↗</span>
+                      {link.label} <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span class="cast-colophon__link-meta">{link.meta}</span>
                   </a>
@@ -107,6 +108,8 @@ const sourceLinks = [
         </div>
       </nav>
     </div>
+
+    <span class="cast-colophon__year" aria-hidden="true">2026</span>
 
     <div class="cast-colophon__register">
       <div class="cast-colophon__register-head">
@@ -129,12 +132,11 @@ const sourceLinks = [
       <p class="cast-colophon__motto">
         Fourteen students. Three classes. One school.
       </p>
-      <p class="cast-colophon__stamp">2026</p>
     </div>
 
     <p class="cast-colophon__disclaimer">
       An unofficial fan tribute. Not affiliated with Bandai Namco Entertainment
-      or ASOBINOTES. Portraits, films, and songs belong to their credited
+      or ASOBINOTES. Portraits, music videos, and songs belong to their credited
       owners.
     </p>
   </div>

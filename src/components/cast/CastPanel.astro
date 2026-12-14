@@ -1,7 +1,9 @@
 ---
+import { ArrowRight } from '@lucide/astro';
 import type { Idol } from '../../data/cast';
 import LoopWindow from '../LoopWindow.astro';
 import SoundPassage from '../SoundPassage.astro';
+import { titleStyleFor } from '../../data/idolVariants';
 
 interface Props {
   idol: Idol;
@@ -16,7 +18,7 @@ const songWords = idol.songEn.split(/\s+/);
 ---
 
 <article
-  class={`room room--${idol.layout} room--${idol.slug}`}
+  class={`room room--${idol.layout} room--${idol.slug} room--title-${titleStyleFor(idol.slug)}`}
   id={idol.slug}
   style={`--field:${idol.field};--ink:${idol.ink};--accent:${idol.accent};--accent-2:${idol.accent2};`}
   data-room={idol.slug}
@@ -48,7 +50,7 @@ const songWords = idol.songEn.split(/\s+/);
       </blockquote>
 
       <div class="room__film">
-        <span class="room__label">Signature film</span>
+        <span class="room__label">Signature music video</span>
         <p lang="ja">{idol.songJp}</p>
         {!sameSong && <p class="room__film-en">{idol.songEn}</p>}
       </div>
@@ -60,17 +62,12 @@ const songWords = idol.songEn.split(/\s+/);
       <div class="room__links">
         <a class="room__open" href={href}>
           <span>Open page</span>
-          <span class="room__open-arrow" aria-hidden="true">→</span>
+          <span class="room__open-arrow" aria-hidden="true">
+            <ArrowRight size={16} strokeWidth={1.8} />
+          </span>
         </a>
         <a class="room__link" href={idol.watchUrl} target="_blank" rel="noopener noreferrer">Watch</a>
         <a class="room__link" href={idol.profileUrl} target="_blank" rel="noopener noreferrer">Profile</a>
-        {
-          idol.slug === 'hiro' && (
-            <a class="room__extra room__archive" href="/hiro">
-              Seven works / <span lang="ja">全七作</span>
-            </a>
-          )
-        }
       </div>
     </div>
 

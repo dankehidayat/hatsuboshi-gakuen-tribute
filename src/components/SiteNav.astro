@@ -1,0 +1,181 @@
+---
+import { ArrowUpRight, ChevronDown, Menu, X } from '@lucide/astro';
+import { byClass } from '../data/cast';
+import '../styles/nav.css';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+---
+
+<header class="site-nav" data-site-nav>
+  <div class="site-nav__bar">
+    <a class="site-nav__mark" href="/" aria-label="Hatsuboshi Gakuen home">
+      <span lang="ja">初星学園</span>
+      <span class="site-nav__mark-en">HATSUBOSHI GAKUEN</span>
+    </a>
+
+    <nav class="site-nav__links" aria-label="Primary">
+      <a href="/" aria-current={isHome ? 'page' : undefined}>Cast</a>
+      <a href="/#music-videos">Music videos</a>
+      <a href="/#credits">Credits</a>
+      <button
+        class="site-nav__mega-button"
+        type="button"
+        data-mega-button
+        aria-expanded="false"
+        aria-controls="site-mega"
+      >
+        Characters
+        <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+    </nav>
+
+    <button
+      class="site-nav__mobile-button"
+      type="button"
+      data-menu-open
+      aria-expanded="false"
+      aria-controls="site-menu"
+    >
+      Menu
+      <Menu size={18} strokeWidth={1.8} aria-hidden="true" />
+    </button>
+  </div>
+
+  <div class="site-nav__mega" id="site-mega" data-mega hidden>
+    <div class="site-nav__mega-inner">
+      <div class="site-nav__mega-head">
+        <p class="site-nav__kicker">Characters / 全十四人</p>
+        <p class="site-nav__mega-note">Three classes. One school.</p>
+      </div>
+      <div class="site-nav__classes">
+        {
+          byClass.map((klass) => (
+            <section class="site-nav__class" aria-labelledby={`nav-class-${klass.id}`}>
+              <h2 class="site-nav__class-title" id={`nav-class-${klass.id}`}>
+                <span>{klass.en}</span>
+                <span lang="ja">{klass.jp}</span>
+              </h2>
+              <ul class="site-nav__list">
+                {klass.idols.map((idol) => (
+                  <li>
+                    <a
+                      class="site-nav__row"
+                      href={`/${idol.slug}`}
+                      aria-current={path === `/${idol.slug}` ? 'page' : undefined}
+                      style={`--row-accent:${idol.accent};--row-field:${idol.field};`}
+                    >
+                      <span class="site-nav__row-no">{idol.no}</span>
+                      <span class="site-nav__row-names">
+                        <span class="site-nav__row-jp" lang="ja">{idol.nameJp}</span>
+                        <span class="site-nav__row-en">{idol.nameEn}</span>
+                      </span>
+                      <span class="site-nav__row-chip" aria-hidden="true"></span>
+                      <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</header>
+
+<dialog class="site-menu" id="site-menu" data-menu aria-label="Site menu">
+  <div class="site-menu__top">
+    <a class="site-menu__mark" href="/">
+      <span lang="ja">初星学園</span>
+      <span>HATSUBOSHI GAKUEN</span>
+    </a>
+    <button class="site-menu__close" type="button" data-menu-close aria-label="Close menu">
+      <X size={22} strokeWidth={1.8} aria-hidden="true" />
+    </button>
+  </div>
+
+  <nav class="site-menu__links" aria-label="Mobile primary">
+    <a href="/" aria-current={isHome ? 'page' : undefined}>Cast <ArrowUpRight size={18} aria-hidden="true" /></a>
+    <a href="/#music-videos">Music videos <ArrowUpRight size={18} aria-hidden="true" /></a>
+    <a href="/#credits">Credits <ArrowUpRight size={18} aria-hidden="true" /></a>
+  </nav>
+
+  <div class="site-menu__classes">
+    {
+      byClass.map((klass) => (
+        <section class="site-menu__class" aria-labelledby={`menu-class-${klass.id}`}>
+          <h2 id={`menu-class-${klass.id}`}>
+            <span>{klass.en}</span>
+            <span lang="ja">{klass.jp}</span>
+          </h2>
+          <ul>
+            {klass.idols.map((idol) => (
+              <li>
+                <a href={`/${idol.slug}`} aria-current={path === `/${idol.slug}` ? 'page' : undefined}>
+                  <span class="site-menu__no">{idol.no}</span>
+                  <span lang="ja">{idol.nameJp}</span>
+                  <span class="site-menu__en">{idol.nameEn}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</dialog>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+  const megaButton = nav?.querySelector<HTMLButtonElement>('[data-mega-button]');
+  const mega = nav?.querySelector<HTMLElement>('[data-mega]');
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const menuOpen = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const menuClose = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  const closeMega = () => {
+    if (!mega || !megaButton) return;
+    mega.hidden = true;
+    megaButton.setAttribute('aria-expanded', 'false');
+    nav?.classList.remove('is-mega-open');
+  };
+
+  megaButton?.addEventListener('click', () => {
+    if (!mega) return;
+    const open = mega.hidden;
+    mega.hidden = !open;
+    megaButton.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-mega-open', open);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!nav || !mega || mega.hidden) return;
+    if (!nav.contains(event.target as Node)) closeMega();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMega();
+  });
+
+  mega?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMega));
+
+  const closeMenu = () => {
+    menu?.close();
+    document.body.classList.remove('is-menu-open');
+    menuOpen?.setAttribute('aria-expanded', 'false');
+  };
+
+  menuOpen?.addEventListener('click', () => {
+    if (!menu) return;
+    menu.showModal();
+    document.body.classList.add('is-menu-open');
+    menuOpen.setAttribute('aria-expanded', 'true');
+  });
+
+  menuClose?.addEventListener('click', closeMenu);
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  menu?.addEventListener('click', (event) => {
+    if (event.target === menu) closeMenu();
+  });
+</script>

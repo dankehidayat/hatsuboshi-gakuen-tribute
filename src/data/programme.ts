@@ -48,7 +48,7 @@ export type Work = {
   swatches: [string, string, string, string];
 };
 
-const credit = (jp: string, kind = 'Official film') =>
+const credit = (jp: string, kind = 'Official video') =>
   `${jp}. ${kind}. © Bandai Namco Entertainment Inc.`;
 
 export const works: Work[] = [
@@ -148,7 +148,7 @@ export const works: Work[] = [
       height: 540,
       label: 'The eye and scanline passage in メクルメ',
     },
-    credits: credit('メクルメ', 'Official lyric film'),
+    credits: credit('メクルメ', 'Official lyric video'),
     passage: '/media/programme/mekurume/passage.mp3',
     swatches: ['#0b0b0d', '#ff2d8a', '#35d0e0', '#f2f2ef'],
   },
@@ -195,7 +195,7 @@ export const works: Work[] = [
     stills: [
       {
         src: '/media/programme/sunfaded/still-01.webp',
-        alt: 'A manga panel from the film: a girl and a crow on a utility wire, a speech bubble reading ひ.',
+        alt: 'A manga panel from the music video: a girl and a crow on a utility wire, a speech bubble reading ひ.',
         width: 1200,
         height: 675,
       },

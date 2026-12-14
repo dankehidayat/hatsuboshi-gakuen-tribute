@@ -1,0 +1,970 @@
+---
+import type { Idol } from '../../data/cast';
+import type { IdolProfile as ProfileData } from '../../data/profiles';
+import { idolBios } from '../../data/idolBios';
+import { variantFor } from '../../data/idolVariants';
+
+type Quote = { jp: string; en: string };
+
+type Props = {
+  idol: Idol;
+  profile: ProfileData;
+  paragraphs?: string[];
+  quote?: Quote;
+  profileLine?: Quote;
+  source?: string;
+};
+
+const { idol, profile, paragraphs, quote, profileLine, source = 'Official character page' } = Astro.props;
+const bio = idolBios[idol.slug];
+const story = paragraphs ?? bio.paragraphs;
+const pull = quote ?? { jp: idol.quoteJp, en: idol.quoteEn };
+
+const variant = variantFor(idol.slug);
+
+const facts = [
+  ['Age', profile.age],
+  ['Birthday', profile.birthday],
+  ['Height', profile.height],
+  ['Blood type', profile.blood],
+  ['Hometown', profile.hometown],
+  ['Class', idol.classId],
+  ['Affiliation', bio.affiliation],
+  ['Image colour', bio.imageColour],
+  ['Voice', idol.cvEn],
+  ['Signature music video', idol.songEn],
+] as const;
+
+const japaneseFields = new Set(['Age', 'Birthday', 'Height', 'Blood type', 'Hometown']);
+const style = `--profile-field:${idol.field};--profile-ink:${idol.ink};--profile-accent:${idol.accent};--profile-accent-2:${idol.accent2};`;
+---
+
+<section
+  class:list={['idol-profile', `idol-profile--${variant}`]}
+  id="profile"
+  aria-labelledby="idol-profile-title"
+  style={style}
+  data-world={idol.slug}
+  data-reveal
+>
+  <div class="idol-profile__inner">
+    <header class="idol-profile__head">
+      <p class="idol-kicker">学籍 / The girl</p>
+      <h2 class="idol-profile__name" id="idol-profile-title" lang="ja">{idol.nameJp}</h2>
+      <p class="idol-profile__name-en">{idol.nameEn}</p>
+      <p class="idol-profile__cv">{idol.cvEn} <span lang="ja">{idol.cvJp}</span></p>
+      <p class="idol-profile__stamp">{bio.imageColour} / {idol.classId}</p>
+    </header>
+
+    <div class="idol-profile__grid">
+      <div class="idol-profile__story">
+        {story.map((paragraph) => <p>{paragraph}</p>)}
+
+        <blockquote class="idol-profile__quote">
+          <p class="idol-profile__quote-jp" lang="ja">{pull.jp}</p>
+          <p class="idol-profile__quote-en">{pull.en}</p>
+          <footer>{source}</footer>
+        </blockquote>
+
+        {
+          profileLine && (
+            <blockquote class="idol-profile__line">
+              <p class="idol-profile__line-jp" lang="ja">{profileLine.jp}</p>
+              <p class="idol-profile__line-en">{profileLine.en}</p>
+            </blockquote>
+          )
+        }
+      </div>
+
+      <figure class="idol-profile__portrait">
+        <img
+          src={idol.portrait}
+          srcset={`${idol.portraitSmall} 420w, ${idol.portrait} 690w`}
+          sizes="(max-width: 760px) 72vw, (max-width: 1080px) 36vw, 24vw"
+          width="690"
+          height="947"
+          alt={`Official portrait of ${idol.nameEn}.`}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Official portrait</figcaption>
+      </figure>
+
+      <div class="idol-profile__sheet">
+        <header class="idol-profile__sheet-head">
+          <p class="idol-profile__sheet-title">Profile</p>
+          <span class="idol-profile__sheet-count">10 fields</span>
+        </header>
+        <dl class="idol-profile__facts">
+          {
+            facts.map(([label, value], index) => (
+              <div class="idol-profile__fact" data-fact={label}>
+                <dt>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  {label}
+                </dt>
+                <dd lang={japaneseFields.has(label) ? 'ja' : undefined}>
+                  {label === 'Image colour' && (
+                    <span
+                      class="idol-profile__swatch"
+                      style={`--swatch:${idol.accent}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <p class="idol-profile__footnote">
+          Hobby <span lang="ja">{profile.hobby}</span> / Skill <span lang="ja">{profile.skill}</span>
+        </p>
+
+        <p class="idol-profile__voice">{bio.voiceNote}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .idol-profile {
+    --profile-panel: color-mix(in srgb, var(--profile-field) 86%, var(--profile-ink) 14%);
+    --profile-line: color-mix(in srgb, var(--profile-ink) 22%, transparent);
+    --profile-small: color-mix(in srgb, var(--profile-accent) 32%, var(--profile-ink) 68%);
+    --profile-muted: color-mix(in srgb, var(--profile-ink) 66%, transparent);
+    --profile-serif: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    background: var(--profile-field);
+    color: var(--profile-ink);
+    padding: clamp(72px, 11vh, 140px) clamp(16px, 4.2vw, 56px);
+    border-top: 1px solid var(--profile-line);
+  }
+
+  .idol-profile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .idol-profile__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .idol-profile__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 14px 32px;
+    padding-bottom: clamp(24px, 3.6vh, 44px);
+    border-bottom: 1px solid var(--profile-line);
+  }
+
+  .idol-profile__head .idol-kicker {
+    grid-column: 1 / -1;
+    color: var(--profile-accent);
+  }
+
+  .idol-profile__name {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(3rem, 9vw, 9.4rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+
+  .idol-profile__name-en {
+    margin: 0;
+    justify-self: end;
+    font-family: var(--font-mono);
+    font-size: clamp(0.64rem, 0.8vw, 0.76rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__cv {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__stamp {
+    position: absolute;
+    right: 0;
+    top: 0;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--profile-accent);
+  }
+
+  .idol-profile__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(180px, 0.72fr) minmax(260px, 0.95fr);
+    grid-template-areas: 'story portrait sheet';
+    gap: clamp(28px, 4vw, 64px);
+    padding-top: clamp(32px, 5vh, 64px);
+    align-items: start;
+  }
+
+  .idol-profile__story {
+    grid-area: story;
+    min-width: 0;
+  }
+
+  .idol-profile__portrait {
+    grid-area: portrait;
+    margin: 0;
+    align-self: start;
+    border: 1px solid var(--profile-line);
+    background: var(--profile-panel);
+    padding: 10px 10px 0;
+  }
+
+  .idol-profile__portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(0.94) contrast(1.03);
+  }
+
+  .idol-profile__portrait figcaption {
+    padding: 10px 0;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__sheet {
+    grid-area: sheet;
+    min-width: 0;
+    border-top: 2px solid var(--profile-ink);
+  }
+
+  .idol-profile__sheet-title {
+    margin: 10px 0 6px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--profile-small);
+  }
+
+  .idol-profile__sheet-head {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 10px 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--profile-line);
+  }
+
+  .idol-profile__sheet-count {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin: 0;
+    border: 1px solid var(--profile-line);
+    background: var(--profile-line);
+  }
+
+  .idol-profile__fact {
+    display: block;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 0;
+    background: var(--profile-field);
+  }
+
+  .idol-profile__fact dt {
+    display: flex;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__fact dt span {
+    color: var(--profile-small);
+  }
+
+  .idol-profile__fact dd {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .idol-profile__swatch {
+    flex: 0 0 auto;
+    width: 11px;
+    height: 11px;
+    border: 1px solid color-mix(in srgb, var(--profile-ink) 40%, transparent);
+    background: var(--swatch);
+  }
+
+  .idol-profile__story p {
+    max-width: 58ch;
+    margin: 0 0 1.15em;
+    font-size: clamp(1rem, 1.12vw, 1.16rem);
+    line-height: 1.75;
+  }
+
+  .idol-profile__quote {
+    margin: clamp(28px, 4vh, 48px) 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--profile-line);
+  }
+
+  .idol-profile__quote-jp,
+  .idol-profile__line-jp {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1.5rem, 2.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .idol-profile__quote-en,
+  .idol-profile__line-en {
+    max-width: 36ch;
+    margin: 14px 0 0;
+    font-size: clamp(0.95rem, 1vw, 1.08rem);
+    line-height: 1.6;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__quote footer {
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__line {
+    margin: clamp(24px, 3vh, 38px) 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--profile-line);
+  }
+
+  .idol-profile__line-jp {
+    font-size: clamp(1.15rem, 1.8vw, 1.7rem);
+  }
+
+  .idol-profile__footnote {
+    margin: 18px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: var(--profile-muted);
+  }
+
+  .idol-profile__voice {
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--profile-line);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  /* Character worlds */
+
+  .idol-profile--score::before {
+    background-image: repeating-linear-gradient(90deg, transparent 0 119px, var(--profile-line) 120px);
+  }
+
+  .idol-profile--score .idol-profile__head {
+    border-bottom: 4px solid var(--profile-accent);
+  }
+
+  .idol-profile--score .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(180px, 0.85fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+  }
+
+  .idol-profile--score .idol-profile__sheet {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--profile-accent);
+    background: var(--profile-accent);
+  }
+
+  .idol-profile--score .idol-profile__sheet-head,
+  .idol-profile--score .idol-profile__sheet-title,
+  .idol-profile--score .idol-profile__footnote,
+  .idol-profile--score .idol-profile__voice {
+    grid-column: 1 / -1;
+    background: var(--profile-field);
+    padding: 12px 14px;
+    margin: 0;
+  }
+
+  .idol-profile--score .idol-profile__facts {
+    display: contents;
+  }
+
+  .idol-profile--score .idol-profile__fact {
+    display: block;
+    background: var(--profile-field);
+    padding: 12px 14px;
+    border: 0;
+  }
+
+  .idol-profile--score .idol-profile__fact dd {
+    margin-top: 6px;
+  }
+
+  .idol-profile--signal::before {
+    background-image: repeating-linear-gradient(0deg, transparent 0 31px, var(--profile-line) 32px);
+  }
+
+  .idol-profile--signal .idol-profile__grid {
+    grid-template-columns: minmax(180px, 0.78fr) minmax(0, 1.22fr);
+    grid-template-areas: 'portrait story' 'sheet sheet';
+  }
+
+  .idol-profile--signal .idol-profile__story {
+    border-left: 1px solid var(--profile-accent);
+    padding-left: clamp(18px, 2.4vw, 34px);
+  }
+
+  .idol-profile--signal .idol-profile__sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+
+  .idol-profile--signal .idol-profile__sheet-title,
+  .idol-profile--signal .idol-profile__footnote,
+  .idol-profile--signal .idol-profile__voice {
+    grid-column: 1 / -1;
+  }
+
+  .idol-profile--sticker::before {
+    background-image: radial-gradient(circle at 1px 1px, var(--profile-line) 1.2px, transparent 1.6px);
+    background-size: 14px 14px;
+  }
+
+  .idol-profile--sticker .idol-profile__head {
+    align-items: center;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .idol-profile--sticker .idol-profile__name {
+    display: inline-block;
+    justify-self: start;
+    padding: 0 18px 8px;
+    background: #fffdf5;
+    border: 3px solid var(--profile-ink);
+    box-shadow: 6px 6px 0 var(--profile-accent);
+    transform: rotate(-1.5deg);
+  }
+
+  .idol-profile--sticker .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(190px, 0.9fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+    gap: clamp(28px, 4vw, 54px);
+  }
+
+  .idol-profile--sticker .idol-profile__story,
+  .idol-profile--sticker .idol-profile__sheet {
+    padding: clamp(20px, 2.4vw, 30px);
+    background: #fffdf5;
+    border: 3px solid var(--profile-ink);
+    box-shadow: 8px 8px 0 var(--profile-accent);
+    transform: rotate(-0.8deg);
+  }
+
+  .idol-profile--sticker .idol-profile__sheet {
+    transform: rotate(0.8deg);
+  }
+
+  .idol-profile--sticker .idol-profile__quote {
+    padding: 18px;
+    border: 2px solid var(--profile-ink);
+    background: var(--profile-accent);
+    transform: rotate(1deg);
+  }
+
+  .idol-profile--sticker .idol-profile__quote-en,
+  .idol-profile--sticker .idol-profile__quote footer {
+    color: var(--profile-ink);
+  }
+
+  .idol-profile--sticker .idol-profile__portrait {
+    border: 3px solid var(--profile-ink);
+    background: #fffdf5;
+    box-shadow: 10px 10px 0 var(--profile-accent-2);
+    transform: rotate(2deg);
+  }
+
+  .idol-profile--sticker .idol-profile__facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .idol-profile--sticker .idol-profile__fact {
+    display: block;
+    padding: 9px 10px;
+    border: 1px solid var(--profile-ink);
+    background: #fffdf5;
+  }
+
+  .idol-profile--sticker .idol-profile__fact dd {
+    margin-top: 5px;
+  }
+
+  .idol-profile--window::before {
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--profile-accent) 18%, transparent), transparent 58%);
+  }
+
+  .idol-profile--window .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(190px, 0.85fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+  }
+
+  .idol-profile--window .idol-profile__portrait {
+    background: color-mix(in srgb, var(--profile-field) 72%, white 28%);
+    box-shadow: 0 28px 60px color-mix(in srgb, var(--profile-ink) 12%, transparent);
+  }
+
+  .idol-profile--window .idol-profile__sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+
+  .idol-profile--window .idol-profile__sheet-title,
+  .idol-profile--window .idol-profile__footnote,
+  .idol-profile--window .idol-profile__voice {
+    grid-column: 1 / -1;
+  }
+
+  .idol-profile--pool::before {
+    background-image: repeating-radial-gradient(circle at 50% 120%, transparent 0 70px, var(--profile-line) 71px 72px);
+  }
+
+  .idol-profile--pool .idol-profile__grid {
+    grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas: 'portrait story' 'sheet sheet';
+  }
+
+  .idol-profile--pool .idol-profile__portrait {
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
+    border: 2px solid var(--profile-accent);
+    background: var(--profile-accent);
+    aspect-ratio: 1;
+  }
+
+  .idol-profile--pool .idol-profile__portrait img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 8%;
+  }
+
+  .idol-profile--pool .idol-profile__portrait figcaption {
+    display: none;
+  }
+
+  .idol-profile--pool .idol-profile__sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+
+  .idol-profile--pool .idol-profile__sheet-title,
+  .idol-profile--pool .idol-profile__footnote,
+  .idol-profile--pool .idol-profile__voice {
+    grid-column: 1 / -1;
+  }
+
+  .idol-profile--story::before {
+    background-image: radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--profile-accent) 16%, transparent), transparent 38%);
+  }
+
+  .idol-profile--story .idol-profile__grid {
+    grid-template-columns: minmax(180px, 0.78fr) minmax(0, 1.22fr);
+    grid-template-areas: 'portrait story' 'sheet sheet';
+  }
+
+  .idol-profile--story .idol-profile__portrait {
+    border: 8px double var(--profile-accent);
+    padding: 6px;
+  }
+
+  .idol-profile--story .idol-profile__story p:first-child::first-letter {
+    float: left;
+    margin: 6px 8px 0 0;
+    font-family: var(--font-display);
+    font-size: 3.6em;
+    font-weight: 800;
+    line-height: 0.78;
+    color: var(--profile-accent);
+  }
+
+  .idol-profile--garden::before {
+    background-image:
+      radial-gradient(circle at 14% 22%, color-mix(in srgb, var(--profile-accent) 22%, transparent), transparent 34%),
+      radial-gradient(circle at 82% 70%, color-mix(in srgb, var(--profile-accent-2) 20%, transparent), transparent 38%);
+  }
+
+  .idol-profile--garden .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(190px, 0.85fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+  }
+
+  .idol-profile--garden .idol-profile__story {
+    padding: clamp(20px, 2.6vw, 34px);
+    background: color-mix(in srgb, var(--profile-field) 78%, white 22%);
+    border: 1px solid var(--profile-line);
+  }
+
+  .idol-profile--garden .idol-profile__portrait {
+    border: 1px solid var(--profile-line);
+    background: color-mix(in srgb, var(--profile-field) 74%, white 26%);
+    transform: rotate(1.2deg);
+  }
+
+  .idol-profile--comic::before {
+    background-image: radial-gradient(circle at 2px 2px, var(--profile-line) 1.2px, transparent 1.6px);
+    background-size: 10px 10px;
+  }
+
+  .idol-profile--comic .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(190px, 0.9fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+  }
+
+  .idol-profile--comic .idol-profile__story {
+    position: relative;
+    padding: clamp(20px, 2.4vw, 30px);
+    background: #fff8e8;
+    border: 4px solid var(--profile-ink);
+    border-radius: 22px;
+    transform: rotate(-0.8deg);
+  }
+
+  .idol-profile--comic .idol-profile__story::after {
+    content: '';
+    position: absolute;
+    left: 34px;
+    bottom: -20px;
+    width: 28px;
+    height: 28px;
+    background: #fff8e8;
+    border-right: 4px solid var(--profile-ink);
+    border-bottom: 4px solid var(--profile-ink);
+    transform: rotate(45deg);
+  }
+
+  .idol-profile--comic .idol-profile__portrait {
+    border: 4px solid var(--profile-ink);
+    box-shadow: 8px 8px 0 var(--profile-accent);
+    transform: rotate(1.6deg);
+  }
+
+  .idol-profile--comic .idol-profile__sheet {
+    border-top: 4px solid var(--profile-ink);
+  }
+
+  .idol-profile--ice::before {
+    background-image: linear-gradient(135deg, color-mix(in srgb, var(--profile-accent) 18%, transparent) 0 1px, transparent 1px 18px);
+  }
+
+  .idol-profile--ice .idol-profile__grid {
+    grid-template-columns: minmax(180px, 0.78fr) minmax(0, 1.22fr);
+    grid-template-areas: 'portrait story' 'sheet sheet';
+  }
+
+  .idol-profile--ice .idol-profile__portrait {
+    border: 2px solid var(--profile-accent-2);
+    background: color-mix(in srgb, var(--profile-field) 72%, white 28%);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--profile-accent) 10%, transparent);
+  }
+
+  .idol-profile--letter::before {
+    background-image: repeating-linear-gradient(0deg, transparent 0 27px, var(--profile-line) 28px);
+  }
+
+  .idol-profile--letter .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(190px, 0.85fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+  }
+
+  .idol-profile--letter .idol-profile__story {
+    position: relative;
+    padding: clamp(22px, 2.6vw, 34px);
+    background: color-mix(in srgb, var(--profile-field) 82%, white 18%);
+    border: 1px solid var(--profile-accent);
+  }
+
+  .idol-profile--letter .idol-profile__story::before {
+    content: '';
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--profile-accent);
+    box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--profile-accent) 60%, black 40%);
+  }
+
+  .idol-profile--call::before {
+    background-image: radial-gradient(ellipse at 72% 0%, color-mix(in srgb, var(--profile-accent) 30%, transparent), transparent 58%);
+  }
+
+  .idol-profile--call .idol-profile__grid {
+    grid-template-columns: minmax(190px, 0.82fr) minmax(0, 1.18fr);
+    grid-template-areas: 'portrait story' 'sheet sheet';
+  }
+
+  .idol-profile--call .idol-profile__story {
+    padding-top: 22px;
+    border-top: 3px solid var(--profile-accent);
+  }
+
+  .idol-profile--call .idol-profile__portrait {
+    border: 1px solid var(--profile-accent);
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+  }
+
+  .idol-profile--phone::before {
+    background-image:
+      linear-gradient(90deg, transparent 0 49.6%, var(--profile-line) 50%, transparent 50.4%),
+      linear-gradient(0deg, transparent 0 49.6%, var(--profile-line) 50%, transparent 50.4%);
+    background-size: 52px 52px;
+  }
+
+  .idol-profile--phone .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(190px, 0.9fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+  }
+
+  .idol-profile--phone .idol-profile__story {
+    max-width: 520px;
+    padding: clamp(22px, 2.4vw, 32px);
+    background: color-mix(in srgb, var(--profile-field) 76%, black 24%);
+    border: 3px solid var(--profile-accent);
+    border-radius: 30px;
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--profile-accent) 8%, transparent);
+  }
+
+  .idol-profile--phone .idol-profile__portrait {
+    border-radius: 26px;
+    overflow: hidden;
+    border: 2px solid var(--profile-accent);
+  }
+
+  .idol-profile--council::before {
+    background-image:
+      radial-gradient(circle at 14% 26%, var(--profile-accent) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 72% 58%, var(--profile-accent) 0 1px, transparent 1.6px),
+      radial-gradient(circle at 42% 82%, var(--profile-accent) 0 1px, transparent 1.6px);
+    background-size: 120px 120px, 160px 160px, 90px 90px;
+  }
+
+  .idol-profile--council .idol-profile__grid {
+    grid-template-columns: minmax(190px, 0.82fr) minmax(0, 1.18fr);
+    grid-template-areas: 'portrait story' 'sheet sheet';
+  }
+
+  .idol-profile--council .idol-profile__portrait {
+    border: 3px double var(--profile-accent);
+    padding: 7px;
+  }
+
+  .idol-profile--council .idol-profile__story {
+    border-top: 2px solid var(--profile-accent);
+    padding-top: 22px;
+  }
+
+  .idol-profile--ink::before {
+    background-image: linear-gradient(115deg, transparent 0 48%, var(--profile-line) 48.2% 48.5%, transparent 48.7%);
+  }
+
+  .idol-profile--ink .idol-profile__grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(190px, 0.82fr);
+    grid-template-areas: 'story portrait' 'sheet sheet';
+  }
+
+  .idol-profile--ink .idol-profile__story {
+    padding-left: clamp(18px, 2.2vw, 30px);
+    border-left: 3px solid var(--profile-accent);
+  }
+
+  .idol-profile--ink .idol-profile__portrait {
+    border: 1px solid var(--profile-accent);
+    filter: grayscale(0.25) contrast(1.08);
+  }
+
+  .idol-profile--ink .idol-profile__quote-jp {
+    font-size: clamp(1.8rem, 3vw, 3.1rem);
+  }
+
+  @media (max-width: 1080px) {
+    .idol-profile__grid,
+    .idol-profile--score .idol-profile__grid,
+    .idol-profile--signal .idol-profile__grid,
+    .idol-profile--sticker .idol-profile__grid,
+    .idol-profile--window .idol-profile__grid,
+    .idol-profile--pool .idol-profile__grid,
+    .idol-profile--story .idol-profile__grid,
+    .idol-profile--garden .idol-profile__grid,
+    .idol-profile--comic .idol-profile__grid,
+    .idol-profile--ice .idol-profile__grid,
+    .idol-profile--letter .idol-profile__grid,
+    .idol-profile--call .idol-profile__grid,
+    .idol-profile--phone .idol-profile__grid,
+    .idol-profile--council .idol-profile__grid,
+    .idol-profile--ink .idol-profile__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 0.62fr);
+      grid-template-areas: 'story portrait' 'sheet sheet';
+    }
+
+    .idol-profile--signal .idol-profile__story,
+    .idol-profile--pool .idol-profile__story,
+    .idol-profile--story .idol-profile__story,
+    .idol-profile--ice .idol-profile__story,
+    .idol-profile--call .idol-profile__story,
+    .idol-profile--council .idol-profile__story {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--profile-line);
+      padding-top: 22px;
+    }
+
+    .idol-profile--sticker .idol-profile__name {
+      transform: none;
+    }
+
+    .idol-profile--sticker .idol-profile__story,
+    .idol-profile--sticker .idol-profile__sheet,
+    .idol-profile--sticker .idol-profile__portrait {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .idol-profile__head {
+      grid-template-columns: 1fr;
+    }
+
+    .idol-profile__name-en {
+      justify-self: start;
+    }
+
+    .idol-profile__stamp {
+      position: static;
+      grid-column: 1 / -1;
+    }
+
+    .idol-profile__grid,
+    .idol-profile--score .idol-profile__grid,
+    .idol-profile--signal .idol-profile__grid,
+    .idol-profile--sticker .idol-profile__grid,
+    .idol-profile--window .idol-profile__grid,
+    .idol-profile--pool .idol-profile__grid,
+    .idol-profile--story .idol-profile__grid,
+    .idol-profile--garden .idol-profile__grid,
+    .idol-profile--comic .idol-profile__grid,
+    .idol-profile--ice .idol-profile__grid,
+    .idol-profile--letter .idol-profile__grid,
+    .idol-profile--call .idol-profile__grid,
+    .idol-profile--phone .idol-profile__grid,
+    .idol-profile--council .idol-profile__grid,
+    .idol-profile--ink .idol-profile__grid {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'story' 'portrait' 'sheet';
+      gap: 26px;
+    }
+
+    .idol-profile__portrait {
+      max-width: 72vw;
+      margin: 0 auto;
+    }
+
+    .idol-profile--pool .idol-profile__portrait {
+      max-width: 68vw;
+    }
+
+    .idol-profile--sticker .idol-profile__story,
+    .idol-profile--sticker .idol-profile__sheet {
+      padding: 20px;
+      box-shadow: 5px 5px 0 var(--profile-accent);
+    }
+
+    .idol-profile--sticker .idol-profile__facts,
+    .idol-profile--score .idol-profile__sheet,
+    .idol-profile--signal .idol-profile__sheet,
+    .idol-profile--window .idol-profile__sheet,
+    .idol-profile--pool .idol-profile__sheet {
+      grid-template-columns: 1fr;
+    }
+
+    .idol-profile--score .idol-profile__sheet-title,
+    .idol-profile--score .idol-profile__footnote,
+    .idol-profile--score .idol-profile__voice {
+      grid-column: auto;
+    }
+
+    .idol-profile--phone .idol-profile__story {
+      max-width: none;
+      border-radius: 20px;
+      box-shadow: none;
+    }
+
+    .idol-profile--comic .idol-profile__story::after {
+      display: none;
+    }
+
+    .idol-profile--garden .idol-profile__portrait,
+    .idol-profile--comic .idol-profile__portrait {
+      transform: none;
+    }
+  }
+  .idol-profile .idol-kicker,
+  .idol-profile__stamp {
+    color: var(--profile-small);
+  }
+</style>

@@ -67,13 +67,13 @@ const stillsFor = (
 ): CastStill[] =>
   [1, 2, 3, 4, 5, 6].map((n) => ({
     src: `${media(slug)}/still-0${n}.webp`,
-    alt: `Frame ${n} from the official ${songEn} film with ${nameEn}.`,
+    alt: `Still ${n} from the official ${songEn} music video with ${nameEn}.`,
     width: 1600,
     height,
   }));
 
 
-const officialFilm = (year: string) => `Official film / ${year}`;
+const officialVideo = (year: string) => `Official video / ${year}`;
 
 export const cast: Idol[] = [
   {
@@ -604,7 +604,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Unhappy Light',
     videoId: 'QYgxhkq7Xos',
     watchUrl: 'https://www.youtube.com/watch?v=QYgxhkq7Xos',
-    label: 'Another official film',
+    label: 'Another official music video',
     stills: moreStills('temari', 'Unhappy Light'),
   }],
   kotone: [{
@@ -612,7 +612,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Fuwafuwa',
     videoId: 'yS-fsWrARw8',
     watchUrl: 'https://www.youtube.com/watch?v=yS-fsWrARw8',
-    label: 'Another official film',
+    label: 'Another official music video',
     stills: [...moreStills('kotone', 'Fuwafuwa')].reverse(),
   }],
   lilja: [{
@@ -620,7 +620,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Fragile Heart',
     videoId: 'LNFkXBmr44g',
     watchUrl: 'https://www.youtube.com/watch?v=LNFkXBmr44g',
-    label: 'Another official film',
+    label: 'Another official music video',
     stills: moreStills('lilja', 'Fragile Heart'),
   }],
   sumika: [{
@@ -628,7 +628,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Tame-Lie-One-Step',
     videoId: 'O0Ylv6GNWMQ',
     watchUrl: 'https://www.youtube.com/watch?v=O0Ylv6GNWMQ',
-    label: 'Another official film',
+    label: 'Another official music video',
     stills: moreStills('sumika', 'Tame-Lie-One-Step'),
   }],
   china: [{
@@ -652,7 +652,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'VEIL',
     videoId: 'AbxzlgJTM-I',
     watchUrl: 'https://www.youtube.com/watch?v=AbxzlgJTM-I',
-    label: 'Another official film',
+    label: 'Another official music video',
     stills: [...moreStills('misuzu', 'VEIL')].reverse(),
   }],
   kanae: [{
@@ -660,7 +660,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Campus mode!!',
     videoId: 'l1T_2zCHTk0',
     watchUrl: 'https://www.youtube.com/watch?v=l1T_2zCHTk0',
-    label: 'Ensemble film',
+    label: 'Ensemble music video',
     stills: moreStills('kanae', 'Campus mode!!'),
   }],
   mao: [{
@@ -668,7 +668,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Top Secret',
     videoId: 'J8fGYM03jsU',
     watchUrl: 'https://www.youtube.com/watch?v=J8fGYM03jsU',
-    label: 'Another official film',
+    label: 'Another official music video',
     stills: [...moreStills('mao', 'Top Secret')].reverse(),
   }],
   rinami: [{
@@ -684,7 +684,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Choo Choo Choo',
     videoId: 'ZhIlyzx9pK8',
     watchUrl: 'https://www.youtube.com/watch?v=ZhIlyzx9pK8',
-    label: 'Another official film',
+    label: 'Another official music video',
     stills: [...moreStills('sena', 'Choo Choo Choo')].reverse(),
   }],
   tsubame: [{
@@ -692,7 +692,7 @@ const moreWorks: Record<string, CastMoreWork[]> = {
     en: 'Agitato',
     videoId: 'hSg9Yb28vZA',
     watchUrl: 'https://www.youtube.com/watch?v=hSg9Yb28vZA',
-    label: 'Ensemble film',
+    label: 'Ensemble music video',
     stills: moreStills('tsubame', 'Agitato'),
   }],
 };

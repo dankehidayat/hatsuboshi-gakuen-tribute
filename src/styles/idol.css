@@ -3085,3 +3085,266 @@
     font-size: clamp(2.4rem, 12vw, 4rem);
   }
 }
+
+/* Music video index */
+.idol-videos {
+  position: relative;
+  z-index: 2;
+  padding: clamp(60px, 9vw, 130px) 0;
+  background: var(--field);
+  color: var(--ink);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.idol-videos__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(24px, 4vw, 48px);
+  margin-bottom: clamp(24px, 4vw, 48px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+.idol-videos__title {
+  margin: 8px 0 0;
+  font-family: var(--font-latin);
+  font-size: clamp(2.4rem, 6vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.idol-videos__note {
+  max-width: 42ch;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+
+.idol-videos__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 34px);
+}
+
+.idol-video {
+  grid-column: span 4;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.idol-video--shared,
+.idol-video--ensemble {
+  grid-column: span 6;
+}
+
+.idol-video--remix {
+  grid-column: span 3;
+}
+
+.idol-video__thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.idol-video__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease), filter 0.4s var(--ease);
+  filter: saturate(0.86) contrast(1.04);
+}
+
+.idol-video__thumb:hover img,
+.idol-video__thumb:focus-visible img {
+  transform: scale(1.035);
+  filter: saturate(1) contrast(1.06);
+}
+
+.idol-video__kind {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 6px;
+  background: #f5f0e4;
+  color: #2b2926;
+  border: 1px solid rgba(43, 41, 38, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.idol-video__body {
+  display: grid;
+  gap: 4px;
+}
+
+.idol-video__title {
+  margin: 0;
+  font-family: var(--font-latin);
+  font-size: clamp(1.35rem, 2.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.idol-video__title[lang='ja'] {
+  font-family: var(--font-jp);
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: 0.01em;
+}
+
+.idol-video__en {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 62%, transparent);
+}
+
+.idol-video__watch {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.idol-video--remix .idol-video__title {
+  font-size: clamp(1rem, 1.3vw, 1.45rem);
+}
+
+.idol-video--remix .idol-video__kind {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.idol-video:nth-child(3n + 1) {
+  transform: rotate(-0.35deg);
+}
+
+.idol-video:nth-child(3n + 2) {
+  transform: rotate(0.25deg);
+}
+
+.idol-page--temari .idol-video:nth-child(odd) {
+  transform: translateY(10px);
+}
+
+.idol-page--kotone .idol-video:nth-child(3n) {
+  transform: rotate(1deg);
+}
+
+.idol-page--mao .idol-video:nth-child(even) {
+  transform: translateY(14px);
+}
+
+.idol-page--tsubame .idol-video__thumb img {
+  filter: grayscale(0.7) contrast(1.1);
+}
+
+@media (max-width: 980px) {
+  .idol-videos__head {
+    grid-template-columns: 1fr;
+  }
+
+  .idol-video,
+  .idol-video--shared,
+  .idol-video--ensemble,
+  .idol-video--remix {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .idol-videos {
+    padding-block: 52px;
+  }
+
+  .idol-video,
+  .idol-video--shared,
+  .idol-video--ensemble,
+  .idol-video--remix {
+    grid-column: span 12;
+    transform: none !important;
+  }
+
+  .idol-video__title {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+}
+
+/* Music video programme */
+.idol-mvs {
+  background: var(--paper);
+  color: var(--ink);
+  padding-top: clamp(48px, 7vw, 110px);
+}
+
+.idol-mvs__head {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 0 var(--margin) clamp(30px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
+  gap: var(--gutter);
+  align-items: end;
+}
+
+.idol-mvs__head .idol-kicker {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+}
+
+.idol-mvs__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.idol-mvs__note {
+  max-width: 44ch;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+  line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+  .idol-mvs__head {
+    grid-template-columns: 1fr;
+  }
+
+  .idol-mvs__title {
+    font-size: clamp(2.8rem, 14vw, 5.6rem);
+  }
+}

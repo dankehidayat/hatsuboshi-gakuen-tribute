@@ -1,15 +1,16 @@
 ---
 import '../styles/global.css';
+import SiteNav from '../components/SiteNav.astro';
 
 const {
   title = '初星学園 / Hatsuboshi Gakuen. An unofficial tribute.',
   description =
-    'An unofficial tribute to the fourteen playable idols of 初星学園, in three classes. Official portraits, films, and songs, with links to the official pages.',
+    'An unofficial tribute to the fourteen playable idols of 初星学園, in three classes. Official portraits, music videos, and songs, with links to the official pages.',
 } = Astro.props;
 
 const ogTitle = '初星学園 / Hatsuboshi Gakuen. An unofficial tribute.';
 const ogDescription =
-  'Fourteen students. Three classes. One school. Official portraits, films, and songs.';
+  'Fourteen students. Three classes. One school. Official portraits, music videos, and songs.';
 ---
 
 <!doctype html>
@@ -40,11 +41,13 @@ const ogDescription =
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the tribute</a>
+    <SiteNav />
     <slot />
     <script>
       import '../scripts/reveal';
       import '../scripts/passages';
       import '../scripts/loops';
+      import '../scripts/parallax';
     </script>
   </body>
 </html>

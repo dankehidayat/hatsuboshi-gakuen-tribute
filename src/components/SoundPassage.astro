@@ -1,4 +1,6 @@
 ---
+import { Volume2, VolumeX } from '@lucide/astro';
+
 type Props = {
   src: string;
   label: string;
@@ -16,12 +18,8 @@ const { src, label } = Astro.props;
     aria-pressed="false"
     aria-label={`Unmute the passage of ${label}`}
   >
-    <svg class="sound__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M4 9h4l5-4v14l-5-4H4z" />
-      <path class="sound__wave" d="M16.5 8.2a5 5 0 0 1 0 7.6" />
-      <path class="sound__wave" d="M18.8 5.8a8.4 8.4 0 0 1 0 12.4" />
-      <path class="sound__slash" d="M3.5 3.5l17 17" />
-    </svg>
+    <VolumeX class="sound__icon sound__icon--off" size={16} strokeWidth={1.7} aria-hidden="true" />
+    <Volume2 class="sound__icon sound__icon--on" size={16} strokeWidth={1.7} aria-hidden="true" />
     <span class="sound__label" data-passage-label>Sound off</span>
   </button>
   <audio data-passage-audio muted preload="none" src={src}></audio>
@@ -72,19 +70,15 @@ const { src, label } = Astro.props;
     flex: none;
   }
 
-  .sound__wave {
+  .sound__icon--on {
     display: none;
   }
 
-  .sound__slash {
-    display: block;
-  }
-
-  .sound__button[aria-pressed='true'] .sound__wave {
-    display: block;
-  }
-
-  .sound__button[aria-pressed='true'] .sound__slash {
+  .sound__button[aria-pressed='true'] .sound__icon--off {
     display: none;
+  }
+
+  .sound__button[aria-pressed='true'] .sound__icon--on {
+    display: block;
   }
 </style>

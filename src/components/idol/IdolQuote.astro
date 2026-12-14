@@ -1,0 +1,61 @@
+---
+import type { Idol } from '../../data/cast';
+
+type Props = {
+  idol: Idol;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  kicker?: string;
+  quoteJp?: string;
+  quoteEn?: string;
+  size?: 'short' | 'mid' | 'long';
+};
+
+const {
+  idol,
+  image,
+  imageWidth,
+  imageHeight,
+  kicker = 'In her words',
+  quoteJp = idol.quoteJp,
+  quoteEn = idol.quoteEn,
+  size,
+} = Astro.props;
+
+const length = quoteJp.length;
+const quoteSize = size ?? (length > 34 ? 'long' : length > 22 ? 'mid' : 'short');
+const style = [
+  `--field:${idol.field}`,
+  `--ink:${idol.ink}`,
+  `--accent:${idol.accent}`,
+  '--quote-crop:center',
+].join(';');
+---
+
+<section
+  class:list={['idol-quote', `idol-quote--${quoteSize}`]}
+  style={style}
+  aria-labelledby={`idol-quote-title-${idol.slug}`}
+  data-reveal
+>
+  <figure class="idol-quote__bg" aria-hidden="true">
+    <img
+      src={image}
+      alt=""
+      width={imageWidth}
+      height={imageHeight}
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+
+  <div class="idol-quote__inner">
+    <p class="idol-kicker" id={`idol-quote-title-${idol.slug}`}>{kicker}</p>
+    <blockquote class="idol-quote__body">
+      <p class="idol-quote__jp" lang="ja">{quoteJp}</p>
+      <p class="idol-quote__en">{quoteEn}</p>
+    </blockquote>
+    <p class="idol-quote__cite">{idol.nameEn} / Hatsuboshi Gakuen official profile</p>
+  </div>
+</section>
