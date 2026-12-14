@@ -6,7 +6,6 @@
       "slug": "saki",
       "name": "Saki Hanami",
       "class": "1-1",
-      "film": "Fighting My Way",
       "videoId": "T1GK55fsIhw",
       "year": 2024,
       "stills": [
@@ -44,13 +43,13 @@
         "file": "passage.mp3",
         "from": 30,
         "seconds": 60
-      }
+      },
+      "musicVideo": "Fighting My Way"
     },
     {
       "slug": "temari",
       "name": "Temari Tsukimura",
       "class": "1-1",
-      "film": "Luna say maybe",
       "videoId": "Sq5Dj0U06vQ",
       "year": 2024,
       "stills": [
@@ -88,13 +87,13 @@
         "file": "passage.mp3",
         "from": 35,
         "seconds": 60
-      }
+      },
+      "musicVideo": "Luna say maybe"
     },
     {
       "slug": "kotone",
       "name": "Kotone Fujita",
       "class": "1-1",
-      "film": "世界一可愛い私",
       "videoId": "cHaEJgn4HYc",
       "year": 2024,
       "stills": [
@@ -132,13 +131,13 @@
         "file": "passage.mp3",
         "from": 30,
         "seconds": 60
-      }
+      },
+      "musicVideo": "世界一可愛い私"
     },
     {
       "slug": "lilja",
       "name": "Lilja Katsuragi",
       "class": "1-1",
-      "film": "白線",
       "videoId": "m4VahiqP9vA",
       "year": 2024,
       "stills": [
@@ -176,13 +175,13 @@
         "file": "passage.mp3",
         "from": 30,
         "seconds": 60
-      }
+      },
+      "musicVideo": "白線"
     },
     {
       "slug": "sumika",
       "name": "Sumika Shiun",
       "class": "1-1",
-      "film": "キミとセミブルー",
       "videoId": "Z-LWjF5J6Mw",
       "year": 2026,
       "stills": [
@@ -220,13 +219,13 @@
         "file": "passage.mp3",
         "from": 40,
         "seconds": 60
-      }
+      },
+      "musicVideo": "キミとセミブルー"
     },
     {
       "slug": "china",
       "name": "China Kuramoto",
       "class": "1-2",
-      "film": "Wonder Scale",
       "videoId": "NkC8ahzYm3k",
       "year": 2024,
       "stills": [
@@ -264,13 +263,13 @@
         "file": "passage.mp3",
         "from": 35,
         "seconds": 60
-      }
+      },
+      "musicVideo": "Wonder Scale"
     },
     {
       "slug": "hiro",
       "name": "Hiro Shinosawa",
       "class": "1-2",
-      "film": "め",
       "videoId": "lYafXo-rjU8",
       "year": 2026,
       "stills": [
@@ -308,13 +307,13 @@
         "file": "passage.mp3",
         "from": 40,
         "seconds": 60
-      }
+      },
+      "musicVideo": "め"
     },
     {
       "slug": "ume",
       "name": "Ume Hanami",
       "class": "1-2",
-      "film": "The Rolling Riceball",
       "videoId": "FL-NhmFGQYw",
       "year": 2024,
       "stills": [
@@ -352,13 +351,13 @@
         "file": "passage.mp3",
         "from": 30,
         "seconds": 60
-      }
+      },
+      "musicVideo": "The Rolling Riceball"
     },
     {
       "slug": "misuzu",
       "name": "Misuzu Hataya",
       "class": "1-2",
-      "film": "ツキノカメ",
       "videoId": "E74wm1P6CPI",
       "year": 2025,
       "stills": [
@@ -396,13 +395,13 @@
         "file": "passage.mp3",
         "from": 40,
         "seconds": 60
-      }
+      },
+      "musicVideo": "ツキノカメ"
     },
     {
       "slug": "kanae",
       "name": "Kanae Hiwatari",
       "class": "1-2",
-      "film": "メタモルフォーゼ",
       "videoId": "Y_I_NOHVwzI",
       "year": 2026,
       "stills": [
@@ -440,13 +439,13 @@
         "file": "passage.mp3",
         "from": 35,
         "seconds": 60
-      }
+      },
+      "musicVideo": "メタモルフォーゼ"
     },
     {
       "slug": "mao",
       "name": "Mao Arimura",
       "class": "3-1",
-      "film": "見て",
       "videoId": "nKO8cTM9jrI",
       "year": 2025,
       "stills": [
@@ -486,13 +485,13 @@
         "file": "passage.mp3",
         "from": 40,
         "seconds": 60
-      }
+      },
+      "musicVideo": "見て"
     },
     {
       "slug": "rinami",
       "name": "Rinami Himesaki",
       "class": "3-1",
-      "film": "SUGAR FLAVOR",
       "videoId": "z2WzTPOIWkE",
       "year": 2026,
       "stills": [
@@ -530,13 +529,13 @@
         "file": "passage.mp3",
         "from": 30,
         "seconds": 60
-      }
+      },
+      "musicVideo": "SUGAR FLAVOR"
     },
     {
       "slug": "sena",
       "name": "Sena Juo",
       "class": "3-1",
-      "film": "小さな野望",
       "videoId": "UwA_4TafA_g",
       "year": 2024,
       "stills": [
@@ -574,13 +573,13 @@
         "file": "passage.mp3",
         "from": 45,
         "seconds": 60
-      }
+      },
+      "musicVideo": "小さな野望"
     },
     {
       "slug": "tsubame",
       "name": "Tsubame Amaya",
       "class": "3-1",
-      "film": "クライアイ",
       "videoId": "Ik1VyCRlAts",
       "year": 2026,
       "stills": [
@@ -618,7 +617,8 @@
         "file": "passage.mp3",
         "from": 30,
         "seconds": 60
-      }
+      },
+      "musicVideo": "クライアイ"
     }
   ],
   "moreWorks": [
@@ -644,7 +644,7 @@
       "name": "Temari Tsukimura",
       "work": "Unhappy Light",
       "videoId": "QYgxhkq7Xos",
-      "label": "Another official film",
+      "label": "Another official music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -661,7 +661,7 @@
       "name": "Kotone Fujita",
       "work": "Fuwafuwa",
       "videoId": "yS-fsWrARw8",
-      "label": "Another official film",
+      "label": "Another official music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -678,7 +678,7 @@
       "name": "Lilja Katsuragi",
       "work": "Fragile Heart",
       "videoId": "LNFkXBmr44g",
-      "label": "Another official film",
+      "label": "Another official music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -695,7 +695,7 @@
       "name": "Sumika Shiun",
       "work": "Tame-Lie-One-Step",
       "videoId": "O0Ylv6GNWMQ",
-      "label": "Another official film",
+      "label": "Another official music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -749,7 +749,7 @@
       "name": "Misuzu Hataya",
       "work": "VEIL",
       "videoId": "AbxzlgJTM-I",
-      "label": "Another official film",
+      "label": "Another official music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -766,7 +766,7 @@
       "name": "Kanae Hiwatari",
       "work": "Campus mode!!",
       "videoId": "l1T_2zCHTk0",
-      "label": "Ensemble film",
+      "label": "Ensemble music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -783,7 +783,7 @@
       "name": "Mao Arimura",
       "work": "Top Secret",
       "videoId": "J8fGYM03jsU",
-      "label": "Another official film",
+      "label": "Another official music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -817,7 +817,7 @@
       "name": "Sena Juo",
       "work": "Choo Choo Choo",
       "videoId": "ZhIlyzx9pK8",
-      "label": "Another official film",
+      "label": "Another official music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -834,7 +834,7 @@
       "name": "Tsubame Amaya",
       "work": "Agitato",
       "videoId": "hSg9Yb28vZA",
-      "label": "Ensemble film",
+      "label": "Ensemble music video",
       "stills": [
         {
           "file": "more-01.webp",
@@ -846,5 +846,24 @@
         }
       ]
     }
-  ]
+  ],
+  "musicVideoFrames": {
+    "count": 324,
+    "perVideo": 4,
+    "width": 1200,
+    "format": "webp",
+    "pathPattern": "public/media/cast/mv/{videoId}/frame-01..04.webp",
+    "note": "Selected from official uploads at the ranges recorded in src/data/mvFrames.ts."
+  },
+  "musicVideoLoops": {
+    "count": 81,
+    "durationSeconds": 6,
+    "width": 640,
+    "height": 360,
+    "format": "H.264 MP4 with JPEG poster",
+    "pathPattern": "public/media/cast/mv/{videoId}/loop.h264.mp4",
+    "posterPattern": "public/media/cast/mv/{videoId}/loop.jpg",
+    "highResCount": 27,
+    "highResNote": "Signature and secondary works use 960x540 AV1/H.264 loops under public/media/cast/{slug}/loop.* and more-loop.*."
+  }
 }

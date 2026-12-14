@@ -4,15 +4,13 @@ An unofficial tribute to the 14 playable idols of Hatsuboshi Gakuen from Gakuen 
 
 ## What this is
 
-This is a fan-made tribute, not an official product. It presents the fourteen playable idols of 初星学園 (Hatsuboshi Gakuen) in their three classes, using official portraits, film stills, silent clips, and short audio passages. The site is static and has no backend.
+This is a fan-made tribute, not an official product. It presents the fourteen playable idols of 初星学園 in their three classes, using official portraits, video stills, moving clips, and short audio passages. The site is static and has no backend.
 
-It is not a wiki or a complete discography. Each idol page opens with one signature film and adds a second official work, with a visual world built from that idol's own films. Every idol has a page of their own, with Hiro Shinosawa's page holding her seven works.
+Every idol has a dedicated page with a per-character profile, a themed works index, and every official music video featuring that idol as its own moving chapter. The catalogue contains 81 videos across solo, shared, ensemble, and remix works. Hiro Shinosawa also has a separate seven-work archive.
 
 ## The fourteen idols
 
-The table follows the order used on the home page. Film titles link to the official YouTube uploads.
-
-| Japanese name | English name | Class | Signature film |
+| Japanese name | English name | Class | Signature music video |
 |---|---|---|---|
 | 花海 咲季 | Saki Hanami | 1-1 | [ファイティングマイウェイ](https://www.youtube.com/watch?v=T1GK55fsIhw) / Fighting My Way |
 | 月村 手毬 | Temari Tsukimura | 1-1 | [Luna say maybe](https://www.youtube.com/watch?v=Sq5Dj0U06vQ) |
@@ -29,25 +27,27 @@ The table follows the order used on the home page. Film titles link to the offic
 | 十王 星南 | Sena Juo | 3-1 | [小さな野望](https://www.youtube.com/watch?v=UwA_4TafA_g) / Chiisana Yabou |
 | 天羽 つばめ | Tsubame Amaya | 3-1 | [クライアイ](https://www.youtube.com/watch?v=Ik1VyCRlAts) / Kuraiai |
 
-Class 1-1 and Class 1-2 each have five idols. Class 3-1 has four. SUGAR FLAVOR is an official duet film with Mao Arimura.
+Class 1-1 and Class 1-2 each have five idols. Class 3-1 has four. SUGAR FLAVOR is an official duet with Mao Arimura.
 
 ## What is on the site
 
 ### Home (`/`)
 
-The home page opens with a bright periwinkle hero: the 初星学園 title, the line "Fourteen students. Three classes. One school.", a 14-window portrait board, and a 14-name register. The portrait board cycles through the cast and pauses on hover or focus.
+The home page opens with a pale sage hero: the 初星学園 title, the line "Fourteen students. Three classes. One school.", a 14-window portrait board, and a 14-name register. The portrait board cycles through the cast and pauses on hover or focus.
 
-The cast is grouped into three class wings. Class 1-1 uses a corridor rhythm, Class 1-2 a pinboard rhythm, and Class 3-1 a mirrored stage rhythm. The wings follow one another directly; there is no staircase or elevator transition. Each room is a full-bleed world with the signature song as its huge title, the idol's name and voice actor, a verified quote, a sound control, official links, four film stills, a silent loop, a clear official portrait, and a quiet ambient pattern. Film frames sit behind the copy and never cover the face.
+The cast is grouped into three class wings. Class 1-1 uses a corridor rhythm, Class 1-2 a pinboard rhythm, and Class 3-1 a mirrored stage rhythm. Each room is a full-bleed world with the signature song as its huge title, the idol's name and voice actor, a verified quote, a sound control, official links, four video stills, a moving clip, a clear official portrait, and a quiet ambient pattern. Each room has a different song-title typography treatment. Frames sit behind the copy and never cover the face.
 
 ### Idol pages (`/saki`, `/temari`, and so on)
 
-Thirteen idols have a dedicated page. Each page has seven acts: a full-bleed hero, a signature film overture, a dossier with age, birthday, height, blood type, hometown, hobby, and skill, a six-frame film wall, a signature loop room with a 60 second audio passage, a quote monument, and previous and next links. A further section presents a second official work with two more stills and an honest label, so every idol has more than one film world. The layout geometry, frame order, type treatment, and surface pattern change per idol while the shared shell stays consistent.
+Thirteen idols have a dedicated page. Each page has a full-bleed hero, a per-character profile with story paragraphs and ten fact cards, a themed works index, every official music video as its own chapter, a quote section, and previous and next links. The profile, works index, and video chapters share the idol's palette but use different layouts and type treatments.
+
+The music video chapters use nine structural families: overlay, poster, diptych, contact, vertical, split, frame, remix, and diagonal. Each chapter has its own palette from selected frames, its own title treatment, alignment, background pattern, plate size, and frame arrangement. Every chapter has a moving clip. The catalogue includes solo, shared, ensemble, and remix videos.
 
 For Hiro Shinosawa, the room opens `/hiro`, the separate seven-work page described below.
 
 ### Hiro's seven works (`/hiro`)
 
-Hiro's page opens with the same hero shell as the idol pages, then a profile sheet, a contents index, and seven chapters in release order: 光景, メクルメ, コントラスト, サンフェーデッド, コンテンポラリのダンス, め, and みちなるひろがる. The set is six solo songs, five solo films, and one duet with 倉本千奈. コントラスト is audio only and has no images. Each chapter has a 60 second passage; the film chapters also have stills and a silent loop. Watch and Listen links open the official uploads.
+Hiro's page opens with the same hero shell as the idol pages, then a profile, a seven-work index, and seven chapters in release order: 光景, メクルメ, コントラスト, サンフェーデッド, コンテンポラリのダンス, め, and みちなるひろがる. The set is six solo songs, five solo music videos, and one duet with 倉本千奈. コントラスト is audio only and has no images. The page ends with the shared quote section and the footer.
 
 ### Sound
 
@@ -55,7 +55,11 @@ Every standard idol page and every Hiro chapter has one 60 second passage. A pas
 
 ### Motion
 
-The hero portrait board stops cycling when `prefers-reduced-motion: reduce` is set. Entrance reveals show immediately, ambient room patterns stop, and silent loops do not start. Without that preference, loops play only while at least half visible and pause when they leave view.
+The hero portrait board stops cycling when `prefers-reduced-motion: reduce` is set. Entrance reveals show immediately, ambient room patterns stop, and moving clips do not start. Without that preference, clips play only while at least half visible and pause when they leave view.
+
+### Navigation
+
+Desktop has a paper top bar with Cast, Music videos, Credits, and a Characters mega menu listing all 14 idols by class. Mobile has a Menu button that opens a full-screen dialog with the same links and character list. There is no fixed right rail, no bottom index bar, and no pause-motion button.
 
 ### Footer credits
 
@@ -63,7 +67,7 @@ Both pages end with a full-viewport credit footer. It credits Danke Hidayat with
 
 ## Stack and structure
 
-Astro 5 with static output. No client-side framework, no React, no GSAP, no YouTube iframes. Styling is vanilla CSS; client behavior is TypeScript. Media is local: WebP portraits and stills, MP4 loops in AV1 with H.264 fallback, and MP3 passages.
+Astro 5 with static output. No client-side framework, no React, no GSAP, no Three.js, no YouTube iframes. Styling is vanilla CSS; client behavior is TypeScript. Media is local: WebP portraits and stills, H.264 and AV1 loops, and MP3 passages.
 
 | Path | What it holds |
 |---|---|
@@ -71,13 +75,13 @@ Astro 5 with static output. No client-side framework, no React, no GSAP, no YouT
 | `src/pages/[slug].astro` | Standard idol pages, generated from the cast data |
 | `src/pages/hiro.astro` | Hiro's seven-work page |
 | `src/components/cast/` | Home hero, class wings, full-bleed rooms, footer |
-| `src/components/idol/` | Idol page layout |
+| `src/components/idol/` | Idol page, profile, quote, works index, music video chapters |
 | `src/components/chapters/` | Seven Hiro work chapters |
-| `src/data/` | Cast, profile, and Hiro work data |
-| `src/scripts/` | Reveals, loop visibility, and sound |
-| `src/styles/` | `global.css`, `cast.css`, `idol.css`, `footer.css` |
-| `public/media/` | Local portraits, stills, loops, passages |
-| `scripts/` | Media manifests and source notes |
+| `src/data/` | Cast, profiles, music videos, per-video designs, loops, frames, themes, notes |
+| `src/scripts/` | Reveals, loop visibility, sound, parallax, navigation |
+| `src/styles/` | `global.css`, `cast.css`, `idol.css`, `footer.css`, `nav.css` |
+| `public/media/` | Local portraits, stills, video frames, loops, passages |
+| `scripts/` | Media manifests, frame and loop builders, source notes |
 | `docs/MEDIA.md` | Media source map and encoding notes |
 
 ## Local development
@@ -93,11 +97,11 @@ The build output is static and requires no server runtime.
 
 ## Media and rights
 
-Portraits, stills, loops, and audio passages are official material used for identification and commentary. Rights remain with Bandai Namco Entertainment, ASOBINOTES, and the credited owners. The films and songs belong to their respective rights holders.
+Portraits, stills, clips, and audio passages are official material used for identification and commentary. Rights remain with Bandai Namco Entertainment, ASOBINOTES, and the credited owners. The music videos and songs belong to their respective rights holders.
 
 This is a non-commercial fan tribute. It is not affiliated with or endorsed by Bandai Namco Entertainment, ASOBINOTES, or their credited owners. No license is granted for the media assets in this repository.
 
-All media is served locally. No YouTube iframe is used. Watch and Listen links open the official uploads. Audio passages are 60 second excerpts; loops are silent. No image is drawn, generated, or reconstructed. Source times and encoding notes live in `scripts/` and `docs/MEDIA.md`, not in the page copy.
+All media is served locally. No YouTube iframe is used. Watch links open the official uploads. Audio passages are 60 second excerpts; clips are silent. No image is drawn, generated, or reconstructed. Source times and encoding notes live in `scripts/` and `docs/MEDIA.md`, not in the page copy.
 
 ## Credits
 

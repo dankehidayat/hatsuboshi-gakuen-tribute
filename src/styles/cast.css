@@ -1128,7 +1128,7 @@ html.no-js [data-reveal] {
   color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
-.room__film {
+.room__music {
   display: flex;
   flex-wrap: wrap;
   gap: 5px 12px;
@@ -1149,7 +1149,7 @@ html.no-js [data-reveal] {
   color: color-mix(in srgb, var(--ink) 58%, transparent);
 }
 
-.room__film-en {
+.room__music-en {
   font-family: var(--font-latin);
   font-size: 0.72rem;
   font-weight: 600;
@@ -1435,7 +1435,7 @@ html.no-js [data-reveal] {
 .room--stage .room__cv,
 .room--stage .room__quote,
 .room--stage .room__quote footer,
-.room--stage .room__film,
+.room--stage .room__music,
 .room--stage .room__label {
   text-align: right;
 }
@@ -1445,7 +1445,7 @@ html.no-js [data-reveal] {
   margin-right: 0;
 }
 
-.room--stage .room__film {
+.room--stage .room__music {
   justify-content: flex-end;
 }
 
@@ -2076,7 +2076,7 @@ html.no-js [data-reveal] {
   .room--stage .room__cv,
   .room--stage .room__quote,
   .room--stage .room__quote footer,
-  .room--stage .room__film,
+  .room--stage .room__music,
   .room--stage .room__label {
     text-align: left;
   }
@@ -2086,7 +2086,7 @@ html.no-js [data-reveal] {
     margin-right: auto;
   }
 
-  .room--stage .room__film {
+  .room--stage .room__music {
     justify-content: flex-start;
   }
 
