@@ -87,6 +87,7 @@ const mainImage = poster;
 const secondImage = frames[1] ?? frames[0] ?? poster;
 const thirdImage = frames[2] ?? secondImage;
 const contactFrames = (frames.length > 1 ? frames.slice(0, 6) : [poster]).slice(0, 6);
+const codaFrames = (frames.length ? frames : [poster]).slice(0, 3);
 
 const style = [
   `--mv-field:${theme.field}`,
@@ -428,6 +429,21 @@ const titleClass = [
       </div>
     )
   }
+
+  <div class:list={['mv__coda', `mv__coda--${design.title}`]}>
+    <div class="mv__coda-head">
+      <span>After</span>
+      <span>{kindLabel[video.kind]}</span>
+    </div>
+    <p class="mv__coda-title" aria-hidden="true">{video.en}</p>
+    <div class="mv__coda-frames">
+      {codaFrames.map((frame, i) => (
+        <figure>
+          <img src={frame} alt="" width="1200" height="675" loading="lazy" decoding="async" />
+        </figure>
+      ))}
+    </div>
+  </div>
 </section>
 
 <style>
@@ -1043,6 +1059,78 @@ const titleClass = [
     font-size: clamp(2.6rem, 6.4vw, 7.4rem);
   }
 
+
+  .mv__coda {
+    position: relative;
+    z-index: 2;
+    margin: clamp(40px, 6vw, 100px) calc(var(--margin) * -1) calc(clamp(30px, 5vw, 70px) * -1);
+    padding: clamp(26px, 4vw, 60px) var(--margin);
+    background: var(--mv-accent);
+    color: var(--mv-field);
+    overflow: clip;
+  }
+
+  .mv__coda-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid currentColor;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .mv__coda-title {
+    margin: clamp(18px, 3vw, 40px) 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(3.4rem, 12vw, 14rem);
+    font-weight: 800;
+    line-height: 0.74;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .mv__coda--serif .mv__coda-title {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: -0.03em;
+  }
+
+  .mv__coda--jp .mv__coda-title {
+    font-family: var(--font-jp);
+    font-weight: 900;
+  }
+
+  .mv__coda--vertical .mv__coda-title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .mv__coda-frames {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: clamp(24px, 4vw, 50px);
+  }
+
+  .mv__coda-frames figure {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid currentColor;
+  }
+
+  .mv__coda-frames img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
   @media (max-width: 900px) {
     .mv-chapter {
       min-height: auto;
@@ -1205,6 +1293,23 @@ const titleClass = [
 
     .mv__note {
       max-width: none;
+    }
+
+    .mv__coda {
+      margin-left: calc(var(--margin) * -1);
+      margin-right: calc(var(--margin) * -1);
+    }
+
+    .mv__coda-title {
+      font-size: clamp(2.6rem, 14vw, 5rem);
+    }
+
+    .mv__coda--vertical .mv__coda-title {
+      writing-mode: horizontal-tb;
+    }
+
+    .mv__coda-frames {
+      grid-template-columns: 1fr;
     }
   }
 </style>

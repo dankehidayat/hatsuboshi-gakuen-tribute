@@ -182,11 +182,11 @@
 }
 
 .cast-colophon__name span + span {
-  margin-left: clamp(0px, 7vw, 120px);
+  margin-left: clamp(0px, 4vw, 60px);
   font-family: var(--font-mincho);
-  font-size: 0.88em;
+  font-size: 0.78em;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.02em;
   line-height: 0.9;
 }
 
@@ -612,4 +612,25 @@ html.no-js .cast-colophon [data-reveal] {
   .cast-colophon__name {
     font-size: clamp(3.2rem, 18vw, 6rem);
   }
+}
+
+.cast-colophon__name,
+.cast-colophon__name a,
+.cast-colophon__name span {
+  max-width: 100%;
+}
+
+.cast-colophon__shop {
+  grid-template-columns: 1fr;
+}
+
+.cast-colophon__shop-logos {
+  justify-content: flex-start;
+}
+
+.cast-colophon__name span + span {
+  max-width: 100%;
+  margin-left: clamp(0px, 4vw, 60px);
+  font-size: clamp(2.6rem, 9vw, 10rem);
+  letter-spacing: -0.035em;
 }
