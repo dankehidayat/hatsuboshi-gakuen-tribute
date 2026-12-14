@@ -688,13 +688,28 @@ const style = `--profile-field:${idol.field};--profile-ink:${idol.ink};--profile
     content: '';
     position: absolute;
     left: 34px;
-    bottom: -20px;
-    width: 28px;
-    height: 28px;
-    background: #fff8e8;
-    border-right: 4px solid var(--profile-ink);
-    border-bottom: 4px solid var(--profile-ink);
-    transform: rotate(45deg);
+    bottom: -18px;
+    z-index: 0;
+    width: 0;
+    height: 0;
+    background: none;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 18px solid var(--profile-ink);
+    transform: none;
+  }
+
+  .idol-profile--comic .idol-profile__story::before {
+    content: '';
+    position: absolute;
+    left: 38px;
+    bottom: -11px;
+    z-index: 1;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 14px solid #fff8e8;
   }
 
   .idol-profile--comic .idol-profile__portrait {
@@ -954,6 +969,7 @@ const style = `--profile-field:${idol.field};--profile-ink:${idol.ink};--profile
       box-shadow: none;
     }
 
+    .idol-profile--comic .idol-profile__story::before,
     .idol-profile--comic .idol-profile__story::after {
       display: none;
     }

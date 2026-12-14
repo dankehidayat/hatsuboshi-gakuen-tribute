@@ -426,27 +426,28 @@ const facts = [
 
   .label__facts {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 4vw, 64px);
     margin: 0;
     border-top: 1px solid rgba(43, 41, 38, 0.16);
   }
 
   .label__fact {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
     min-width: 0;
-    padding: 14px 14px 16px 0;
-    border-right: 1px solid rgba(43, 41, 38, 0.14);
+    padding: 12px 0;
     border-bottom: 1px solid rgba(43, 41, 38, 0.14);
   }
 
-  .label__fact:nth-child(5n) {
-    border-right: 0;
-  }
-
-  .label__fact:nth-last-child(-n + 5) {
+  .label__fact:nth-last-child(-n + 2) {
     border-bottom: 0;
   }
 
   .label__fact dt {
+    flex: 0 0 auto;
     font-family: var(--font-mono);
     font-size: 0.52rem;
     letter-spacing: 0.12em;
@@ -455,7 +456,8 @@ const facts = [
   }
 
   .label__fact dd {
-    margin: 6px 0 0;
+    margin: 0;
+    text-align: right;
     font-family: var(--font-latin);
     font-size: clamp(0.84rem, 0.95vw, 0.94rem);
     font-weight: 600;
@@ -624,22 +626,6 @@ const facts = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .label__fact:nth-child(5n) {
-      border-right: 1px solid rgba(43, 41, 38, 0.14);
-    }
-
-    .label__fact:nth-child(2n) {
-      border-right: 0;
-    }
-
-    .label__fact:nth-last-child(-n + 5) {
-      border-bottom: 1px solid rgba(43, 41, 38, 0.14);
-    }
-
-    .label__fact:nth-last-child(-n + 2) {
-      border-bottom: 0;
-    }
-
     .label__voice {
       grid-template-columns: 1fr;
       gap: 8px;
@@ -669,10 +655,6 @@ const facts = [
 
     .label__facts {
       grid-template-columns: 1fr;
-    }
-
-    .label__fact {
-      border-right: 0;
     }
 
     .label__fact:nth-last-child(-n + 2) {
