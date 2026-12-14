@@ -15,7 +15,7 @@ export function getStaticPaths() {
 
   return cast
     .map((idol, index) => ({ idol, index }))
-    .filter(({ idol }) => idol.slug !== 'hiro' && idol.slug !== 'saki')
+    .filter(({ idol }) => idol.slug !== 'hiro' && idol.slug !== 'saki' && idol.slug !== 'temari')
     .map(({ idol, index }) => {
       const prevIdol = cast[(index - 1 + total) % total];
       const nextIdol = cast[(index + 1) % total];

@@ -1,0 +1,564 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, thumbFor, videosFor } from '../../data/musicVideos';
+import TemariChapter from './TemariChapter.astro';
+
+const temari = bySlug.temari;
+const videos = videosFor('temari');
+const portrait = temari.portrait;
+const portraitSmall = temari.portraitSmall;
+
+const posterFor = (video: (typeof videos)[number]) => {
+  if (video.id === temari.videoId) return temari.stills[0].src;
+  const extra = temari.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+---
+
+<main id="main" class="temari-page">
+  <header class="temari-hero" aria-labelledby="temari-title">
+    <div class="temari-hero__scan" aria-hidden="true"></div>
+    <span class="temari-hero__ghost" aria-hidden="true">02</span>
+
+    <div class="temari-hero__top">
+      <span>Channel 02 / Moon signal</span>
+      <span>Hatsuboshi Gakuen / Class 1-1</span>
+      <span>2024</span>
+    </div>
+
+    <div class="temari-hero__stage">
+      <div class="temari-hero__copy">
+        <p class="temari-hero__kicker">Late night / 月村手毬</p>
+        <h1 class="temari-hero__name" id="temari-title">
+          <span>Temari</span>
+          <span>Tsukimura</span>
+        </h1>
+        <p class="temari-hero__jp" lang="ja">月村 手毬</p>
+        <p class="temari-hero__cv">Nao Kojika <span lang="ja">小鹿なお</span></p>
+        <blockquote class="temari-hero__quote">
+          <p lang="ja">「夢？いいえ、必ず達成する目標です。」</p>
+          <p>A dream? No. It is a goal I will achieve.</p>
+        </blockquote>
+        <div class="temari-hero__links">
+          <a href={temari.profileUrl} target="_blank" rel="noopener noreferrer">
+            Official profile <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+          <a href="#schedule">Schedule <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" /></a>
+        </div>
+      </div>
+
+      <figure class="temari-hero__monitor">
+        <span class="temari-hero__channel">02</span>
+        <img
+          src={portrait}
+          srcset={`${portraitSmall} 420w, ${portrait} 690w`}
+          sizes="(max-width: 900px) 82vw, 36vw"
+          width="690"
+          height="947"
+          alt={`Official portrait of ${temari.nameEn}.`}
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>Moon signal / 2024</figcaption>
+      </figure>
+    </div>
+
+    <div class="temari-hero__strip" aria-hidden="true">
+      <span>Luna say maybe</span>
+      <span>02</span>
+      <span>Signal live</span>
+      <span>Luna say maybe</span>
+    </div>
+  </header>
+
+  <section class="temari-schedule" id="schedule" aria-labelledby="temari-schedule-title">
+    <header class="temari-schedule__head">
+      <p class="temari-kicker">Broadcast schedule / {videos.length} programmes</p>
+      <h2 id="temari-schedule-title">Moon signal.</h2>
+      <p>Every official music video featuring Temari Tsukimura, in broadcast order.</p>
+    </header>
+
+    <ol class="temari-schedule__list">
+      {
+        videos.map((video, index) => (
+          <li>
+            <a href={`#signal-${video.id}`}>
+              <span class="temari-schedule__no">{String(index + 1).padStart(2, '0')}</span>
+              <span class="temari-schedule__year">{video.year}</span>
+              <span class="temari-schedule__titles">
+                <span class="temari-schedule__jp" lang="ja">{video.jp}</span>
+                <span class="temari-schedule__en">{video.en}</span>
+              </span>
+              <span class="temari-schedule__kind">{kindLabel[video.kind]}</span>
+              <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="temari-signals" aria-label="Temari Tsukimura music video programmes">
+    {
+      videos.map((video, index) => (
+        <TemariChapter
+          video={video}
+          index={index}
+          total={videos.length}
+          poster={posterFor(video)}
+        />
+      ))
+    }
+  </section>
+
+  <section class="temari-close" aria-labelledby="temari-close-title">
+    <p class="temari-kicker">End of transmission</p>
+    <h2 id="temari-close-title">The goal.</h2>
+    <blockquote>
+      <p lang="ja">「夢？いいえ、必ず達成する目標です。」</p>
+      <p>A dream? No. It is a goal I will achieve.</p>
+    </blockquote>
+    <div class="temari-close__links">
+      <a href="/kotone">Next: Kotone Fujita <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" /></a>
+      <a href="/">All students <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" /></a>
+    </div>
+  </section>
+</main>
+
+<style>
+  .temari-page {
+    background: #060b2a;
+    color: #f4f4ff;
+  }
+
+  .temari-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    background:
+      radial-gradient(circle at 76% 22%, rgba(0, 229, 255, 0.16), transparent 34%),
+      radial-gradient(circle at 18% 80%, rgba(142, 162, 255, 0.16), transparent 36%),
+      #060b2a;
+    isolation: isolate;
+  }
+
+  .temari-hero__scan {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(244, 244, 255, 0.08) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(90deg, rgba(0, 229, 255, 0.05) 0 1px, transparent 1px 18px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .temari-hero__ghost {
+    position: absolute;
+    right: -4%;
+    bottom: -4%;
+    z-index: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(18rem, 44vw, 46rem);
+    font-weight: 800;
+    line-height: 0.7;
+    letter-spacing: -0.1em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(244, 244, 255, 0.09);
+  }
+
+  .temari-hero__top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px var(--margin) 14px;
+    border-bottom: 1px solid rgba(244, 244, 255, 0.2);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .temari-hero__stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 70px);
+    padding: clamp(30px, 5vw, 72px) var(--margin);
+  }
+
+  .temari-hero__copy {
+    position: relative;
+    z-index: 3;
+  }
+
+  .temari-hero__kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #00e5ff;
+  }
+
+  .temari-hero__name {
+    display: flex;
+    flex-direction: column;
+    margin: 14px 0 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(4.4rem, 11.6vw, 13rem);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    text-transform: none;
+  }
+
+  .temari-hero__name span:last-child {
+    margin-left: 0.18em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(244, 244, 255, 0.72);
+  }
+
+  .temari-hero__jp {
+    margin: 18px 0 0;
+    font-family: var(--font-jp);
+    font-size: clamp(0.9rem, 1.2vw, 1.08rem);
+    letter-spacing: 0.12em;
+    color: rgba(244, 244, 255, 0.64);
+  }
+
+  .temari-hero__cv {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244, 244, 255, 0.64);
+  }
+
+  .temari-hero__quote {
+    margin: clamp(24px, 3.4vw, 40px) 0 0;
+    padding-left: 16px;
+    border-left: 2px solid #00e5ff;
+  }
+
+  .temari-hero__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1rem, 1.35vw, 1.22rem);
+    line-height: 1.7;
+  }
+
+  .temari-hero__quote p:last-child {
+    margin: 8px 0 0;
+    font-family: var(--font-latin);
+    font-size: 0.92rem;
+    color: rgba(244, 244, 255, 0.72);
+  }
+
+  .temari-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    margin-top: 26px;
+  }
+
+  .temari-hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #f4f4ff;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(244, 244, 255, 0.4);
+  }
+
+  .temari-hero__monitor {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    align-self: end;
+    border: 1px solid rgba(244, 244, 255, 0.28);
+    background:
+      linear-gradient(145deg, rgba(0, 229, 255, 0.12), transparent 48%),
+      rgba(244, 244, 255, 0.04);
+    overflow: hidden;
+  }
+
+  .temari-hero__monitor img {
+    display: block;
+    width: 100%;
+    height: min(76svh, 760px);
+    object-fit: cover;
+    object-position: 50% 12%;
+    transform: scale(1.05);
+    transform-origin: bottom center;
+    filter: saturate(0.9) contrast(1.05);
+  }
+
+  .temari-hero__channel {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: #00e5ff;
+  }
+
+  .temari-hero__monitor figcaption {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 5px 8px;
+    background: #060b2a;
+    border: 1px solid rgba(244, 244, 255, 0.28);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .temari-hero__strip {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: 42px;
+    padding: 12px var(--margin);
+    border-top: 1px solid rgba(244, 244, 255, 0.2);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(244, 244, 255, 0.58);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .temari-schedule {
+    background: #f4f4ff;
+    color: #060b2a;
+    padding: clamp(48px, 7vw, 110px) var(--margin);
+  }
+
+  .temari-schedule__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.5fr);
+    gap: 24px;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #060b2a;
+  }
+
+  .temari-kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #101cff;
+  }
+
+  .temari-schedule__head h2 {
+    margin: 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(3rem, 7vw, 8rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  .temari-schedule__head > p:last-child {
+    margin: 0;
+    max-width: 34ch;
+    font-family: var(--font-latin);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: rgba(6, 11, 42, 0.68);
+  }
+
+  .temari-schedule__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .temari-schedule__list li {
+    border-bottom: 1px solid rgba(6, 11, 42, 0.18);
+  }
+
+  .temari-schedule__list a {
+    display: grid;
+    grid-template-columns: 42px 54px minmax(0, 1fr) minmax(120px, 0.3fr) 18px;
+    gap: 14px;
+    align-items: center;
+    min-height: 58px;
+    color: #060b2a;
+    text-decoration: none;
+  }
+
+  .temari-schedule__list a:hover,
+  .temari-schedule__list a:focus-visible {
+    background: rgba(16, 28, 255, 0.08);
+  }
+
+  .temari-schedule__no,
+  .temari-schedule__year,
+  .temari-schedule__kind {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .temari-schedule__no {
+    color: #101cff;
+  }
+
+  .temari-schedule__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .temari-schedule__jp {
+    font-family: var(--font-jp);
+    font-size: 0.86rem;
+    line-height: 1.2;
+  }
+
+  .temari-schedule__en {
+    font-family: var(--font-latin);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .temari-schedule__kind {
+    color: rgba(6, 11, 42, 0.58);
+  }
+
+  .temari-signals {
+    background: #060b2a;
+  }
+
+  .temari-close {
+    padding: clamp(54px, 8vw, 120px) var(--margin);
+    background:
+      radial-gradient(circle at 78% 24%, rgba(0, 229, 255, 0.14), transparent 36%),
+      #060b2a;
+    border-top: 1px solid rgba(244, 244, 255, 0.2);
+  }
+
+  .temari-close h2 {
+    margin: 12px 0 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(4rem, 11vw, 12rem);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+  }
+
+  .temari-close blockquote {
+    margin: clamp(28px, 4vw, 52px) 0 0;
+    padding-left: 18px;
+    border-left: 3px solid #00e5ff;
+  }
+
+  .temari-close blockquote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    line-height: 1.6;
+  }
+
+  .temari-close blockquote p:last-child {
+    margin: 8px 0 0;
+    font-family: var(--font-latin);
+    font-size: 1rem;
+    color: rgba(244, 244, 255, 0.7);
+  }
+
+  .temari-close__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    margin-top: 34px;
+  }
+
+  .temari-close__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #f4f4ff;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(244, 244, 255, 0.4);
+  }
+
+  @media (max-width: 900px) {
+    .temari-hero__stage {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .temari-hero__name {
+      font-size: clamp(4rem, 18vw, 7rem);
+    }
+
+    .temari-hero__monitor {
+      order: -1;
+    }
+
+    .temari-hero__monitor img {
+      height: min(52svh, 520px);
+    }
+
+    .temari-schedule__head {
+      grid-template-columns: 1fr;
+    }
+
+    .temari-schedule__list a {
+      grid-template-columns: 34px 44px minmax(0, 1fr) 16px;
+    }
+
+    .temari-schedule__kind {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .temari-hero__top span:nth-child(2) {
+      display: none;
+    }
+
+    .temari-schedule__list a {
+      grid-template-columns: 28px minmax(0, 1fr) 16px;
+    }
+
+    .temari-schedule__year {
+      display: none;
+    }
+  }
+</style>

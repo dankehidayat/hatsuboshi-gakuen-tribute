@@ -1,0 +1,396 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+};
+
+const { video, index, total, poster } = Astro.props;
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+const layout = ['signal', 'split', 'vertical', 'static'][index % 4];
+const names = video.appearsIn
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+const note =
+  mvNotes[video.id] ??
+  (video.kind === 'shared'
+    ? `A shared music video with ${names.join(' / ')}.`
+    : video.kind === 'ensemble'
+      ? 'A Hatsuboshi Gakuen ensemble music video with the full cast.'
+      : video.kind === 'remix'
+        ? `An official remix visualiser featuring ${names.join(' / ')}.`
+        : `An official solo music video for ${video.en}.`);
+const style = [
+  `--signal-field:${theme.field}`,
+  `--signal-ink:${theme.ink}`,
+  `--signal-accent:${theme.accent}`,
+  `--signal-accent-2:${theme.accent2}`,
+].join(';');
+---
+
+<section
+  class:list={['temari-heat', `temari-heat--${layout}`, `temari-heat--${video.kind}`]}
+  id={`signal-${video.id}`}
+  style={style}
+  aria-labelledby={`temari-heat-title-${video.id}`}
+  data-reveal
+>
+  <header class="temari-heat__top">
+    <span>Signal {no} / {total}</span>
+    <span>On air</span>
+    <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+  </header>
+
+  <div class="temari-heat__stage">
+    <figure class="temari-heat__media">
+      <MvMedia
+        image={poster}
+        loop={loop}
+        alt={`Official still from ${video.en}.`}
+        eager={index === 0}
+      />
+      <figcaption>{String(index + 1).padStart(2, '0')} / {video.year}</figcaption>
+    </figure>
+
+    <div class="temari-heat__copy">
+      <p class="temari-heat__kicker">{names.join(' / ')}</p>
+      <h2 class="temari-heat__title" id={`temari-heat-title-${video.id}`}>
+        <span class="temari-heat__jp" lang="ja">{video.jp}</span>
+        {video.jp !== video.en && <span class="temari-heat__en">{video.en}</span>}
+      </h2>
+      <p class="temari-heat__note">{note}</p>
+      <a
+        class="temari-heat__watch"
+        href={`https://www.youtube.com/watch?v=${video.id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  {
+    frames.length > 0 && (
+      <div class="temari-heat__frames" aria-hidden="true">
+        {frames.slice(0, 4).map((frame) => (
+          <figure>
+            <img src={frame} alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .temari-heat {
+    position: relative;
+    min-height: 92svh;
+    padding: clamp(18px, 2.6vw, 34px) var(--margin) clamp(30px, 4vw, 56px);
+    background: var(--signal-field);
+    color: var(--signal-ink);
+    border-top: 1px solid color-mix(in srgb, var(--signal-ink) 20%, transparent);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .temari-heat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(233, 237, 248, 0.07) 0 1px, transparent 1px 6px),
+      linear-gradient(90deg, transparent 0 82%, rgba(0, 229, 255, 0.08) 82% 82.3%, transparent 82.3%);
+    opacity: 0.5;
+  }
+
+  .temari-heat__top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--signal-ink) 26%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .temari-heat__stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(20px, 3vw, 48px);
+    align-items: center;
+    padding-top: clamp(24px, 3.6vw, 52px);
+  }
+
+  .temari-heat__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--signal-ink) 40%, transparent);
+    background: color-mix(in srgb, var(--signal-ink) 8%, transparent);
+  }
+
+  .temari-heat__media :global(video),
+  .temari-heat__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .temari-heat__media figcaption {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 5px 8px;
+    background: var(--signal-field);
+    border: 1px solid color-mix(in srgb, var(--signal-ink) 35%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  .temari-heat__kicker {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--signal-accent);
+  }
+
+  .temari-heat__title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(2.6rem, 6vw, 7rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: none;
+    text-shadow:
+      2px 0 rgba(0, 229, 255, 0.32),
+      -2px 0 rgba(255, 0, 120, 0.22);
+  }
+
+  .temari-heat__jp {
+    font-family: var(--font-jp);
+    font-size: 0.32em;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-shadow: none;
+  }
+
+  .temari-heat__en {
+    display: block;
+  }
+
+  .temari-heat__note {
+    max-width: 42ch;
+    margin: 18px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(0.92rem, 1.08vw, 1.04rem);
+    line-height: 1.7;
+  }
+
+  .temari-heat__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin-top: 22px;
+    padding: 0 16px;
+    border: 1px solid var(--signal-ink);
+    background: transparent;
+    color: var(--signal-ink);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--signal-accent);
+    transition: translate 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .temari-heat__watch:hover,
+  .temari-heat__watch:focus-visible {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 var(--signal-accent);
+    background: var(--signal-ink);
+    color: var(--signal-field);
+  }
+
+  .temari-heat__frames {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: clamp(22px, 3.4vw, 46px);
+  }
+
+  .temari-heat__frames figure {
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--signal-ink) 26%, transparent);
+  }
+
+  .temari-heat__frames img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .temari-heat--signal .temari-heat__stage {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .temari-heat--signal .temari-heat__media {
+    height: min(64svh, 680px);
+  }
+
+  .temari-heat--signal .temari-heat__copy {
+    position: relative;
+    z-index: 3;
+    width: min(58%, 760px);
+    margin-top: -12%;
+    margin-left: 3%;
+    padding: clamp(18px, 2.4vw, 32px);
+    background: color-mix(in srgb, var(--signal-field) 94%, transparent);
+    border-left: 2px solid var(--signal-accent);
+  }
+
+  .temari-heat--signal .temari-heat__title {
+    font-size: clamp(2.8rem, 6.8vw, 8rem);
+  }
+
+  .temari-heat--vertical .temari-heat__stage {
+    grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.78fr) minmax(0, 0.4fr);
+    align-items: stretch;
+  }
+
+  .temari-heat--vertical .temari-heat__media {
+    order: 2;
+    height: min(70svh, 760px);
+  }
+
+  .temari-heat--vertical .temari-heat__copy {
+    display: contents;
+  }
+
+  .temari-heat--vertical .temari-heat__kicker,
+  .temari-heat--vertical .temari-heat__title {
+    order: 1;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    align-self: start;
+  }
+
+  .temari-heat--vertical .temari-heat__title {
+    font-size: clamp(2.4rem, 5.4vw, 6rem);
+    height: min(68svh, 720px);
+  }
+
+  .temari-heat--vertical .temari-heat__note,
+  .temari-heat--vertical .temari-heat__watch {
+    order: 3;
+    align-self: end;
+  }
+
+  .temari-heat--static .temari-heat__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.48fr);
+  }
+
+  .temari-heat--static .temari-heat__media {
+    order: 2;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+
+  .temari-heat--static .temari-heat__copy {
+    order: 1;
+  }
+
+  .temari-heat--static .temari-heat__title {
+    font-size: clamp(3.2rem, 7.6vw, 9rem);
+  }
+
+  @media (max-width: 900px) {
+    .temari-heat {
+      min-height: auto;
+    }
+
+    .temari-heat__stage,
+    .temari-heat--signal .temari-heat__copy,
+    .temari-heat--vertical .temari-heat__stage,
+    .temari-heat--static .temari-heat__stage {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-left: 0;
+      margin-top: 0;
+      padding: 18px 0 0;
+      background: transparent;
+      border-left: 0;
+    }
+
+    .temari-heat--signal .temari-heat__media,
+    .temari-heat--vertical .temari-heat__media,
+    .temari-heat--static .temari-heat__media {
+      order: 0;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .temari-heat--vertical .temari-heat__copy {
+      display: block;
+    }
+
+    .temari-heat--vertical .temari-heat__title {
+      writing-mode: horizontal-tb;
+      height: auto;
+      font-size: clamp(2.4rem, 12vw, 5rem);
+    }
+
+    .temari-heat--vertical .temari-heat__kicker {
+      writing-mode: horizontal-tb;
+    }
+
+    .temari-heat__title,
+    .temari-heat--signal .temari-heat__title,
+    .temari-heat--static .temari-heat__title {
+      font-size: clamp(2.4rem, 12vw, 5rem);
+    }
+
+    .temari-heat__frames {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
