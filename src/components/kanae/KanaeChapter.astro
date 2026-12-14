@@ -143,7 +143,7 @@ const style = [
         <span class="kanae-chapter__seal-title">Break the seal</span>
         <span class="kanae-chapter__seal-meta">Metamorphose / official</span>
       </span>
-      <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
+      <ArrowUpRight size={16} stroke-width={1.6} aria-hidden="true" />
     </a>
   </div>
 </section>
@@ -199,6 +199,10 @@ const style = [
     padding-top: clamp(28px, 4vw, 56px);
   }
 
+  .kanae-chapter__spread > * {
+    min-width: 0;
+  }
+
   .kanae-chapter__media {
     position: relative;
     margin: 0;
@@ -207,12 +211,14 @@ const style = [
     border: 1px solid rgba(212, 168, 58, 0.65);
     box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.9);
     transform: rotate(-0.6deg);
+    min-width: 0;
   }
 
   .kanae-chapter__media :global(video),
   .kanae-chapter__media :global(img) {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
@@ -244,6 +250,7 @@ const style = [
     color: var(--k-ink);
     border-top: 5px solid var(--k-accent);
     box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+    min-width: 0;
   }
 
   .kanae-chapter__letter::before {
@@ -373,11 +380,13 @@ const style = [
     background: var(--k-cream);
     border: 1px dashed rgba(212, 168, 58, 0.8);
     box-shadow: 0 14px 26px -18px rgba(0, 0, 0, 0.8);
+    min-width: 0;
   }
 
   .kanae-chapter__plate img {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     aspect-ratio: 1200 / 676;
     object-fit: cover;

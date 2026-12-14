@@ -68,11 +68,11 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
         <div class="kanae-hero__links">
           <a href={kanae.profileUrl} target="_blank" rel="noopener noreferrer">
             Official profile
-            <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            <ArrowUpRight size={15} stroke-width={1.7} aria-hidden="true" />
           </a>
           <a href="#register">
             Register of works
-            <ArrowDownRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            <ArrowDownRight size={15} stroke-width={1.7} aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -130,7 +130,7 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
             </span>
             <span class="kanae-ledger__open">
               <span class="kanae-ledger__open-text">Open the entry</span>
-              <ArrowDownRight size={16} strokeWidth={1.7} aria-hidden="true" />
+              <ArrowDownRight size={16} stroke-width={1.7} aria-hidden="true" />
             </span>
           </a>
         </li>
@@ -169,11 +169,11 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
     <div class="kanae-close__links">
       <a href="/">
         All students
-        <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+        <ArrowRight size={15} stroke-width={1.7} aria-hidden="true" />
       </a>
       <a href="/#class-1-2">
         Class 1-2
-        <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+        <ArrowRight size={15} stroke-width={1.7} aria-hidden="true" />
       </a>
     </div>
   </section>
@@ -282,6 +282,10 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
     padding: clamp(38px, 5.4vw, 84px) 0 clamp(36px, 4.6vw, 68px);
   }
 
+  .kanae-hero__stage > * {
+    min-width: 0;
+  }
+
   .kanae-hero__sheet {
     position: relative;
     z-index: 2;
@@ -297,6 +301,7 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
       inset 0 2px 0 rgba(251, 244, 228, 0.2);
     transform: rotate(-0.5deg);
     animation: kanae-settle 900ms var(--ease) both;
+    min-width: 0;
   }
 
   .kanae-hero__sheet::before {
@@ -497,11 +502,13 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
     box-shadow: 0 36px 70px -30px rgba(0, 0, 0, 0.8);
     transform: rotate(1.1deg);
     animation: kanae-portrait 1100ms var(--ease) 120ms both;
+    min-width: 0;
   }
 
   .kanae-hero__portrait img {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     aspect-ratio: 690 / 947;
     object-fit: cover;
@@ -514,7 +521,7 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding: 9px 2px 11px;
+    padding: 9px clamp(62px, 5.6vw, 84px) 11px 2px;
     font-family: var(--k-type);
     font-size: 0.52rem;
     letter-spacing: 0.14em;
@@ -601,6 +608,10 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
     border-bottom: 2px solid var(--k-green);
   }
 
+  .kanae-register__head > * {
+    min-width: 0;
+  }
+
   .kanae-register__head .kanae-kicker {
     grid-column: 1 / -1;
   }
@@ -631,14 +642,20 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
     margin-top: clamp(26px, 3.6vw, 48px);
   }
 
+  .kanae-register__body > * {
+    min-width: 0;
+  }
+
   .kanae-ledger {
     list-style: none;
     margin: 0;
     padding: 0;
+    min-width: 0;
   }
 
   .kanae-ledger li {
     margin: 0;
+    min-width: 0;
   }
 
   .kanae-ledger a {
@@ -730,11 +747,13 @@ const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
     border: 1px solid rgba(13, 74, 56, 0.28);
     box-shadow: 7px 7px 0 rgba(13, 74, 56, 0.12);
     transform: rotate(1.2deg);
+    min-width: 0;
   }
 
   .kanae-register__card img {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
