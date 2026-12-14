@@ -1,0 +1,387 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+};
+
+const { video, index, total, poster } = Astro.props;
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+const layout = ['heat', 'grid', 'poster', 'strip'][index % 4];
+const names = video.appearsIn
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+const note =
+  mvNotes[video.id] ??
+  (video.kind === 'shared'
+    ? `A shared music video with ${names.join(' / ')}.`
+    : video.kind === 'ensemble'
+      ? 'A Hatsuboshi Gakuen ensemble music video with the full cast.'
+      : video.kind === 'remix'
+        ? `An official remix visualiser featuring ${names.join(' / ')}.`
+        : `An official solo music video for ${video.en}.`);
+const style = [
+  `--heat-field:${theme.field}`,
+  `--heat-ink:${theme.ink}`,
+  `--heat-accent:${theme.accent}`,
+  `--heat-accent-2:${theme.accent2}`,
+].join(';');
+---
+
+<section
+  class:list={['saki-heat', `saki-heat--${layout}`, `saki-heat--${video.kind}`]}
+  id={`heat-${video.id}`}
+  style={style}
+  aria-labelledby={`saki-heat-title-${video.id}`}
+  data-reveal
+>
+  <header class="saki-heat__top">
+    <span>Heat {no} / {total}</span>
+    <span>{kindLabel[video.kind]}</span>
+    <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+  </header>
+
+  <div class="saki-heat__stage">
+    <figure class="saki-heat__media">
+      <MvMedia
+        image={poster}
+        loop={loop}
+        alt={`Official still from ${video.en}.`}
+        eager={index === 0}
+      />
+      <figcaption>{String(index + 1).padStart(2, '0')} / {video.year}</figcaption>
+    </figure>
+
+    <div class="saki-heat__copy">
+      <p class="saki-heat__kicker">{names.join(' / ')}</p>
+      <h2 class="saki-heat__title" id={`saki-heat-title-${video.id}`}>
+        <span class="saki-heat__jp" lang="ja">{video.jp}</span>
+        {video.jp !== video.en && <span class="saki-heat__en">{video.en}</span>}
+      </h2>
+      <p class="saki-heat__note">{note}</p>
+      <a
+        class="saki-heat__watch"
+        href={`https://www.youtube.com/watch?v=${video.id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  {
+    frames.length > 0 && (
+      <div class="saki-heat__frames" aria-hidden="true">
+        {frames.slice(0, 4).map((frame) => (
+          <figure>
+            <img src={frame} alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .saki-heat {
+    position: relative;
+    min-height: 92svh;
+    padding: clamp(18px, 2.6vw, 34px) var(--margin) clamp(30px, 4vw, 56px);
+    background: var(--heat-field);
+    color: var(--heat-ink);
+    border-top: 1px solid color-mix(in srgb, var(--heat-ink) 20%, transparent);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .saki-heat::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--heat-ink) 8%, transparent) 0 1px,
+      transparent 1px 8px
+    );
+    opacity: 0.35;
+  }
+
+  .saki-heat__top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--heat-ink) 26%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .saki-heat__stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(20px, 3vw, 48px);
+    align-items: center;
+    padding-top: clamp(24px, 3.6vw, 52px);
+  }
+
+  .saki-heat__media {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--heat-ink) 40%, transparent);
+    background: color-mix(in srgb, var(--heat-ink) 8%, transparent);
+  }
+
+  .saki-heat__media :global(video),
+  .saki-heat__media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .saki-heat__media figcaption {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 5px 8px;
+    background: var(--heat-field);
+    border: 1px solid color-mix(in srgb, var(--heat-ink) 35%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  .saki-heat__copy {
+    position: relative;
+    z-index: 3;
+  }
+
+  .saki-heat__kicker {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--heat-accent);
+  }
+
+  .saki-heat__title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(2.8rem, 6.2vw, 7.4rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+    transform: scaleX(0.94);
+    transform-origin: left center;
+  }
+
+  .saki-heat__jp {
+    font-family: var(--font-jp);
+    font-size: 0.34em;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    transform: none;
+  }
+
+  .saki-heat__en {
+    display: block;
+  }
+
+  .saki-heat__note {
+    max-width: 42ch;
+    margin: 18px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(0.92rem, 1.08vw, 1.04rem);
+    line-height: 1.7;
+  }
+
+  .saki-heat__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin-top: 22px;
+    padding: 0 16px;
+    border: 1px solid var(--heat-ink);
+    background: var(--heat-ink);
+    color: var(--heat-field);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--heat-accent);
+    transition: translate 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .saki-heat__watch:hover,
+  .saki-heat__watch:focus-visible {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 var(--heat-accent);
+  }
+
+  .saki-heat__frames {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: clamp(22px, 3.4vw, 46px);
+  }
+
+  .saki-heat__frames figure {
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--heat-ink) 26%, transparent);
+  }
+
+  .saki-heat__frames img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .saki-heat--grid .saki-heat__stage {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .saki-heat--grid .saki-heat__media {
+    height: min(58svh, 620px);
+  }
+
+  .saki-heat--grid .saki-heat__copy {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    align-items: end;
+  }
+
+  .saki-heat--grid .saki-heat__title {
+    font-size: clamp(3.2rem, 8vw, 9rem);
+  }
+
+  .saki-heat--poster .saki-heat__stage {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .saki-heat--poster .saki-heat__media {
+    order: 2;
+    height: min(68svh, 720px);
+    transform: rotate(2deg);
+    box-shadow: 14px 14px 0 color-mix(in srgb, var(--heat-accent) 55%, transparent);
+  }
+
+  .saki-heat--poster .saki-heat__copy {
+    order: 1;
+  }
+
+  .saki-heat--poster .saki-heat__title {
+    font-size: clamp(3.4rem, 8.6vw, 9.8rem);
+  }
+
+  .saki-heat--strip .saki-heat__stage {
+    grid-template-columns: 1fr;
+  }
+
+  .saki-heat--strip .saki-heat__media {
+    height: min(50svh, 540px);
+  }
+
+  .saki-heat--strip .saki-heat__copy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: end;
+    margin-top: -8%;
+    padding: 22px;
+    background: color-mix(in srgb, var(--heat-field) 94%, transparent);
+    border-top: 2px solid var(--heat-accent);
+  }
+
+  .saki-heat--strip .saki-heat__title {
+    font-size: clamp(2.8rem, 7vw, 8rem);
+  }
+
+  @media (max-width: 900px) {
+    .saki-heat {
+      min-height: auto;
+    }
+
+    .saki-heat__stage,
+    .saki-heat--grid .saki-heat__copy,
+    .saki-heat--strip .saki-heat__copy {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .saki-heat--poster .saki-heat__media {
+      order: 0;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .saki-heat--poster .saki-heat__copy {
+      order: 0;
+    }
+
+    .saki-heat--grid .saki-heat__media,
+    .saki-heat--strip .saki-heat__media {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .saki-heat--strip .saki-heat__copy {
+      margin-top: 0;
+      padding: 0;
+      background: transparent;
+      border-top: 0;
+    }
+
+    .saki-heat__title,
+    .saki-heat--grid .saki-heat__title,
+    .saki-heat--poster .saki-heat__title,
+    .saki-heat--strip .saki-heat__title {
+      font-size: clamp(2.4rem, 12vw, 5rem);
+      transform: none;
+    }
+
+    .saki-heat__frames {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

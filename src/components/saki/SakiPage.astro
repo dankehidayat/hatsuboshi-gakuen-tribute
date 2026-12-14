@@ -1,0 +1,566 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, thumbFor, videosFor } from '../../data/musicVideos';
+import SakiChapter from './SakiChapter.astro';
+
+const saki = bySlug.saki;
+const videos = videosFor('saki');
+const portrait = saki.portrait;
+const portraitSmall = saki.portraitSmall;
+
+const posterFor = (video: (typeof videos)[number]) => {
+  if (video.id === saki.videoId) return saki.stills[0].src;
+  const extra = saki.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+---
+
+<main id="main" class="saki-page">
+  <header class="saki-hero" aria-labelledby="saki-title">
+    <div class="saki-hero__speed" aria-hidden="true"></div>
+    <span class="saki-hero__ghost" aria-hidden="true">01</span>
+
+    <div class="saki-hero__top">
+      <span>Room 01 / Starting lane</span>
+      <span>Hatsuboshi Gakuen / Class 1-1</span>
+      <span>2024</span>
+    </div>
+
+    <div class="saki-hero__stage">
+      <div class="saki-hero__copy">
+        <p class="saki-hero__kicker">The starting lane</p>
+        <h1 class="saki-hero__name" id="saki-title">
+          <span>Saki</span>
+          <span>Hanami</span>
+        </h1>
+        <p class="saki-hero__jp" lang="ja">花海 咲季</p>
+        <p class="saki-hero__cv">Aoi Nagatsuki <span lang="ja">長月あおい</span></p>
+        <blockquote class="saki-hero__quote">
+          <p lang="ja">「わたしは勝負が好き！」</p>
+          <p>I love a contest.</p>
+        </blockquote>
+        <div class="saki-hero__links">
+          <a href={saki.profileUrl} target="_blank" rel="noopener noreferrer">
+            Official profile <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+          <a href="#start">Start list <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" /></a>
+        </div>
+      </div>
+
+      <figure class="saki-hero__portrait">
+        <span class="saki-hero__number" aria-hidden="true">01</span>
+        <img
+          src={portrait}
+          srcset={`${portraitSmall} 420w, ${portrait} 690w`}
+          sizes="(max-width: 900px) 82vw, 38vw"
+          width="690"
+          height="947"
+          alt={`Official portrait of ${saki.nameEn}.`}
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>Starting lane / 2024</figcaption>
+      </figure>
+    </div>
+
+    <div class="saki-hero__ticker" aria-hidden="true">
+      <span>Fighting My Way</span>
+      <span>Heat 01</span>
+      <span>Red line</span>
+      <span>Fighting My Way</span>
+    </div>
+  </header>
+
+  <section class="saki-start" id="start" aria-labelledby="saki-start-title">
+    <header class="saki-start__head">
+      <p class="saki-kicker">Start list / {videos.length} heats</p>
+      <h2 id="saki-start-title">Race programme.</h2>
+      <p>Every official music video featuring Saki Hanami, in race order.</p>
+    </header>
+
+    <ol class="saki-start__list">
+      {
+        videos.map((video, index) => (
+          <li>
+            <a href={`#heat-${video.id}`}>
+              <span class="saki-start__no">{String(index + 1).padStart(2, '0')}</span>
+              <span class="saki-start__year">{video.year}</span>
+              <span class="saki-start__titles">
+                <span class="saki-start__jp" lang="ja">{video.jp}</span>
+                <span class="saki-start__en">{video.en}</span>
+              </span>
+              <span class="saki-start__kind">{kindLabel[video.kind]}</span>
+              <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="saki-heats" aria-label="Saki Hanami music video heats">
+    {
+      videos.map((video, index) => (
+        <SakiChapter
+          video={video}
+          index={index}
+          total={videos.length}
+          poster={posterFor(video)}
+        />
+      ))
+    }
+  </section>
+
+  <section class="saki-finish" aria-labelledby="saki-finish-title">
+    <p class="saki-kicker">Finish line</p>
+    <h2 id="saki-finish-title">The wager.</h2>
+    <blockquote>
+      <p lang="ja">「わたしは勝負が好き！」</p>
+      <p>I love a contest.</p>
+    </blockquote>
+    <div class="saki-finish__links">
+      <a href="/temari">Next: Temari Tsukimura <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" /></a>
+      <a href="/">All students <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" /></a>
+    </div>
+  </section>
+</main>
+
+<style>
+  .saki-page {
+    background: #0a0a0a;
+    color: #f4f0e8;
+  }
+
+  .saki-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    background:
+      linear-gradient(110deg, transparent 0 58%, rgba(226, 27, 35, 0.18) 58% 59%, transparent 59%),
+      linear-gradient(110deg, transparent 0 72%, rgba(226, 27, 35, 0.1) 72% 72.5%, transparent 72.5%),
+      radial-gradient(circle at 78% 24%, rgba(226, 27, 35, 0.24), transparent 38%),
+      #0a0a0a;
+    isolation: isolate;
+  }
+
+  .saki-hero__speed {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(244, 240, 232, 0.08) 0 1px,
+      transparent 1px 8px
+    );
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .saki-hero__ghost {
+    position: absolute;
+    right: -4%;
+    bottom: -4%;
+    z-index: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(18rem, 44vw, 46rem);
+    font-weight: 800;
+    line-height: 0.7;
+    letter-spacing: -0.1em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(244, 240, 232, 0.1);
+    pointer-events: none;
+  }
+
+  .saki-hero__top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px var(--margin) 14px;
+    border-bottom: 1px solid rgba(244, 240, 232, 0.22);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .saki-hero__stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 70px);
+    padding: clamp(30px, 5vw, 72px) var(--margin);
+  }
+
+  .saki-hero__copy {
+    position: relative;
+    z-index: 3;
+  }
+
+  .saki-hero__kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #e21b23;
+  }
+
+  .saki-hero__name {
+    display: flex;
+    flex-direction: column;
+    margin: 14px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(5rem, 13.6vw, 15rem);
+    font-weight: 800;
+    line-height: 0.74;
+    letter-spacing: -0.08em;
+    text-transform: uppercase;
+    transform: scaleX(0.93);
+    transform-origin: left center;
+  }
+
+  .saki-hero__jp {
+    margin: 18px 0 0;
+    font-family: var(--font-jp);
+    font-size: clamp(0.9rem, 1.2vw, 1.08rem);
+    letter-spacing: 0.12em;
+    color: rgba(244, 240, 232, 0.64);
+  }
+
+  .saki-hero__cv {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(244, 240, 232, 0.64);
+  }
+
+  .saki-hero__quote {
+    margin: clamp(24px, 3.4vw, 40px) 0 0;
+    padding-left: 16px;
+    border-left: 2px solid #e21b23;
+  }
+
+  .saki-hero__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1rem, 1.35vw, 1.22rem);
+    line-height: 1.7;
+  }
+
+  .saki-hero__quote p:last-child {
+    margin: 8px 0 0;
+    font-family: var(--font-latin);
+    font-size: 0.92rem;
+    color: rgba(244, 240, 232, 0.72);
+  }
+
+  .saki-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    margin-top: 26px;
+  }
+
+  .saki-hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #f4f0e8;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(244, 240, 232, 0.4);
+  }
+
+  .saki-hero__portrait {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    align-self: end;
+    border: 1px solid rgba(244, 240, 232, 0.26);
+    background:
+      linear-gradient(145deg, rgba(226, 27, 35, 0.24), transparent 48%),
+      rgba(244, 240, 232, 0.04);
+    overflow: hidden;
+  }
+
+  .saki-hero__portrait img {
+    display: block;
+    width: 100%;
+    height: min(76svh, 760px);
+    object-fit: cover;
+    object-position: 50% 12%;
+    transform: scale(1.06);
+    transform-origin: bottom center;
+  }
+
+  .saki-hero__number {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: #e21b23;
+  }
+
+  .saki-hero__portrait figcaption {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 5px 8px;
+    background: #0a0a0a;
+    border: 1px solid rgba(244, 240, 232, 0.28);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .saki-hero__ticker {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: 42px;
+    padding: 12px var(--margin);
+    border-top: 1px solid rgba(244, 240, 232, 0.22);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(244, 240, 232, 0.58);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .saki-start {
+    background: #f4f0e8;
+    color: #0a0a0a;
+    padding: clamp(48px, 7vw, 110px) var(--margin);
+  }
+
+  .saki-start__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.5fr);
+    gap: 24px;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #0a0a0a;
+  }
+
+  .saki-kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e21b23;
+  }
+
+  .saki-start__head h2 {
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(3rem, 7vw, 8rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+  }
+
+  .saki-start__head > p:last-child {
+    margin: 0;
+    max-width: 34ch;
+    font-family: var(--font-latin);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: rgba(10, 10, 10, 0.68);
+  }
+
+  .saki-start__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .saki-start__list li {
+    border-bottom: 1px solid rgba(10, 10, 10, 0.18);
+  }
+
+  .saki-start__list a {
+    display: grid;
+    grid-template-columns: 42px 54px minmax(0, 1fr) minmax(120px, 0.3fr) 18px;
+    gap: 14px;
+    align-items: center;
+    min-height: 58px;
+    color: #0a0a0a;
+    text-decoration: none;
+  }
+
+  .saki-start__list a:hover,
+  .saki-start__list a:focus-visible {
+    background: rgba(226, 27, 35, 0.08);
+  }
+
+  .saki-start__no,
+  .saki-start__year,
+  .saki-start__kind {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .saki-start__no {
+    color: #e21b23;
+  }
+
+  .saki-start__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .saki-start__jp {
+    font-family: var(--font-jp);
+    font-size: 0.86rem;
+    line-height: 1.2;
+  }
+
+  .saki-start__en {
+    font-family: var(--font-latin);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .saki-start__kind {
+    color: rgba(10, 10, 10, 0.58);
+  }
+
+  .saki-heats {
+    background: #0a0a0a;
+  }
+
+  .saki-finish {
+    padding: clamp(54px, 8vw, 120px) var(--margin);
+    background:
+      linear-gradient(110deg, transparent 0 64%, rgba(226, 27, 35, 0.16) 64% 65%, transparent 65%),
+      #0a0a0a;
+    border-top: 1px solid rgba(244, 240, 232, 0.2);
+  }
+
+  .saki-finish h2 {
+    margin: 12px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(4rem, 11vw, 12rem);
+    font-weight: 800;
+    line-height: 0.76;
+    letter-spacing: -0.08em;
+    text-transform: uppercase;
+  }
+
+  .saki-finish blockquote {
+    margin: clamp(28px, 4vw, 52px) 0 0;
+    padding-left: 18px;
+    border-left: 3px solid #e21b23;
+  }
+
+  .saki-finish blockquote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    line-height: 1.6;
+  }
+
+  .saki-finish blockquote p:last-child {
+    margin: 8px 0 0;
+    font-family: var(--font-latin);
+    font-size: 1rem;
+    color: rgba(244, 240, 232, 0.7);
+  }
+
+  .saki-finish__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    margin-top: 34px;
+  }
+
+  .saki-finish__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: #f4f0e8;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(244, 240, 232, 0.4);
+  }
+
+  @media (max-width: 900px) {
+    .saki-hero__stage {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .saki-hero__name {
+      font-size: clamp(4.6rem, 22vw, 8rem);
+      transform: none;
+    }
+
+    .saki-hero__portrait {
+      order: -1;
+    }
+
+    .saki-hero__portrait img {
+      height: min(52svh, 520px);
+    }
+
+    .saki-start__head {
+      grid-template-columns: 1fr;
+    }
+
+    .saki-start__list a {
+      grid-template-columns: 34px 44px minmax(0, 1fr) 16px;
+    }
+
+    .saki-start__kind {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .saki-hero__top span:nth-child(2) {
+      display: none;
+    }
+
+    .saki-start__list a {
+      grid-template-columns: 28px minmax(0, 1fr) 16px;
+    }
+
+    .saki-start__year {
+      display: none;
+    }
+  }
+</style>
