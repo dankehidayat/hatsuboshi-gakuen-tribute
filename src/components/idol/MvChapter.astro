@@ -87,7 +87,7 @@ const mainImage = poster;
 const secondImage = frames[1] ?? frames[0] ?? poster;
 const thirdImage = frames[2] ?? secondImage;
 const contactFrames = (frames.length > 1 ? frames.slice(0, 6) : [poster]).slice(0, 6);
-const codaFrames = (frames.length ? frames : [poster]).slice(0, 3);
+const codaFrames = (frames.length ? frames : [poster]).slice(0, 4);
 
 const style = [
   `--mv-field:${theme.field}`,
@@ -436,12 +436,17 @@ const titleClass = [
       <span>{kindLabel[video.kind]}</span>
     </div>
     <p class="mv__coda-title" aria-hidden="true">{video.en}</p>
+    <p class="mv__coda-note">{note}</p>
     <div class="mv__coda-frames">
       {codaFrames.map((frame, i) => (
         <figure>
           <img src={frame} alt="" width="1200" height="675" loading="lazy" decoding="async" />
         </figure>
       ))}
+    </div>
+    <div class="mv__coda-foot">
+      <span>MV {no} / {total}</span>
+      <span lang={hasJapanese(video.jp) ? 'ja' : undefined}>{video.jp}</span>
     </div>
   </div>
 </section>
@@ -1110,9 +1115,16 @@ const titleClass = [
     text-orientation: mixed;
   }
 
+  .mv__coda-note {
+    max-width: 54ch;
+    margin: clamp(16px, 2.4vw, 30px) 0 0;
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    line-height: 1.7;
+  }
+
   .mv__coda-frames {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     margin-top: clamp(24px, 4vw, 50px);
   }
@@ -1129,6 +1141,19 @@ const titleClass = [
     height: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+  }
+
+  .mv__coda-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: clamp(20px, 3vw, 38px);
+    padding-top: 12px;
+    border-top: 1px solid currentColor;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   @media (max-width: 900px) {
@@ -1310,6 +1335,11 @@ const titleClass = [
 
     .mv__coda-frames {
       grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 900px) {
+    .mv__coda-frames {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>
