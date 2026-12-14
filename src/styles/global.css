@@ -1163,3 +1163,15 @@ p {
 .sumika-tape-frame__mat::after {
   display: none !important;
 }
+
+/* Mao chapter notes: paper card for contrast on any stage field */
+.mao-act__note {
+  display: inline-block !important;
+  max-width: min(100%, 46ch) !important;
+  padding: 10px 12px !important;
+  background: #f5f0e4 !important;
+  color: #2b2926 !important;
+  border-left: 3px solid var(--act-accent, #e8b4c8) !important;
+  box-shadow: 4px 4px 0 rgba(43, 41, 38, 0.2) !important;
+  line-height: 1.65 !important;
+}

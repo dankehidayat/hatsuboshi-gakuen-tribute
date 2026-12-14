@@ -1,0 +1,1221 @@
+---
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  DoorOpen,
+  MirrorRound,
+  Theater,
+} from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, thumbFor, videosFor, type MusicVideo } from '../../data/musicVideos';
+import MaoChapter from './MaoChapter.astro';
+
+const mao = bySlug.mao;
+const videos = videosFor('mao');
+const quoteJp = mao.quoteJp.replace(/[―—]/g, '');
+const signature = videos.find((video) => video.id === mao.videoId) ?? videos[0];
+
+const posterFor = (video: MusicVideo) => {
+  if (video.id === mao.videoId) return mao.stills[0].src;
+  const extra = mao.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+
+const withLine = (video: MusicVideo) => {
+  if (video.kind === 'solo') return 'Solo room';
+  if (video.kind === 'ensemble') return 'Full company';
+  if (video.kind === 'remix') return 'Official remix';
+
+  return video.appearsIn
+    .filter((slug) => slug !== 'mao')
+    .map((slug) => bySlug[slug]?.nameEn)
+    .filter((name): name is string => Boolean(name))
+    .join(' / ');
+};
+
+const style = [
+  `--mao-field:${mao.field}`,
+  `--mao-ink:${mao.ink}`,
+  `--mao-accent:${mao.accent}`,
+  `--mao-second:${mao.accent2}`,
+].join(';');
+---
+
+<main id="main" class="mao" style={style}>
+  <header class="mao-hero" aria-labelledby="mao-title">
+    <span class="mao-hero__bulbs" aria-hidden="true"></span>
+    <span class="mao-hero__curtain mao-hero__curtain--left" aria-hidden="true"></span>
+    <span class="mao-hero__curtain mao-hero__curtain--right" aria-hidden="true"></span>
+    <span class="mao-hero__beam" aria-hidden="true"></span>
+    <span class="mao-hero__ghost" aria-hidden="true">11</span>
+
+    <div class="mao-hero__mast">
+      <span><span lang="ja">初星学園</span> / Hatsuboshi Gakuen</span>
+      <span>No. 11 / Class 3-1</span>
+      <span>Stage door / <span lang="ja">楽屋口</span></span>
+    </div>
+
+    <div class="mao-hero__stage">
+      <div class="mao-hero__copy">
+        <p class="mao-hero__kicker">Backstage mirror / <span lang="ja">鏡の間</span></p>
+
+        <h1 class="mao-hero__name" id="mao-title">
+          <span class="mao-hero__given">Mao</span>
+          <span class="mao-hero__family">Arimura</span>
+        </h1>
+
+        <p class="mao-hero__jp" lang="ja">{mao.nameJp}</p>
+        <p class="mao-hero__cv">
+          {mao.cvEn} / <span lang="ja">{mao.cvJp}</span>
+        </p>
+
+        <blockquote class="mao-hero__quote">
+          <p lang="ja">{quoteJp}</p>
+          <p>{mao.quoteEn}</p>
+        </blockquote>
+
+        <div class="mao-hero__links">
+          <a href={mao.profileUrl} target="_blank" rel="noopener noreferrer">
+            Official profile
+            <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+          <a href="#bill">
+            The house bill
+            <ArrowDown size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <figure class="mao-mirror">
+        <span class="mao-mirror__bulbs" aria-hidden="true"></span>
+
+        <div class="mao-mirror__frame">
+          <div class="mao-mirror__glass">
+            <img
+              src={mao.portrait}
+              srcset={`${mao.portraitSmall} 420w, ${mao.portrait} 690w`}
+              sizes="(max-width: 900px) 76vw, 34vw"
+              width="690"
+              height="947"
+              alt={`Official portrait of ${mao.nameEn}.`}
+              fetchpriority="high"
+              decoding="async"
+            />
+            <span class="mao-mirror__tag">Dressing room 11</span>
+          </div>
+
+          <div class="mao-mirror__reflect" aria-hidden="true">
+            <img
+              src={mao.portrait}
+              alt=""
+              width="690"
+              height="947"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <figcaption>Official portrait / stage door 11</figcaption>
+      </figure>
+    </div>
+
+    <div class="mao-hero__foot">
+      <p class="mao-hero__door">
+        <DoorOpen size={17} strokeWidth={1.7} aria-hidden="true" />
+        <span>Stage door</span>
+        <strong>11</strong>
+      </p>
+      <p class="mao-hero__sig">
+        <Theater size={14} strokeWidth={1.7} aria-hidden="true" />
+        Signature / <span lang="ja">{signature.jp}</span> / {signature.en}
+      </p>
+      <p class="mao-hero__motto">Aubergine room / rose light / one mirror</p>
+    </div>
+  </header>
+
+  <section class="mao-bill" id="bill" aria-labelledby="bill-title">
+    <header class="mao-bill__head">
+      <p class="mao-bill__kicker">House bill / 13 acts / 2024 to 2026</p>
+      <h2 class="mao-bill__title" id="bill-title">The house bill.</h2>
+      <p class="mao-bill__lede">
+        Thirteen official works with Mao Arimura, from the first shared stage to the
+        latest solo turn. Each act opens below with a moving view, four selected
+        frames, and the palette that belongs to it.
+      </p>
+    </header>
+
+    <ol class="mao-bill__list">
+      {
+        videos.map((video, index) => (
+          <li
+            class:list={[
+              'mao-bill__row',
+              video.id === mao.videoId && 'mao-bill__row--signature',
+            ]}
+          >
+            <a href={`#act-${video.id}`}>
+              <span class="mao-bill__no">{String(index + 1).padStart(2, '0')}</span>
+              <span class="mao-bill__year">{video.year}</span>
+              <span class="mao-bill__titles">
+                <span class="mao-bill__jp" lang="ja">{video.jp}</span>
+                <span class="mao-bill__en">{video.en}</span>
+              </span>
+              <span class="mao-bill__kind">
+                {kindLabel[video.kind]}
+                {video.id === mao.videoId && (
+                  <em class="mao-bill__flag">Signature</em>
+                )}
+              </span>
+              <span class="mao-bill__with">{withLine(video)}</span>
+              <span class="mao-bill__arrow">
+                <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="mao-acts" aria-label="The thirteen acts of Mao Arimura">
+    <div class="mao-acts__intro">
+      <p class="mao-acts__kicker">
+        <MirrorRound size={14} strokeWidth={1.7} aria-hidden="true" />
+        The acts / <span lang="ja">十三幕</span>
+      </p>
+      <p class="mao-acts__line">Each room opens on its own light.</p>
+    </div>
+
+    {
+      videos.map((video, index) => (
+        <MaoChapter
+          video={video}
+          index={index}
+          total={videos.length}
+          poster={posterFor(video)}
+        />
+      ))
+    }
+  </section>
+
+  <section class="mao-exit" aria-labelledby="mao-exit-title">
+    <span class="mao-exit__bulbs" aria-hidden="true"></span>
+    <span class="mao-exit__ghost" aria-hidden="true">11</span>
+
+    <div class="mao-exit__inner">
+      <p class="mao-exit__kicker">Stage door / <span lang="ja">出口</span></p>
+      <h2 class="mao-exit__title" id="mao-exit-title">Leave the light on.</h2>
+
+      <blockquote class="mao-exit__quote">
+        <p lang="ja">{quoteJp}</p>
+        <p>{mao.quoteEn}</p>
+      </blockquote>
+
+      <div class="mao-exit__links">
+        <a href="/rinami">
+          Next room: Rinami Himesaki
+          <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+        <a href="/">
+          All fourteen rooms
+          <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+        <a href={mao.profileUrl} target="_blank" rel="noopener noreferrer">
+          Official profile
+          <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+  .mao {
+    position: relative;
+    background: var(--mao-field);
+    color: var(--mao-ink);
+  }
+
+  /* ---------- hero ---------- */
+
+  .mao-hero {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100svh;
+    overflow: clip;
+    isolation: isolate;
+    background:
+      radial-gradient(
+        ellipse at 74% 16%,
+        color-mix(in srgb, var(--mao-accent) 24%, transparent),
+        transparent 46%
+      ),
+      radial-gradient(
+        ellipse at 46% 108%,
+        color-mix(in srgb, var(--mao-second) 18%, transparent),
+        transparent 52%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--mao-field) 78%, #120e16) 0%,
+        var(--mao-field) 46%,
+        color-mix(in srgb, var(--mao-field) 88%, #0d0a10) 100%
+      );
+  }
+
+  .mao-hero__bulbs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    height: 26px;
+    pointer-events: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--mao-ink) 12%, transparent);
+    background-image: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--mao-ink) 96%, var(--mao-accent)) 0 2.5px,
+      color-mix(in srgb, var(--mao-ink) 34%, transparent) 3.2px,
+      transparent 7px
+    );
+    background-size: 42px 26px;
+    background-position: center;
+  }
+
+  .mao-hero__curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: clamp(36px, 12vw, 190px);
+    pointer-events: none;
+    opacity: 0.8;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--mao-ink) 7%, transparent) 0 3px,
+        transparent 3px 19px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--mao-accent) 26%, transparent),
+        transparent 84%
+      );
+  }
+
+  .mao-hero__curtain--left {
+    left: 0;
+    border-right: 1px solid color-mix(in srgb, var(--mao-ink) 8%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 8%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 8%, transparent 100%);
+  }
+
+  .mao-hero__curtain--right {
+    right: 0;
+    border-left: 1px solid color-mix(in srgb, var(--mao-ink) 8%, transparent);
+    -webkit-mask-image: linear-gradient(270deg, #000 8%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 8%, transparent 100%);
+    background-image:
+      repeating-linear-gradient(
+        270deg,
+        color-mix(in srgb, var(--mao-ink) 7%, transparent) 0 3px,
+        transparent 3px 19px
+      ),
+      linear-gradient(
+        270deg,
+        color-mix(in srgb, var(--mao-accent) 26%, transparent),
+        transparent 84%
+      );
+  }
+
+  .mao-hero__beam {
+    position: absolute;
+    top: -8%;
+    right: 2%;
+    z-index: 0;
+    width: 66vw;
+    height: 124%;
+    pointer-events: none;
+    opacity: 0.42;
+    filter: blur(16px);
+    clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--mao-ink) 20%, transparent),
+      transparent 76%
+    );
+  }
+
+  .mao-hero__ghost {
+    position: absolute;
+    right: -2%;
+    bottom: -9%;
+    z-index: 0;
+    pointer-events: none;
+    font-family: var(--font-latin);
+    font-size: clamp(16rem, 40vw, 40rem);
+    font-weight: 800;
+    line-height: 0.68;
+    letter-spacing: -0.1em;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--mao-ink) 9%, transparent);
+  }
+
+  /* ---------- mast ---------- */
+
+  .mao-hero__mast {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 8px 26px;
+    padding: 38px var(--margin) 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--mao-ink) 20%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mao-ink) 70%, transparent);
+  }
+
+  .mao-hero__mast span:last-child {
+    text-align: right;
+  }
+
+  /* ---------- stage ---------- */
+
+  .mao-hero__stage {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: clamp(26px, 4.6vw, 78px);
+    padding: clamp(24px, 4vw, 58px) var(--margin);
+  }
+
+  .mao-hero__copy {
+    position: relative;
+    z-index: 4;
+  }
+
+  .mao-hero__kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--mao-second);
+  }
+
+  .mao-hero__name {
+    display: flex;
+    flex-direction: column;
+    margin: 14px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(4rem, 10vw, 10rem);
+    font-weight: 800;
+    line-height: 0.73;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+  }
+
+  .mao-hero__given {
+    color: var(--mao-ink);
+  }
+
+  .mao-hero__family {
+    color: transparent;
+    -webkit-text-stroke: 1.6px color-mix(in srgb, var(--mao-ink) 82%, var(--mao-accent));
+    text-stroke: 1.6px color-mix(in srgb, var(--mao-ink) 82%, var(--mao-accent));
+  }
+
+  .mao-hero__jp {
+    margin-top: 18px;
+    font-family: var(--font-jp);
+    font-size: clamp(0.94rem, 1.2vw, 1.1rem);
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--mao-ink) 74%, transparent);
+  }
+
+  .mao-hero__cv {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mao-ink) 62%, transparent);
+  }
+
+  .mao-hero__quote {
+    max-width: 42ch;
+    margin: clamp(22px, 3.2vw, 38px) 0 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--mao-accent);
+  }
+
+  .mao-hero__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1rem, 1.32vw, 1.2rem);
+    line-height: 1.74;
+  }
+
+  .mao-hero__quote p:last-child {
+    margin: 9px 0 0;
+    font-family: var(--font-latin);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--mao-ink) 68%, transparent);
+  }
+
+  .mao-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    margin-top: 26px;
+  }
+
+  .mao-hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--mao-ink);
+    border-bottom: 1px solid color-mix(in srgb, var(--mao-ink) 40%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .mao-hero__links a:hover,
+  .mao-hero__links a:focus-visible {
+    color: var(--mao-ink);
+    border-bottom-color: var(--mao-accent);
+  }
+
+  /* ---------- dressing mirror ---------- */
+
+  .mao-mirror {
+    position: relative;
+    z-index: 3;
+    justify-self: end;
+    width: 100%;
+    max-width: 462px;
+    margin: 0;
+  }
+
+  .mao-mirror__bulbs {
+    position: absolute;
+    top: -19px;
+    left: 5%;
+    right: 5%;
+    height: 19px;
+    z-index: 4;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--mao-ink) 96%, var(--mao-accent)) 0 2.5px,
+      color-mix(in srgb, var(--mao-ink) 36%, transparent) 3.2px,
+      transparent 7px
+    );
+    background-size: 36px 19px;
+    background-position: center;
+  }
+
+  .mao-mirror__frame {
+    position: relative;
+    padding: clamp(9px, 1.1vw, 15px);
+    border: 1px solid color-mix(in srgb, var(--mao-second) 52%, transparent);
+    border-radius: 50% 50% 6px 6px / 23% 23% 6px 6px;
+    background:
+      linear-gradient(
+        152deg,
+        color-mix(in srgb, var(--mao-ink) 17%, transparent),
+        color-mix(in srgb, var(--mao-second) 12%, transparent) 46%,
+        transparent 76%
+      );
+    box-shadow:
+      0 42px 96px rgba(0, 0, 0, 0.5),
+      0 0 70px color-mix(in srgb, var(--mao-accent) 18%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--mao-ink) 10%, transparent);
+  }
+
+  .mao-mirror__glass {
+    position: relative;
+    aspect-ratio: 690 / 947;
+    overflow: hidden;
+    border-radius: 50% 50% 3px 3px / 21% 21% 3px 3px;
+    background: color-mix(in srgb, var(--mao-ink) 8%, transparent);
+  }
+
+  .mao-mirror__glass img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 10%;
+  }
+
+  .mao-mirror__glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      116deg,
+      transparent 36%,
+      color-mix(in srgb, var(--mao-ink) 17%, transparent) 47%,
+      transparent 58%
+    );
+    mix-blend-mode: screen;
+  }
+
+  .mao-mirror__tag {
+    position: absolute;
+    left: 13px;
+    bottom: 13px;
+    z-index: 3;
+    padding: 5px 8px;
+    background: color-mix(in srgb, var(--mao-field) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mao-ink) 30%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .mao-mirror__reflect {
+    height: clamp(46px, 6.6vw, 88px);
+    margin-top: 8px;
+    overflow: hidden;
+    opacity: 0.4;
+    filter: saturate(0.7);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72), transparent 94%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72), transparent 94%);
+  }
+
+  .mao-mirror__reflect img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+    transform: scaleY(-1);
+  }
+
+  .mao-mirror figcaption {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mao-ink) 60%, transparent);
+  }
+
+  /* ---------- hero foot ---------- */
+
+  .mao-hero__foot {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 30px;
+    padding: 14px var(--margin) 20px;
+    border-top: 1px solid color-mix(in srgb, var(--mao-ink) 20%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mao-ink) 64%, transparent);
+  }
+
+  .mao-hero__door {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--mao-second);
+  }
+
+  .mao-hero__door strong {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--mao-ink);
+  }
+
+  .mao-hero__sig {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 9px;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .mao-hero__motto {
+    justify-self: end;
+    text-align: right;
+  }
+
+  /* ---------- house bill ---------- */
+
+  .mao-bill {
+    position: relative;
+    padding: clamp(50px, 7vw, 108px) var(--margin);
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 6px solid var(--mao-accent);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .mao-bill__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.52fr);
+    align-items: end;
+    gap: 18px 34px;
+    padding-bottom: clamp(22px, 3vw, 36px);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .mao-bill__kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--mao-accent) 62%, var(--ink));
+  }
+
+  .mao-bill__title {
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(2.8rem, 6.2vw, 7.4rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.065em;
+    text-transform: uppercase;
+  }
+
+  .mao-bill__lede {
+    max-width: 38ch;
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--ink) 74%, transparent);
+  }
+
+  .mao-bill__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mao-bill__row a {
+    display: grid;
+    grid-template-columns: 2.6rem 4.2rem minmax(0, 1fr) 11rem 13rem 1.4rem;
+    gap: clamp(8px, 1.2vw, 18px);
+    align-items: baseline;
+    padding-block: clamp(13px, 1.7vw, 21px);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mao-bill__row a:hover,
+  .mao-bill__row a:focus-visible {
+    background: color-mix(in srgb, var(--panel) 68%, transparent);
+    color: var(--ink);
+  }
+
+  .mao-bill__row--signature a {
+    background: color-mix(in srgb, var(--panel) 52%, transparent);
+  }
+
+  .mao-bill__no,
+  .mao-bill__year,
+  .mao-bill__kind,
+  .mao-bill__with {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    line-height: 1.55;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+
+  .mao-bill__no {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mao-bill__year {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mao-bill__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .mao-bill__jp {
+    font-family: var(--font-jp);
+    font-size: clamp(1.02rem, 1.5vw, 1.32rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+  }
+
+  .mao-bill__en {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--muted-ink);
+  }
+
+  .mao-bill__kind {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: color-mix(in srgb, var(--mao-accent) 60%, var(--ink));
+  }
+
+  .mao-bill__flag {
+    font-family: var(--font-jp);
+    font-size: 0.58rem;
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  .mao-bill__with {
+    color: color-mix(in srgb, var(--ink) 62%, transparent);
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+  }
+
+  .mao-bill__arrow {
+    display: flex;
+    justify-self: end;
+    color: var(--muted-ink);
+  }
+
+  /* ---------- acts intro ---------- */
+
+  .mao-acts {
+    background: var(--mao-field);
+  }
+
+  .mao-acts__intro {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: clamp(26px, 3.6vw, 46px) var(--margin);
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        color-mix(in srgb, var(--mao-accent) 15%, transparent),
+        transparent 70%
+      ),
+      var(--mao-field);
+    border-top: 1px solid color-mix(in srgb, var(--mao-ink) 14%, transparent);
+    color: var(--mao-ink);
+  }
+
+  .mao-acts__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--mao-second);
+  }
+
+  .mao-acts__line {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--mao-ink) 62%, transparent);
+  }
+
+  /* ---------- exit ---------- */
+
+  .mao-exit {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    padding: clamp(62px, 9vw, 140px) var(--margin);
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        color-mix(in srgb, var(--mao-ink) 9%, transparent),
+        transparent 58%
+      ),
+      linear-gradient(
+        180deg,
+        var(--mao-field),
+        color-mix(in srgb, var(--mao-field) 82%, #0d0a10)
+      );
+    border-top: 1px solid color-mix(in srgb, var(--mao-ink) 18%, transparent);
+    color: var(--mao-ink);
+  }
+
+  .mao-exit__bulbs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--mao-ink) 94%, var(--mao-accent)) 0 2.4px,
+      color-mix(in srgb, var(--mao-ink) 30%, transparent) 3px,
+      transparent 7px
+    );
+    background-size: 44px 24px;
+    background-position: center;
+  }
+
+  .mao-exit__ghost {
+    position: absolute;
+    left: -2%;
+    bottom: -10%;
+    z-index: 0;
+    pointer-events: none;
+    font-family: var(--font-latin);
+    font-size: clamp(12rem, 30vw, 30rem);
+    font-weight: 800;
+    line-height: 0.7;
+    letter-spacing: -0.1em;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--mao-ink) 8%, transparent);
+  }
+
+  .mao-exit__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 920px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .mao-exit__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--mao-second);
+  }
+
+  .mao-exit__title {
+    margin: clamp(14px, 2vw, 22px) 0 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(2.6rem, 6.4vw, 6.6rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+
+  .mao-exit__quote {
+    max-width: 40ch;
+    margin: clamp(26px, 4vw, 46px) auto 0;
+    padding-top: clamp(18px, 2.6vw, 28px);
+    border-top: 1px solid color-mix(in srgb, var(--mao-ink) 24%, transparent);
+  }
+
+  .mao-exit__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1.06rem, 1.6vw, 1.36rem);
+    line-height: 1.8;
+  }
+
+  .mao-exit__quote p:last-child {
+    margin: 10px 0 0;
+    font-family: var(--font-latin);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--mao-ink) 66%, transparent);
+  }
+
+  .mao-exit__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 30px;
+    margin-top: clamp(26px, 4vw, 44px);
+  }
+
+  .mao-exit__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--mao-ink);
+    border-bottom: 1px solid color-mix(in srgb, var(--mao-ink) 40%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .mao-exit__links a:hover,
+  .mao-exit__links a:focus-visible {
+    color: var(--mao-ink);
+    border-bottom-color: var(--mao-accent);
+  }
+
+  /* ---------- motion ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mao-hero__bulbs,
+    .mao-mirror__bulbs,
+    .mao-exit__bulbs {
+      animation: mao-bulb 5.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes mao-bulb {
+      0% {
+        opacity: 0.62;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 1100px) {
+    .mao-hero__stage {
+      gap: clamp(22px, 4vw, 48px);
+    }
+
+    .mao-mirror {
+      max-width: 400px;
+    }
+
+    .mao-bill__row a {
+      grid-template-columns: 2.4rem 3.6rem minmax(0, 1fr) 9rem 10rem 1.3rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .mao-hero {
+      min-height: auto;
+    }
+
+    .mao-hero__mast {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding-top: 36px;
+    }
+
+    .mao-hero__mast span:last-child {
+      text-align: left;
+    }
+
+    .mao-hero__stage {
+      grid-template-columns: 1fr;
+      align-items: start;
+      padding-block: clamp(24px, 5vw, 42px);
+    }
+
+    .mao-hero__name {
+      font-size: clamp(3.7rem, 17vw, 7rem);
+    }
+
+    .mao-mirror {
+      justify-self: start;
+      max-width: min(78vw, 400px);
+      margin-top: 14px;
+    }
+
+    .mao-hero__foot {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .mao-hero__sig {
+      justify-self: start;
+      justify-items: start;
+      text-align: left;
+    }
+
+    .mao-hero__motto {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .mao-bill__head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .mao-bill__lede {
+      max-width: 52ch;
+    }
+
+    .mao-bill__row a {
+      grid-template-columns: 2.4rem 3.4rem minmax(0, 1fr) 1.3rem;
+      row-gap: 3px;
+    }
+
+    .mao-bill__no {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .mao-bill__year {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .mao-bill__titles {
+      grid-column: 2 / span 2;
+      grid-row: 1 / span 2;
+    }
+
+    .mao-bill__kind {
+      grid-column: 2 / span 2;
+      grid-row: 3;
+    }
+
+    .mao-bill__with {
+      grid-column: 2 / span 2;
+      grid-row: 4;
+    }
+
+    .mao-bill__arrow {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+    }
+
+    .mao-acts__intro {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .mao-hero__curtain {
+      width: 28px;
+      opacity: 0.5;
+    }
+
+    .mao-hero__beam {
+      width: 100vw;
+      right: -20%;
+      opacity: 0.3;
+    }
+
+    .mao-hero__name {
+      font-size: clamp(3.3rem, 17.4vw, 4.6rem);
+    }
+
+    .mao-hero__mast {
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .mao-mirror {
+      max-width: 84vw;
+    }
+
+    .mao-hero__quote p:first-child {
+      font-size: 0.96rem;
+    }
+
+    .mao-hero__links {
+      gap: 8px 20px;
+    }
+
+    .mao-bill {
+      padding-inline: var(--margin);
+    }
+
+    .mao-bill__title {
+      font-size: clamp(2.5rem, 12vw, 3.6rem);
+    }
+
+    .mao-bill__row a {
+      grid-template-columns: 2.1rem minmax(0, 1fr) 1.2rem;
+    }
+
+    .mao-bill__no {
+      grid-column: 1;
+    }
+
+    .mao-bill__year {
+      grid-column: 1;
+    }
+
+    .mao-bill__titles {
+      grid-column: 2;
+    }
+
+    .mao-bill__kind {
+      grid-column: 2;
+    }
+
+    .mao-bill__with {
+      grid-column: 2;
+    }
+
+    .mao-bill__arrow {
+      grid-column: 3;
+    }
+
+    .mao-exit__title {
+      font-size: clamp(2.3rem, 11vw, 3.3rem);
+    }
+
+    .mao-exit__bulbs,
+    .mao-exit__ghost {
+      display: none;
+    }
+  }
+</style>

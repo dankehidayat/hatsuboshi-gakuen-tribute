@@ -1,0 +1,977 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+};
+
+const { video, index, total, poster } = Astro.props;
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+
+const shapes = ['mirror', 'spotlight', 'curtain', 'door'];
+const shape = shapes[index % shapes.length];
+
+const titleTreatments = ['poster', 'mincho', 'outline', 'stacked'];
+const titleTreatment = titleTreatments[(index + 1) % titleTreatments.length];
+
+const exits = [
+  'Step through the stage door',
+  'Take the front of the house',
+  'Follow the mirror',
+  'Ask for the next act',
+  'Turn the door card',
+  'Meet me in the wings',
+  'Sign the house book',
+  'Go behind the curtain',
+  'Take the long way back',
+  'Find the dressing room',
+  'Leave a light on',
+  'Hold the door open',
+  'Ask the stage door',
+];
+
+const others = video.appearsIn
+  .filter((slug) => slug !== 'mao')
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+
+const company =
+  video.kind === 'solo'
+    ? 'Solo room / Mao Arimura'
+    : video.kind === 'shared'
+      ? `With ${others.join(' / ')}`
+      : video.kind === 'ensemble'
+        ? 'With the full company'
+        : 'Official remix / Mao Arimura';
+
+const fallbackNote =
+  video.kind === 'shared'
+    ? `A shared room with ${others.join(' and ')}. The mirror keeps every face in the frame.`
+    : video.kind === 'ensemble'
+      ? 'The full company fills the stage, and the mirror has to make room.'
+      : video.kind === 'remix'
+        ? 'The song returns in a colder light, with the mirror turned toward the door.'
+        : `A solo room built around ${video.en}.`;
+
+const note = mvNotes[video.id] ?? fallbackNote;
+
+const palette = [
+  ['Field', theme.field],
+  ['Ink', theme.ink],
+  ['Accent', theme.accent],
+  ['Second', theme.accent2],
+];
+
+const frameWidth = 1200;
+const frameHeight = video.id === 'nKO8cTM9jrI' ? 510 : 676;
+
+const style = [
+  `--act-field:${theme.field}`,
+  `--act-ink:${theme.ink}`,
+  `--act-accent:${theme.accent}`,
+  `--act-second:${theme.accent2}`,
+].join(';');
+---
+
+<section
+  class:list={[
+    'mao-act',
+    `mao-act--${shape}`,
+    `mao-act--title-${titleTreatment}`,
+    `mao-act--${video.kind}`,
+  ]}
+  id={`act-${video.id}`}
+  style={style}
+  aria-labelledby={`act-title-${video.id}`}
+  data-reveal
+>
+  <span class="mao-act__wash" aria-hidden="true"></span>
+  <span class="mao-act__curtain mao-act__curtain--left" aria-hidden="true"></span>
+  <span class="mao-act__curtain mao-act__curtain--right" aria-hidden="true"></span>
+
+  <header class="mao-act__top">
+    <span class="mao-act__no">Act {no} / {total}</span>
+    <span>{kindLabel[video.kind]}</span>
+    <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+  </header>
+
+  <div class="mao-act__stage">
+    <figure class="mao-act__mirror">
+      <span class="mao-act__bulbs" aria-hidden="true"></span>
+
+      <div class="mao-act__frame">
+        <div class="mao-act__glass">
+          <MvMedia
+            image={poster}
+            loop={loop}
+            alt={`Official view from ${video.en} with Mao Arimura.`}
+            eager={index === 0}
+          />
+          <span class="mao-act__view">View {no}</span>
+        </div>
+
+        <div class="mao-act__reflect" aria-hidden="true">
+          <img src={poster} alt="" width="640" height="360" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <figcaption class="mao-act__cap">
+        {no} / {kindLabel[video.kind]} / {video.year ?? 'Official'}
+      </figcaption>
+    </figure>
+
+    <div class="mao-act__copy">
+      <p class="mao-act__whos">{company}</p>
+
+      <h2 class="mao-act__title" id={`act-title-${video.id}`}>
+        <span class="mao-act__jp" lang="ja">{video.jp}</span>
+        <span class="mao-act__en">{video.en}</span>
+      </h2>
+
+      <div class="mao-act__body">
+        <p class="mao-act__note">{note}</p>
+
+        <div
+          class="mao-act__palette"
+          role="group"
+          aria-label="Palette drawn from the selected frames"
+        >
+          {
+            palette.map(([label, value]) => (
+              <span class="mao-act__chip">
+                <span class="mao-act__swatch" style={`background:${value};`} aria-hidden="true" />
+                <span class="mao-act__chip-label">{label}</span>
+                <span class="mao-act__chip-hex">{value}</span>
+              </span>
+            ))
+          }
+        </div>
+
+        <p class="mao-act__exit-meta">Official video / {video.year ?? 'Hatsuboshi Gakuen'}</p>
+
+        <a
+          class="mao-act__exit"
+          href={`https://www.youtube.com/watch?v=${video.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{exits[index]}</span>
+          <ArrowUpRight size={16} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {
+    frames.length > 0 && (
+      <div class="mao-act__frames">
+        <p class="mao-act__frames-label">Selected frames / {frames.length}</p>
+        <div class="mao-act__frames-row">
+          {frames.slice(0, 4).map((frame, frameIndex) => (
+            <figure class="mao-act__frame-shot">
+              <img
+                src={frame}
+                alt={`Selected frame ${frameIndex + 1} from ${video.en}.`}
+                width={frameWidth}
+                height={frameHeight}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                {no}.{String(frameIndex + 1).padStart(2, '0')}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .mao-act {
+    position: relative;
+    padding: clamp(44px, 6.4vw, 104px) var(--margin);
+    background: var(--act-field);
+    color: var(--act-ink);
+    border-top: 1px solid color-mix(in srgb, var(--act-ink) 20%, transparent);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .mao-act__wash {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse at 76% 0%,
+        color-mix(in srgb, var(--act-accent) 22%, transparent),
+        transparent 56%
+      ),
+      radial-gradient(
+        ellipse at 8% 100%,
+        color-mix(in srgb, var(--act-second) 15%, transparent),
+        transparent 48%
+      );
+  }
+
+  .mao-act__curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 0;
+    width: clamp(18px, 5vw, 92px);
+    pointer-events: none;
+    opacity: 0.55;
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--act-ink) 8%, transparent) 0 2px,
+      transparent 2px 16px
+    );
+  }
+
+  .mao-act__curtain--left {
+    left: 0;
+    border-right: 1px solid color-mix(in srgb, var(--act-ink) 9%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 10%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 10%, transparent 100%);
+  }
+
+  .mao-act__curtain--right {
+    right: 0;
+    border-left: 1px solid color-mix(in srgb, var(--act-ink) 9%, transparent);
+    -webkit-mask-image: linear-gradient(270deg, #000 10%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 10%, transparent 100%);
+  }
+
+  .mao-act__top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--act-ink) 30%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .mao-act__no {
+    color: var(--act-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mao-act__stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+    gap: clamp(24px, 4.4vw, 76px);
+    align-items: center;
+    padding-top: clamp(24px, 3.8vw, 58px);
+  }
+
+  /* ---------- mirror media ---------- */
+
+  .mao-act__mirror {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 520px;
+    margin: 0;
+  }
+
+  .mao-act__bulbs {
+    position: absolute;
+    top: -15px;
+    left: 7%;
+    right: 7%;
+    height: 15px;
+    z-index: 3;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--act-ink) 94%, var(--act-accent)) 0 2px,
+      color-mix(in srgb, var(--act-ink) 32%, transparent) 2.6px,
+      transparent 6px
+    );
+    background-size: 30px 15px;
+    background-position: center;
+  }
+
+  .mao-act__frame {
+    position: relative;
+    padding: clamp(8px, 1vw, 14px);
+    border: 1px solid color-mix(in srgb, var(--act-second) 48%, transparent);
+    border-radius: 50% 50% 5px 5px / 22% 22% 5px 5px;
+    background:
+      linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--act-ink) 15%, transparent),
+        color-mix(in srgb, var(--act-second) 10%, transparent) 46%,
+        transparent 74%
+      );
+    box-shadow:
+      0 34px 74px rgba(0, 0, 0, 0.42),
+      inset 0 0 0 1px color-mix(in srgb, var(--act-ink) 10%, transparent);
+  }
+
+  .mao-act__glass {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 50% 50% 3px 3px / 20% 20% 3px 3px;
+    background: color-mix(in srgb, var(--act-ink) 8%, transparent);
+  }
+
+  .mao-act__glass :global(video),
+  .mao-act__glass :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  .mao-act__glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      118deg,
+      transparent 38%,
+      color-mix(in srgb, var(--act-ink) 16%, transparent) 47%,
+      transparent 57%
+    );
+    mix-blend-mode: screen;
+  }
+
+  .mao-act__view {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 5px 8px;
+    background: color-mix(in srgb, var(--act-field) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--act-ink) 28%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .mao-act__reflect {
+    height: clamp(44px, 6vw, 82px);
+    margin-top: 7px;
+    overflow: hidden;
+    opacity: 0.38;
+    filter: saturate(0.72);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 92%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 92%);
+  }
+
+  .mao-act__reflect img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+    transform: scaleY(-1);
+  }
+
+  .mao-act__cap {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--act-ink) 68%, transparent);
+  }
+
+  /* ---------- copy ---------- */
+
+  .mao-act__copy {
+    position: relative;
+    z-index: 3;
+  }
+
+  .mao-act__whos {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--act-accent);
+  }
+
+  .mao-act__title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14em;
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(2.8rem, 6.1vw, 7rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .mao-act__jp {
+    font-family: var(--font-jp);
+    font-size: 0.34em;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .mao-act__en {
+    display: block;
+  }
+
+  .mao-act__title .mao-act__en {
+    word-break: normal;
+  }
+
+  .mao-act__body {
+    margin-top: clamp(20px, 2.8vw, 34px);
+  }
+
+  .mao-act__note {
+    max-width: 44ch;
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(0.94rem, 1.06vw, 1.04rem);
+    line-height: 1.72;
+    color: color-mix(in srgb, var(--act-ink) 86%, transparent);
+  }
+
+  .mao-act__palette {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+    max-width: 30rem;
+    margin-top: clamp(20px, 2.8vw, 32px);
+    padding-top: 14px;
+    border-top: 1px solid color-mix(in srgb, var(--act-ink) 28%, transparent);
+  }
+
+  .mao-act__chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .mao-act__swatch {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    border: 1px solid color-mix(in srgb, var(--act-ink) 38%, transparent);
+  }
+
+  .mao-act__chip-label {
+    color: color-mix(in srgb, var(--act-ink) 82%, transparent);
+  }
+
+  .mao-act__chip-hex {
+    color: color-mix(in srgb, var(--act-ink) 54%, transparent);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .mao-act__exit-meta {
+    margin: clamp(22px, 3vw, 34px) 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--act-ink) 60%, transparent);
+  }
+
+  .mao-act__exit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    max-width: 100%;
+    margin-top: 8px;
+    padding: 0 16px;
+    border: 1px solid var(--act-ink);
+    background: var(--act-ink);
+    color: var(--act-field);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--act-accent) 72%, transparent);
+    transition:
+      translate 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  .mao-act__exit:hover,
+  .mao-act__exit:focus-visible {
+    color: var(--act-field);
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 color-mix(in srgb, var(--act-accent) 72%, transparent);
+  }
+
+  .mao-act__exit svg {
+    flex: 0 0 auto;
+  }
+
+  /* ---------- selected frames ---------- */
+
+  .mao-act__frames {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(26px, 3.8vw, 54px);
+  }
+
+  .mao-act__frames-label {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--act-ink) 62%, transparent);
+  }
+
+  .mao-act__frames-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1.1vw, 14px);
+  }
+
+  .mao-act__frame-shot {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--act-ink) 30%, transparent);
+    background: color-mix(in srgb, var(--act-ink) 8%, transparent);
+  }
+
+  .mao-act__frame-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mao-act__frame-shot figcaption {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    padding: 3px 6px;
+    background: color-mix(in srgb, var(--act-field) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--act-ink) 24%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+
+  /* ---------- title treatments ---------- */
+
+  .mao-act--title-mincho .mao-act__jp {
+    font-family: var(--font-mincho);
+    font-size: 0.94em;
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: 0.02em;
+  }
+
+  .mao-act--title-mincho .mao-act__en {
+    margin-top: 0.5em;
+    font-family: var(--font-mono);
+    font-size: max(0.16em, 0.64rem);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .mao-act--title-outline .mao-act__en {
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--act-ink) 78%, var(--act-accent));
+  }
+
+  .mao-act--title-stacked .mao-act__title {
+    flex-direction: column-reverse;
+  }
+
+  .mao-act--title-stacked .mao-act__jp {
+    margin-top: 0.55em;
+  }
+
+  /* ---------- spotlight room ---------- */
+
+  .mao-act--spotlight .mao-act__stage {
+    display: block;
+    min-height: clamp(460px, 66svh, 760px);
+    padding-top: clamp(20px, 3vw, 40px);
+  }
+
+  .mao-act--spotlight .mao-act__mirror {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    height: 100%;
+    justify-self: stretch;
+  }
+
+  .mao-act--spotlight .mao-act__frame {
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .mao-act--spotlight .mao-act__glass {
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .mao-act--spotlight .mao-act__glass::after {
+    background: linear-gradient(
+      180deg,
+      transparent 34%,
+      color-mix(in srgb, var(--act-field) 78%, transparent) 82%,
+      var(--act-field) 100%
+    );
+    mix-blend-mode: normal;
+  }
+
+  .mao-act--spotlight .mao-act__view,
+  .mao-act--spotlight .mao-act__reflect,
+  .mao-act--spotlight .mao-act__bulbs,
+  .mao-act--spotlight .mao-act__cap {
+    display: none;
+  }
+
+  .mao-act--spotlight .mao-act__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(460px, 66svh, 760px);
+    padding: clamp(20px, 4vw, 56px) 0 0;
+  }
+
+  .mao-act--spotlight .mao-act__title {
+    max-width: 15ch;
+    font-size: clamp(3.2rem, 8.4vw, 9.4rem);
+  }
+
+  .mao-act--spotlight .mao-act__body {
+    max-width: 46rem;
+    padding: clamp(16px, 2.4vw, 26px);
+    background: color-mix(in srgb, var(--act-field) 82%, transparent);
+    border-left: 2px solid var(--act-accent);
+  }
+
+  .mao-act--spotlight .mao-act__frames-row {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  }
+
+  /* ---------- curtain room ---------- */
+
+  .mao-act--curtain .mao-act__stage {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .mao-act--curtain .mao-act__mirror {
+    order: 1;
+    justify-self: start;
+  }
+
+  .mao-act--curtain .mao-act__copy {
+    order: 2;
+  }
+
+  .mao-act--curtain .mao-act__mirror::before,
+  .mao-act--curtain .mao-act__mirror::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    bottom: 42px;
+    z-index: 2;
+    width: clamp(16px, 3.4vw, 46px);
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--act-field) 72%, transparent) 0 4px,
+      color-mix(in srgb, var(--act-accent) 34%, transparent) 4px 8px,
+      transparent 8px 20px
+    );
+    opacity: 0.85;
+  }
+
+  .mao-act--curtain .mao-act__mirror::before {
+    left: -6px;
+    border-radius: 20px 0 0 4px;
+  }
+
+  .mao-act--curtain .mao-act__mirror::after {
+    right: -6px;
+    border-radius: 0 20px 4px 0;
+  }
+
+  .mao-act--curtain .mao-act__frames-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mao-act--curtain .mao-act__frame-shot:nth-child(2n) {
+    transform: translateY(10px);
+  }
+
+  /* ---------- stage door room ---------- */
+
+  .mao-act--door .mao-act__stage {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+
+  .mao-act--door .mao-act__mirror {
+    order: 1;
+    justify-self: start;
+  }
+
+  .mao-act--door .mao-act__copy {
+    order: 2;
+  }
+
+  .mao-act--door .mao-act__frame {
+    border-radius: 3px;
+    box-shadow:
+      0 30px 66px rgba(0, 0, 0, 0.4),
+      inset 0 0 0 7px color-mix(in srgb, var(--act-field) 40%, transparent);
+  }
+
+  .mao-act--door .mao-act__glass {
+    aspect-ratio: 2 / 3;
+    border-radius: 1px;
+  }
+
+  .mao-act--door .mao-act__frame::after {
+    content: '11';
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    padding: 3px 7px;
+    border: 1px solid color-mix(in srgb, var(--act-ink) 38%, transparent);
+    background: color-mix(in srgb, var(--act-field) 84%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    color: var(--act-ink);
+  }
+
+  .mao-act--door .mao-act__frames-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mao-act--door .mao-act__frames {
+    max-width: 62%;
+  }
+
+  /* ---------- shared and ensemble rooms ---------- */
+
+  .mao-act--ensemble .mao-act__stage {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .mao-act--ensemble .mao-act__title {
+    font-size: clamp(2.6rem, 5.4vw, 6.2rem);
+  }
+
+  .mao-act--remix .mao-act__frame {
+    border-style: dashed;
+  }
+
+  /* ---------- motion ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mao-act__bulbs {
+      animation: mao-bulb-sway 5.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes mao-bulb-sway {
+      0% {
+        opacity: 0.6;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mao-act__exit,
+    .mao-act__frame-shot {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 1000px) {
+    .mao-act__stage,
+    .mao-act--curtain .mao-act__stage,
+    .mao-act--door .mao-act__stage,
+    .mao-act--ensemble .mao-act__stage {
+      grid-template-columns: 1fr;
+      gap: clamp(22px, 4vw, 40px);
+    }
+
+    .mao-act__mirror,
+    .mao-act--curtain .mao-act__mirror,
+    .mao-act--door .mao-act__mirror {
+      order: 0;
+      justify-self: start;
+      max-width: 460px;
+    }
+
+    .mao-act__copy,
+    .mao-act--curtain .mao-act__copy,
+    .mao-act--door .mao-act__copy {
+      order: 0;
+    }
+
+    .mao-act--spotlight .mao-act__stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .mao-act--spotlight .mao-act__mirror {
+      position: relative;
+      inset: auto;
+      order: 0;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      max-width: none;
+    }
+
+    .mao-act--spotlight .mao-act__frame {
+      height: 100%;
+    }
+
+    .mao-act--spotlight .mao-act__glass {
+      height: 100%;
+    }
+
+    .mao-act--spotlight .mao-act__glass::after {
+      background: none;
+    }
+
+    .mao-act--spotlight .mao-act__view,
+    .mao-act--spotlight .mao-act__cap {
+      display: block;
+    }
+
+    .mao-act--spotlight .mao-act__copy {
+      min-height: 0;
+      padding-top: 0;
+    }
+
+    .mao-act--spotlight .mao-act__title {
+      max-width: 18ch;
+    }
+
+    .mao-act--spotlight .mao-act__body {
+      max-width: none;
+    }
+
+    .mao-act--door .mao-act__frames {
+      max-width: none;
+    }
+
+    .mao-act__title,
+    .mao-act--spotlight .mao-act__title,
+    .mao-act--ensemble .mao-act__title {
+      font-size: clamp(2.4rem, 11vw, 4.6rem);
+    }
+
+    .mao-act__frames-row,
+    .mao-act--spotlight .mao-act__frames-row,
+    .mao-act--curtain .mao-act__frames-row,
+    .mao-act--door .mao-act__frames-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mao-act__frame-shot:nth-child(2n),
+    .mao-act--curtain .mao-act__frame-shot:nth-child(2n) {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .mao-act {
+      padding-inline: var(--margin);
+    }
+
+    .mao-act__curtain {
+      display: none;
+    }
+
+    .mao-act__top {
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .mao-act__palette {
+      grid-template-columns: 1fr;
+    }
+
+    .mao-act__exit {
+      width: 100%;
+      justify-content: space-between;
+      padding-block: 12px;
+    }
+
+    .mao-act--spotlight .mao-act__body {
+      padding: 14px;
+    }
+  }
+</style>
