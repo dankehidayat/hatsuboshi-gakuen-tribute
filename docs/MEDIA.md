@@ -84,3 +84,13 @@ All media is local and served from `public/media/`. Source timestamps and encodi
 Portraits, stills, clips, and audio are official material used for identification and commentary. Rights remain with Bandai Namco Entertainment, ASOBINOTES, and the credited owners. This is a non-commercial fan tribute with no license granted for the media assets.
 
 No YouTube iframe is used. Watch links open the official uploads. No image is drawn, generated, or reconstructed. Source times and encoding notes live here and in `scripts/`, not in the page copy.
+
+
+## Official assets
+
+- `public/media/official/logo_color_w.png`: official white Hatsuboshi Gakuen logo, 1104x416.
+- `public/media/official/logo_text_or.svg`: official orange logotype.
+- `public/media/official/bg_logo.png`: official crest/background logo, 331x332.
+- `public/media/official/webshop.png`: official WEB SHOP banner, 1188x243.
+
+Official material, credited to Bandai Namco Entertainment and ASOBINOTES. Used only in the credits and official shop links.

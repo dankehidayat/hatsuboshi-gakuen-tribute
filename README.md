@@ -33,7 +33,7 @@ Class 1-1 and Class 1-2 each have five idols. Class 3-1 has four. SUGAR FLAVOR i
 
 ### Home (`/`)
 
-The home page opens with a pale sage hero: the 初星学園 title, the line "Fourteen students. Three classes. One school.", a 14-window portrait board, and a 14-name register. The portrait board cycles through the cast and pauses on hover or focus.
+The home page opens with an official orange hero, white type, and a geometric school pattern: the 初星学園 title, the line "Fourteen students. Three classes. One school.", a 14-window portrait board, and a 14-name register. The portrait board cycles through the cast and pauses on hover or focus.
 
 The cast is grouped into three class wings. Class 1-1 uses a corridor rhythm, Class 1-2 a pinboard rhythm, and Class 3-1 a mirrored stage rhythm. Each room is a full-bleed world with the signature song as its huge title, the idol's name and voice actor, a verified quote, a sound control, official links, four video stills, a moving clip, a clear official portrait, and a quiet ambient pattern. Each room has a different song-title typography treatment. Frames sit behind the copy and never cover the face.
 
@@ -63,7 +63,7 @@ Desktop has a paper top bar with Cast, Music videos, Credits, and a Characters m
 
 ### Footer credits
 
-Both pages end with a full-viewport credit footer. It credits Danke Hidayat with links to the creator website, GitHub profile, and this repository. It also links to the official YouTube channel, official site, and official label, shows the 14 room colours as a register, and repeats the unofficial status and rights notice.
+Both pages end with a light cream credit footer. It credits Danke Hidayat with links to the creator website, GitHub profile, and this repository. It also links to the official YouTube channel, official site, official label, WEB SHOP, and Asobi Store. It shows the 14 room colours as a register, the official WEB SHOP banner and logo assets, and repeats the unofficial status and rights notice.
 
 ## Stack and structure
 
@@ -114,4 +114,6 @@ Official sources:
 - [Hatsuboshi Gakuen official YouTube channel](https://www.youtube.com/@hatsuboshi_gakuen)
 - [Gakuen Idolmaster official site](https://gakuen.idolmaster-official.jp/)
 - [Hatsuboshi Gakuen official label](https://gakuen-label.idolmaster-official.jp/)
+- [Hatsuboshi Gakuen WEB SHOP](https://webstore.game-gakuen-idolmaster.jp/)
+- [Asobi Store category](https://shop.asobistore.jp/category/10107/)
 - [Hiro Shinosawa character page](https://gakuen.idolmaster-official.jp/idol/hiro/)

@@ -6,7 +6,7 @@ An unofficial tribute to the fourteen playable idols of Hatsuboshi Gakuen from *
 
 Pages:
 
-- `/` is the cast tribute: a pale sage hero, three class wings, and fourteen full-bleed character rooms.
+- `/` is the cast tribute: an official orange hero, three class wings, and fourteen full-bleed character rooms.
 - `/hiro` is the seven-work archive for Shinosawa Hiro.
 - `/saki`, `/temari`, `/kotone`, `/lilja`, `/sumika`, `/china`, `/ume`, `/misuzu`, `/kanae`, `/mao`, `/rinami`, `/sena`, and `/tsubame` are dedicated character pages.
 
@@ -44,13 +44,13 @@ Hiro's page keeps the seven-work deep archive: 光景, メクルメ, コント�
 
 ## Visual direction
 
-A pale sage hero with ink text and a paper Mincho 初星学園. The hero portrait board cycles through the cast. Class wings use three rhythms: corridor, pinboard, stage. The 3-1 stage rooms mirror the layout on desktop and stack on mobile. Rooms are full-bleed worlds, not cards. Video frames sit behind the copy and never cover faces. The Open page control is a ticket, not a text link.
+An official orange hero with white text, a geometric school pattern, and a paper Mincho 初星学園. The hero portrait board cycles through the cast. Class wings use three rhythms: corridor, pinboard, stage. The 3-1 stage rooms mirror the layout on desktop and stack on mobile. Rooms are full-bleed worlds, not cards. Video frames sit behind the copy and never cover faces. The Open page control is a ticket, not a text link.
 
 The frame palette is fixed:
 
 `#f5f0e4` paper, `#efe8d7` panel, `#d8ccb4` line, `#c3b79c` line strong, `#2b2926` ink, `#857b6b` muted, `#e5892b` amber, `#b25e12` amber deep, `#929fdd` periwinkle.
 
-The hero field is pale sage `#ccd6c7`, not periwinkle. Amber is a room accent, not the base landing-page accent.
+The hero field is official orange `#ff6900` with white type and a geometric school pattern. The footer is light cream `#fff8ef` with orange and ink type. No green hero, no dark footer. Amber remains a room accent.
 
 ## Sound
 

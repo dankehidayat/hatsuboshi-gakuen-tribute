@@ -417,3 +417,78 @@ body.is-menu-open {
     font-size: 0.56rem;
   }
 }
+
+/* Official orange school navigation */
+
+.site-nav {
+  background: #ff6900;
+  color: #fff8ef;
+  border-bottom-color: rgba(255, 248, 239, 0.22);
+}
+
+.site-nav__mark,
+.site-nav__links a,
+.site-nav__mega-button,
+.site-nav__mobile-button {
+  color: #fff8ef;
+}
+
+.site-nav__mark-en {
+  color: rgba(255, 248, 239, 0.72);
+}
+
+.site-nav__links a:hover,
+.site-nav__links a:focus-visible,
+.site-nav__mega-button:hover,
+.site-nav__mega-button:focus-visible {
+  color: #ff6900;
+  background: #fff8ef;
+  padding-inline: 10px;
+  margin-inline: -10px;
+}
+
+.site-nav__links a[aria-current='page'] {
+  color: #ff6900;
+  background: #fff8ef;
+  padding-inline: 10px;
+  margin-inline: -10px;
+}
+
+.site-nav__mobile-button {
+  border-color: rgba(255, 248, 239, 0.55);
+}
+
+.site-mega {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.site-mega a {
+  color: var(--ink);
+}
+
+.site-menu {
+  background: #fff8ef;
+  color: #2b2926;
+}
+
+.site-menu__top {
+  background: #ff6900;
+  color: #fff8ef;
+}
+
+.site-menu__mark,
+.site-menu__mark [lang='ja'],
+.site-menu__mark span:last-child,
+.site-menu__close {
+  color: #fff8ef;
+}
+
+.site-menu__links a,
+.site-menu__class a {
+  color: #2b2926;
+}
+
+.site-menu__class h2 {
+  color: #ff6900;
+}

@@ -4,13 +4,13 @@
 
 ## Design Read
 
-Reading this as: an unofficial tribute to the playable cast of Hatsuboshi Gakuen, with a separate seven-work page for Shinosawa Hiro. The frame is a pale school tribute, and each idol room is a full-bleed music-video world. Dials **ENERGY 3 / RHYTHM 5 / MOTION 3**.
+Reading this as: an unofficial tribute to the playable cast of Hatsuboshi Gakuen, with a separate seven-work page for Shinosawa Hiro. The frame is an orange school tribute, and each idol room is a full-bleed music-video world. Dials **ENERGY 3 / RHYTHM 5 / MOTION 3**.
 
 The physical scene: a school corridor that opens into fourteen different video sets, then into a deep archive for one student. The binding is a room number, a rights line, and a next link. Everything else changes with the idol.
 
 ## Dial Commitments
 
-- **ENERGY 3**: a pale sage hero, a giant Mincho 初星学園, a fourteen-window portrait board, and rooms that fill the viewport.
+- **ENERGY 3**: an official orange hero, a giant white Mincho 初星学園, a fourteen-window portrait board, and rooms that fill the viewport.
 - **RHYTHM 5**: three class rhythms, fourteen room compositions, fourteen per-character title treatments, and every music video as its own chapter.
 - **MOTION 3**: reveal transitions, a cycling portrait board, moving clips in every chapter, room ambience, and muted-on-entry passages. No scroll jacking.
 
@@ -30,7 +30,7 @@ The frame uses the owner palette exactly. Cast rooms are full-bleed worlds sampl
 | `--amber-deep` | `#b25e12` | Links and hover |
 | `--peri` | `#929fdd` | Focus and secondary accent |
 
-The home hero is pale sage `#ccd6c7`, not periwinkle and not amber. Amber is a room accent, never the base landing-page accent.
+The home hero is official orange `#ff6900` with white type and a geometric school pattern. The footer is light cream `#fff8ef` with orange and ink type. Amber remains a room accent.
 
 Cast rooms:
 

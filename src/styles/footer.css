@@ -446,3 +446,114 @@ html.no-js .cast-colophon [data-reveal] {
     transition: none !important;
   }
 }
+
+/* Light footer theme */
+
+.cast-colophon {
+  --footer-rule: rgba(43, 41, 38, 0.16);
+  --footer-rule-soft: rgba(43, 41, 38, 0.1);
+  --footer-body: rgba(43, 41, 38, 0.78);
+  --footer-meta: rgba(43, 41, 38, 0.62);
+  background-color: #fff8ef;
+  background-image: radial-gradient(80% 70% at 100% 0%, rgba(255, 105, 0, 0.13), transparent 60%);
+  color: #2b2926;
+  border-top-color: #ff6900;
+}
+
+.cast-colophon__ghost {
+  color: rgba(255, 105, 0, 0.08);
+  -webkit-text-stroke: 1px rgba(255, 105, 0, 0.2);
+}
+
+.cast-colophon__exit,
+.cast-colophon__kicker,
+.cast-colophon__label,
+.cast-colophon__motto {
+  color: #ff6900;
+}
+
+.cast-colophon__issue {
+  color: rgba(43, 41, 38, 0.62);
+}
+
+.cast-colophon__name span:first-child {
+  color: #ff6900;
+}
+
+.cast-colophon__name span:last-child {
+  color: #2b2926;
+}
+
+.cast-colophon__year {
+  color: #ff6900;
+  border-left-color: rgba(255, 105, 0, 0.35);
+}
+
+.cast-colophon__list a {
+  color: #2b2926;
+  border-color: rgba(43, 41, 38, 0.16);
+}
+
+.cast-colophon__link-meta {
+  color: rgba(43, 41, 38, 0.6);
+}
+
+.cast-colophon__register-head {
+  color: rgba(43, 41, 38, 0.62);
+  border-color: rgba(43, 41, 38, 0.16);
+}
+
+.cast-colophon__disclaimer {
+  color: rgba(43, 41, 38, 0.65);
+  border-top-color: rgba(43, 41, 38, 0.16);
+}
+
+.cast-colophon__shop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  gap: clamp(18px, 3vw, 42px);
+  align-items: center;
+  margin-top: clamp(28px, 4vw, 54px);
+  padding-top: clamp(20px, 3vw, 34px);
+  border-top: 1px solid var(--footer-rule);
+}
+
+.cast-colophon__shop-banner {
+  display: block;
+  background: #fff8ef;
+  border: 1px solid rgba(43, 41, 38, 0.16);
+  padding: 10px;
+  text-decoration: none;
+}
+
+.cast-colophon__shop-banner img,
+.cast-colophon__shop-logos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cast-colophon__shop-logos {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.cast-colophon__shop-logos .cast-colophon__logo {
+  width: min(260px, 68%);
+}
+
+.cast-colophon__shop-logos .cast-colophon__crest {
+  width: clamp(54px, 6vw, 86px);
+}
+
+@media (max-width: 760px) {
+  .cast-colophon__shop {
+    grid-template-columns: 1fr;
+  }
+
+  .cast-colophon__shop-logos {
+    justify-content: flex-start;
+  }
+}
