@@ -15,7 +15,7 @@ export function getStaticPaths() {
 
   return cast
     .map((idol, index) => ({ idol, index }))
-    .filter(({ idol }) => !['hiro', 'saki', 'temari', 'kotone', 'lilja', 'sumika', 'ume', 'misuzu', 'kanae', 'china', 'mao'].includes(idol.slug))
+    .filter(({ idol }) => !['hiro', 'saki', 'temari', 'kotone', 'lilja', 'sumika', 'ume', 'misuzu', 'kanae', 'china', 'mao', 'rinami'].includes(idol.slug))
     .map(({ idol, index }) => {
       const prevIdol = cast[(index - 1 + total) % total];
       const nextIdol = cast[(index + 1) % total];

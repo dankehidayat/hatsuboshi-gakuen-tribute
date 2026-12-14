@@ -1,0 +1,866 @@
+---
+import { ArrowUpRight, PhoneCall, PhoneIncoming, Signal, Sparkles } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import { themeFor } from '../../data/mvThemes';
+import { mvNotes } from '../../data/mvNotes';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+};
+
+const { video, index, total, poster } = Astro.props;
+const rinami = bySlug.rinami;
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const theme = themeFor(video.id);
+const year = video.year ?? rinami.year;
+const watchUrl = `https://www.youtube.com/watch?v=${video.id}`;
+const number = String(index + 1).padStart(2, '0');
+const totalLabel = String(total).padStart(2, '0');
+
+const extraNotes: Record<string, string> = {
+  XUGo3ifkaiU: 'The same night handed back by a different hand. The signal returns changed.',
+  NBJ67a459u8: 'A wide frame built for a chorus, three voices carrying the same weather.',
+  'Z-LWjF5J6Mw': 'Blue light, a shared line, and a summer voice that does not hang up.',
+  AON5aAVG3QU: 'Sugar, layers, and a call that arrives already laughing.',
+  z2WzTPOIWkE: 'Sugar on the tongue, neon on the skin, a chorus that keeps the line open.',
+  O9oCfxSJXTY: 'A road made of spare parts, and a group walking it without slowing down.',
+  'TZ7LwdN--FI': 'A mark left on the night, and a chorus that reads it back.',
+  'l1T_2zCHTk0': 'The whole school on one line, and nobody reaching for the red button.',
+};
+
+const notes: Record<string, string> = { ...extraNotes, ...mvNotes };
+const note = notes[video.id] ?? 'A call that keeps its light on.';
+
+const exits: Record<string, string> = {
+  ND5MsmApfTE: 'Answer the trick',
+  szxn42peP3M: 'Step into the heat',
+  '7i27l7uvTd4': 'Follow the colour',
+  XUGo3ifkaiU: 'Return the call',
+  NBJ67a459u8: 'Howl back',
+  'Z-LWjF5J6Mw': 'Stay on the line',
+  AON5aAVG3QU: 'Take the sweet call',
+  z2WzTPOIWkE: 'Follow the sugar',
+  O9oCfxSJXTY: 'Walk the junk road',
+  'TZ7LwdN--FI': 'Answer the mark',
+  'l1T_2zCHTk0': 'Pick up the campus',
+};
+
+const exitLabel = exits[video.id] ?? 'Take the call';
+const flipped = index % 2 === 1;
+
+const palette = [
+  { label: 'Field', value: theme.field },
+  { label: 'Ink', value: theme.ink },
+  { label: 'Accent', value: theme.accent },
+  { label: 'Glow', value: theme.accent2 },
+];
+
+const style = [
+  `--r-field:${theme.field}`,
+  `--r-mv-ink:${theme.ink}`,
+  `--r-accent:${theme.accent}`,
+  `--r-accent-2:${theme.accent2}`,
+].join(';');
+---
+
+<section
+  class:list={['rn-call', flipped && 'rn-call--flip']}
+  id={`call-${video.id}`}
+  style={style}
+  aria-labelledby={`rn-call-title-${video.id}`}
+>
+  <header class="rn-call__bar">
+    <span class="rn-call__bar-line">
+      <PhoneIncoming size={14} strokeWidth={1.6} aria-hidden="true" />
+      Line {number}
+    </span>
+    <span>{kindLabel[video.kind]}</span>
+    <span>{year}</span>
+    <span class="rn-call__bar-count">{number} / {totalLabel}</span>
+  </header>
+
+  <div class="rn-call__body">
+    <figure class="rn-call__window">
+      <div class="rn-call__chrome">
+        <span class="rn-call__lights" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="rn-call__chrome-title">
+          <Sparkles size={13} strokeWidth={1.7} aria-hidden="true" />
+          Official line
+        </span>
+        <Signal size={14} strokeWidth={1.8} aria-hidden="true" />
+      </div>
+
+      <div class="rn-call__screen">
+        <MvMedia
+          image={poster}
+          loop={loop}
+          alt={`Official still from ${video.en}.`}
+          eager={index === 0}
+        />
+        <span class="rn-call__scan" aria-hidden="true"></span>
+        <span class="rn-call__sheen" aria-hidden="true"></span>
+        <span class="rn-call__tag">Incoming</span>
+      </div>
+
+      <figcaption class="rn-call__caption">
+        <span>{video.en}</span>
+        <span>{year}</span>
+      </figcaption>
+    </figure>
+
+    <div class="rn-call__panel">
+      <p class="rn-call__kicker">Call {number} / {kindLabel[video.kind]}</p>
+
+      <h2 class="rn-call__title" id={`rn-call-title-${video.id}`}>
+        {video.jp.trim().toLowerCase() !== video.en.trim().toLowerCase() && (
+          <span class="rn-call__title-jp" lang="ja">{video.jp}</span>
+        )}
+        {video.jp.trim().toLowerCase() !== video.en.trim().toLowerCase() && (
+          <span class="rn-call__title-en">{video.en}</span>
+        )}
+        {video.jp.trim().toLowerCase() === video.en.trim().toLowerCase() && (
+          <span class="rn-call__title-single">{video.en}</span>
+        )}
+      </h2>
+      <span class="rn-call__ghost" aria-hidden="true">{video.en}</span>
+
+      <p class="rn-call__note-label">Transcript / <span lang="ja">通話メモ</span></p>
+      <p class="rn-call__note">{note}</p>
+
+      <div class="rn-call__palette">
+        <p class="rn-call__palette-label">Signal colour / <span lang="ja">色</span></p>
+        <div class="rn-call__swatches">
+          {
+            palette.map((swatch) => (
+              <div class="rn-call__swatch">
+                <span
+                  class="rn-call__chip"
+                  style={`background:${swatch.value};`}
+                  aria-hidden="true"
+                />
+                <span class="rn-call__swatch-label">{swatch.label}</span>
+                <span class="rn-call__swatch-value">{swatch.value}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="rn-call__exit">
+        <a
+          class="rn-call__answer"
+          href={watchUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${exitLabel}: open ${video.en} on the official YouTube channel`}
+        >
+          <span class="rn-call__answer-icon" aria-hidden="true">
+            <PhoneCall size={18} strokeWidth={1.7} />
+          </span>
+          <span class="rn-call__answer-copy">
+            <span class="rn-call__answer-label">{exitLabel}</span>
+            <span class="rn-call__answer-meta">{video.en} / official channel</span>
+          </span>
+          <ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {
+    frames.length > 0 && (
+      <div class="rn-call__frames">
+        <div class="rn-call__frames-head">
+          <span>Selected frames / <span lang="ja">こま</span></span>
+          <span>{String(frames.length).padStart(2, '0')} frames</span>
+        </div>
+        <div class="rn-call__frames-grid">
+          {frames.slice(0, 4).map((frame, frameIndex) => (
+            <figure class="rn-call__frame">
+              <img
+                src={frame}
+                alt={`${video.en}, selected frame ${frameIndex + 1}.`}
+                width="1200"
+                height="676"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Frame {String(frameIndex + 1).padStart(2, '0')}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .rn-call {
+    --r-night: #0b0210;
+    --r-night-deep: #07010c;
+    --r-ink: #f5e9f8;
+    --r-mist: rgba(245, 233, 248, 0.62);
+    --r-line: rgba(255, 143, 196, 0.26);
+    --r-pink: #ff8fc4;
+    --r-magenta: #ff2f92;
+    --r-violet: #7b4dff;
+    --r-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', monospace;
+    --r-jp: var(--font-jp);
+
+    position: relative;
+    isolation: isolate;
+    padding: clamp(26px, 3.4vw, 48px) var(--margin) clamp(48px, 6vw, 92px);
+    background:
+      radial-gradient(70% 46% at 84% 0%, rgba(255, 47, 146, 0.12), transparent 64%),
+      linear-gradient(180deg, var(--r-night) 0%, var(--r-night-deep) 100%);
+    color: var(--r-ink);
+    border-top: 1px solid rgba(255, 143, 196, 0.2);
+    overflow: clip;
+  }
+
+  .rn-call::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(46% 38% at 78% 6%, var(--r-field), transparent 68%);
+    opacity: 0.32;
+    filter: blur(8px);
+    pointer-events: none;
+  }
+
+  .rn-call::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(245, 233, 248, 0.028) 0 1px,
+      transparent 1px 34px
+    );
+    pointer-events: none;
+  }
+
+  .rn-call__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--r-line);
+    font-family: var(--r-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.6);
+  }
+
+  .rn-call__bar-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--r-pink);
+  }
+
+  .rn-call__bar-count {
+    color: rgba(245, 233, 248, 0.42);
+  }
+
+  .rn-call__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.16fr) minmax(300px, 0.84fr);
+    gap: clamp(24px, 3.6vw, 58px);
+    align-items: center;
+    padding-top: clamp(26px, 3.6vw, 52px);
+  }
+
+  .rn-call__body > * {
+    min-width: 0;
+  }
+
+  .rn-call--flip .rn-call__window {
+    order: 2;
+  }
+
+  /* window */
+
+  .rn-call__window {
+    position: relative;
+    margin: 0;
+    padding: clamp(8px, 1vw, 12px);
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 46%),
+      rgba(12, 3, 18, 0.92);
+    border: 1px solid rgba(255, 143, 196, 0.34);
+    border-radius: 20px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 34px 68px -32px rgba(0, 0, 0, 0.92),
+      0 0 46px -18px rgba(255, 47, 146, 0.5);
+    min-width: 0;
+  }
+
+  .rn-call__window::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 143, 196, 0.55),
+      rgba(123, 77, 255, 0.12) 42%,
+      rgba(255, 143, 196, 0.3)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .rn-call__chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 8px 10px;
+    font-family: var(--r-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.6);
+  }
+
+  .rn-call__lights {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .rn-call__lights span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 143, 196, 0.42);
+    box-shadow: 0 0 8px rgba(255, 47, 146, 0.5);
+  }
+
+  .rn-call__lights span:nth-child(2) {
+    background: rgba(123, 77, 255, 0.55);
+  }
+
+  .rn-call__lights span:nth-child(3) {
+    background: rgba(245, 233, 248, 0.28);
+  }
+
+  .rn-call__chrome-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    color: var(--r-pink);
+  }
+
+  .rn-call__screen {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #060108;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  }
+
+  .rn-call__screen :global(video),
+  .rn-call__screen :global(img) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #060108;
+  }
+
+  .rn-call__scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      transparent 1px 3px
+    );
+    mix-blend-mode: screen;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .rn-call__sheen {
+    position: absolute;
+    inset: -20% -60%;
+    background: linear-gradient(
+      112deg,
+      transparent 36%,
+      rgba(255, 255, 255, 0.16) 46%,
+      rgba(255, 143, 196, 0.1) 50%,
+      transparent 58%
+    );
+    pointer-events: none;
+  }
+
+  .rn-call__tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 9px;
+    background: rgba(11, 2, 16, 0.72);
+    border: 1px solid rgba(255, 143, 196, 0.5);
+    border-radius: 999px;
+    font-family: var(--r-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--r-pink);
+    backdrop-filter: blur(6px);
+  }
+
+  .rn-call__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 14px;
+    padding: 9px 3px 2px;
+    font-family: var(--r-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.13em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.48);
+  }
+
+  /* panel */
+
+  .rn-call__panel {
+    position: relative;
+    min-width: 0;
+    padding: clamp(22px, 2.8vw, 40px);
+    background:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015) 58%),
+      rgba(17, 4, 24, 0.6);
+    border: 1px solid rgba(255, 143, 196, 0.26);
+    border-radius: 22px;
+    box-shadow:
+      0 26px 58px -34px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    overflow: clip;
+  }
+
+  .rn-call__kicker {
+    margin: 0;
+    font-family: var(--r-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--r-pink);
+  }
+
+  .rn-call__title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: clamp(12px, 1.6vw, 18px) 0 0;
+    padding-bottom: clamp(12px, 1.8vw, 20px);
+    border-bottom: 1px solid rgba(255, 143, 196, 0.2);
+  }
+
+  .rn-call__title-jp {
+    font-family: var(--r-jp);
+    font-size: clamp(1.8rem, 3vw, 2.85rem);
+    font-weight: 900;
+    line-height: 1.14;
+    letter-spacing: 0.01em;
+    color: var(--r-ink);
+    overflow-wrap: break-word;
+  }
+
+  .rn-call__title-single {
+    font-family: var(--r-display);
+    font-size: clamp(1.8rem, 3vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    color: var(--r-ink);
+    overflow-wrap: break-word;
+  }
+
+  .rn-call__title-en {
+    font-family: var(--r-mono);
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.58);
+    overflow-wrap: break-word;
+  }
+
+  .rn-call__ghost {
+    position: absolute;
+    top: 14%;
+    right: clamp(10px, 1.6vw, 22px);
+    font-family: var(--r-mono);
+    font-size: clamp(1.1rem, 2.1vw, 1.8rem);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 143, 196, 0.15);
+    transform: scaleY(-1);
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .rn-call__note-label {
+    margin: clamp(16px, 2vw, 22px) 0 0;
+    font-family: var(--r-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.46);
+  }
+
+  .rn-call__note {
+    position: relative;
+    z-index: 1;
+    margin: 7px 0 0;
+    max-width: 40ch;
+    font-family: var(--r-jp);
+    font-size: clamp(0.9rem, 1.02vw, 1rem);
+    font-weight: 500;
+    line-height: 1.95;
+    color: rgba(245, 233, 248, 0.86);
+  }
+
+  .rn-call__palette {
+    margin-top: clamp(18px, 2.4vw, 26px);
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 143, 196, 0.18);
+  }
+
+  .rn-call__palette-label {
+    margin: 0 0 8px;
+    font-family: var(--r-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.46);
+  }
+
+  .rn-call__swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .rn-call__swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .rn-call__chip {
+    display: block;
+    width: 100%;
+    height: clamp(26px, 2.8vw, 34px);
+    border-radius: 5px;
+    border: 1px solid rgba(245, 233, 248, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .rn-call__swatch-label {
+    font-family: var(--r-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.6);
+  }
+
+  .rn-call__swatch-value {
+    font-family: var(--r-mono);
+    font-size: 0.4rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: rgba(245, 233, 248, 0.38);
+    overflow-wrap: anywhere;
+  }
+
+  .rn-call__exit {
+    margin-top: clamp(20px, 2.6vw, 30px);
+  }
+
+  .rn-call__answer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 8px 14px 8px 8px;
+    background:
+      linear-gradient(120deg, rgba(255, 47, 146, 0.2), rgba(123, 77, 255, 0.12) 62%),
+      rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 143, 196, 0.42);
+    border-radius: 999px;
+    color: var(--r-ink);
+    text-decoration: none;
+    transition:
+      border-color 0.2s linear,
+      background 0.2s linear,
+      box-shadow 0.2s linear;
+  }
+
+  .rn-call__answer:hover,
+  .rn-call__answer:focus-visible {
+    border-color: var(--r-pink);
+    background:
+      linear-gradient(120deg, rgba(255, 47, 146, 0.32), rgba(123, 77, 255, 0.18) 62%),
+      rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 30px -8px rgba(255, 47, 146, 0.7);
+    color: var(--r-ink);
+  }
+
+  .rn-call__answer-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #ff54a6, #c3148c 58%, #7b4dff);
+    color: #fff4fa;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.22),
+      0 8px 20px -8px rgba(255, 47, 146, 0.9);
+  }
+
+  .rn-call__answer-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    margin-right: auto;
+  }
+
+  .rn-call__answer-label {
+    font-family: var(--r-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--r-ink);
+    overflow-wrap: break-word;
+  }
+
+  .rn-call__answer-meta {
+    font-family: var(--r-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.5);
+    overflow-wrap: break-word;
+  }
+
+  .rn-call__answer :global(svg) {
+    flex: none;
+  }
+
+  /* frames */
+
+  .rn-call__frames {
+    margin-top: clamp(30px, 4vw, 56px);
+  }
+
+  .rn-call__frames-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    padding-top: 11px;
+    border-top: 1px solid var(--r-line);
+    font-family: var(--r-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.5);
+  }
+
+  .rn-call__frames-head span:first-child {
+    color: var(--r-pink);
+  }
+
+  .rn-call__frames-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1.1vw, 14px);
+    margin-top: 13px;
+  }
+
+  .rn-call__frame {
+    margin: 0;
+    min-width: 0;
+    padding: 5px 5px 0;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 143, 196, 0.24);
+    border-radius: 8px;
+    box-shadow: 0 16px 30px -22px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+  }
+
+  .rn-call__frame img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 676;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: saturate(1.02) contrast(1.02);
+  }
+
+  .rn-call__frame figcaption {
+    padding: 5px 2px 6px;
+    font-family: var(--r-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: rgba(245, 233, 248, 0.44);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rn-call__sheen {
+      animation: rn-sheen 9s linear infinite;
+    }
+
+    .rn-call__tag {
+      animation: rn-tag 3.6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes rn-sheen {
+    0% {
+      transform: translateX(-28%);
+    }
+
+    60%,
+    100% {
+      transform: translateX(28%);
+    }
+  }
+
+  @keyframes rn-tag {
+    0%,
+    100% {
+      opacity: 0.72;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .rn-call__body {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .rn-call--flip .rn-call__window {
+      order: 0;
+    }
+
+    .rn-call__ghost {
+      display: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .rn-call {
+      padding-top: 24px;
+    }
+
+    .rn-call__bar {
+      font-size: 0.48rem;
+      letter-spacing: 0.11em;
+    }
+
+    .rn-call__bar > span:nth-child(3) {
+      display: none;
+    }
+
+    .rn-call__frames-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rn-call__panel {
+      padding: 20px 18px 22px;
+      border-radius: 18px;
+    }
+
+    .rn-call__answer {
+      border-radius: 18px;
+      padding: 8px 12px 8px 8px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .rn-call__bar-count {
+      display: none;
+    }
+
+    .rn-call__swatches {
+      gap: 6px;
+    }
+
+    .rn-call__answer-icon {
+      width: 44px;
+    }
+
+    .rn-call__answer-label {
+      font-size: 0.62rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rn-call *,
+    .rn-call *::before,
+    .rn-call *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
