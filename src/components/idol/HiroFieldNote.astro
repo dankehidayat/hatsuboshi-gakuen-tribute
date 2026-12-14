@@ -1,0 +1,696 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+
+const hiro = bySlug.hiro;
+const portrait = hiro.portrait;
+const portraitSmall = hiro.portraitSmall;
+const pressed = hiro.stills[1] ?? hiro.stills[0];
+
+const paragraphs = [
+  'She had finished a science university abroad at fourteen. There was nothing left in that world she could not do, so she enrolled at Hatsuboshi Gakuen to try the one field she was bad at. Her entrance examination was perfect on paper and scoreless in practice.',
+  'Her body does not cooperate. She has no stamina, no muscle, and no coordination. In a class of performers she is the one who cannot do the physical work, which is why she is there. She says the painful lessons are the ones she likes.',
+  'She shares Class 1-2 with Kuramoto China and Hanami Ume. The three are known as the remedial group. The game describes the other two as her first friends. With China she forms the unit Yumepathy, whose song Michinaru Hirogaru was written by Iyowa.',
+];
+
+const facts = [
+  ['Age', '15'],
+  ['Birthday', 'December 21'],
+  ['Height', '159 cm'],
+  ['Blood type', 'AB'],
+  ['Hometown', 'Akita'],
+  ['Class', '1-2'],
+  ['Affiliation', 'Hatsuboshi Gakuen High School, Idol Department'],
+  ['Unit', 'Yumepathy'],
+  ['Image colour', 'Light blue'],
+  ['Voice', 'Rena Kawamura'],
+];
+---
+
+<section class="field-note" aria-labelledby="hiro-field-title">
+  <span class="field-note__wash" aria-hidden="true">め</span>
+
+  <header class="field-note__head" data-reveal>
+    <p class="field-note__kicker">学籍 / The girl</p>
+    <h2 class="field-note__name" id="hiro-field-title" lang="ja">篠澤広</h2>
+    <p class="field-note__en">Hiro Shinosawa</p>
+    <p class="field-note__cv">
+      Rena Kawamura <span lang="ja">川村玲奈</span>
+    </p>
+  </header>
+
+  <div class="field-note__grid">
+    <div class="field-note__notes" data-reveal>
+      {
+        paragraphs.map((paragraph, index) => (
+          <article class:list={['note', `note--${index + 1}`]}>
+            <span class="note__no" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <p>{paragraph}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <figure class="field-note__portrait" data-reveal>
+      <div class="field-note__frame">
+        <img
+          src={portrait}
+          srcset={`${portraitSmall} 420w, ${portrait} 690w`}
+          sizes="(max-width: 900px) 82vw, 34vw"
+          width="690"
+          height="947"
+          alt={`Official portrait of ${hiro.nameEn}.`}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <span class="field-note__vertical" lang="ja">篠澤広</span>
+        <span class="field-note__stamp" aria-hidden="true">15</span>
+      </div>
+      <figcaption>Official portrait / 初星学園</figcaption>
+    </figure>
+
+    <div class="field-note__quotes" data-reveal>
+      <blockquote class="quote quote--main">
+        <p class="quote__jp" lang="ja">
+          「いちばん、<br />わたしに向いてなさそうだから。」
+        </p>
+        <p class="quote__en">Because it seemed like the thing I would be worst at.</p>
+        <cite>Official character page</cite>
+      </blockquote>
+
+      <blockquote class="quote quote--margin">
+        <p class="quote__jp" lang="ja">
+          プロデューサーはひどい。鬼。悪魔。そういうところが……すき。
+        </p>
+        <p class="quote__en">The producer is awful. A demon. A devil. That is the part I like.</p>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="field-note__label" data-reveal>
+    <div class="label__head">
+      <span>Profile</span>
+      <span>10 fields</span>
+    </div>
+    <dl class="label__facts">
+      {
+        facts.map(([label, value]) => (
+          <div class="label__fact">
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="label__footnote">
+      Weight 41 kg / Handedness Left / Zodiac Sagittarius / Skills general academics,
+      physics, mathematics, puzzles / Hobbies taking on subjects she is bad at,
+      growing houseplants
+    </p>
+    <div class="label__voice">
+      <span>Voice and singing</span>
+      <p><span lang="ja">川村玲奈</span> / Rena Kawamura voices Hiro and sings her songs.</p>
+    </div>
+  </div>
+
+  <div class="field-note__unit" data-reveal>
+    <div class="unit__head">
+      <span>Unit / ユニット</span>
+      <span>02 members</span>
+    </div>
+    <p class="unit__name">Yumepathy <span lang="ja">ゆめぱしー</span></p>
+    <p class="unit__body">
+      With China Kuramoto. Their song <span lang="ja">みちなるひろがる</span> was written
+      by Iyowa.
+    </p>
+  </div>
+
+  <figure class="field-note__pressed" aria-hidden="true">
+    <img src={pressed.src} alt="" width={pressed.width} height={pressed.height} loading="lazy" decoding="async" />
+  </figure>
+
+  <a class="field-note__link" href="#works">
+    Seven works <ArrowRight size={16} strokeWidth={1.7} aria-hidden="true" />
+  </a>
+</section>
+
+<style>
+  .field-note {
+    position: relative;
+    overflow: clip;
+    padding: clamp(42px, 7vw, 110px) var(--margin) clamp(48px, 7vw, 110px);
+    background-color: #f7f7f2;
+    background-image:
+      radial-gradient(58% 52% at 8% 12%, rgba(242, 167, 195, 0.2), transparent 68%),
+      radial-gradient(52% 46% at 92% 18%, rgba(137, 201, 232, 0.18), transparent 70%),
+      radial-gradient(60% 50% at 50% 92%, rgba(158, 216, 168, 0.16), transparent 72%);
+    color: #2b2926;
+    isolation: isolate;
+  }
+
+  .field-note__wash {
+    position: absolute;
+    top: 4%;
+    right: -2%;
+    z-index: 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(18rem, 44vw, 46rem);
+    line-height: 0.7;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(43, 41, 38, 0.09);
+    transform: rotate(4deg);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .field-note__head {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 18px 32px;
+    padding-bottom: clamp(24px, 4vw, 48px);
+    border-bottom: 1px solid rgba(43, 41, 38, 0.24);
+  }
+
+  .field-note__kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #b25e12;
+  }
+
+  .field-note__name {
+    margin: 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(4.2rem, 11.5vw, 12rem);
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+  }
+
+  .field-note__en {
+    margin: 0 0 0.7em;
+    font-family: var(--font-latin);
+    font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(43, 41, 38, 0.6);
+  }
+
+  .field-note__cv {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(43, 41, 38, 0.64);
+  }
+
+  .field-note__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(280px, 1.18fr) minmax(0, 1fr);
+    gap: clamp(24px, 3.6vw, 58px);
+    align-items: start;
+    padding-top: clamp(28px, 4.6vw, 64px);
+  }
+
+  .field-note__notes {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 3vw, 44px);
+  }
+
+  .note {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(43, 41, 38, 0.18);
+  }
+
+  .note__no {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: #b25e12;
+  }
+
+  .note p {
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(0.9rem, 1.02vw, 1rem);
+    line-height: 1.78;
+  }
+
+  .note--1 p {
+    font-size: clamp(0.98rem, 1.16vw, 1.12rem);
+  }
+
+  .field-note__portrait {
+    position: relative;
+    z-index: 3;
+    margin: 0;
+  }
+
+  .field-note__frame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid rgba(43, 41, 38, 0.55);
+    background: rgba(255, 255, 255, 0.38);
+    box-shadow: 14px 14px 0 rgba(242, 167, 195, 0.34);
+    animation: rgb-settle 7s ease-in-out infinite alternate;
+  }
+
+  .field-note__frame::before,
+  .field-note__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border: 1px solid transparent;
+  }
+
+  .field-note__frame::before {
+    border-color: rgba(137, 201, 232, 0.55);
+    translate: -7px 5px;
+  }
+
+  .field-note__frame::after {
+    border-color: rgba(242, 167, 195, 0.55);
+    translate: 7px -5px;
+  }
+
+  .field-note__frame img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    transform: scale(1.06);
+    transform-origin: bottom center;
+  }
+
+  .field-note__vertical {
+    position: absolute;
+    left: 10px;
+    top: 14px;
+    z-index: 3;
+    font-family: var(--font-mincho);
+    font-size: 0.82rem;
+    letter-spacing: 0.14em;
+    writing-mode: vertical-rl;
+    color: rgba(43, 41, 38, 0.7);
+  }
+
+  .field-note__stamp {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(43, 41, 38, 0.5);
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: #2b2926;
+    background: rgba(247, 247, 242, 0.72);
+  }
+
+  .field-note__portrait figcaption {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(43, 41, 38, 0.58);
+  }
+
+  .field-note__quotes {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4vw, 58px);
+    padding-top: 4px;
+  }
+
+  .quote {
+    margin: 0;
+  }
+
+  .quote__jp {
+    margin: 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(1.5rem, 2.7vw, 2.9rem);
+    font-weight: 500;
+    line-height: 1.36;
+    letter-spacing: -0.02em;
+  }
+
+  .quote--main .quote__jp {
+    font-size: clamp(1.9rem, 3.6vw, 4rem);
+    line-height: 1.28;
+  }
+
+  .quote__en {
+    margin: 16px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+    line-height: 1.65;
+    color: rgba(43, 41, 38, 0.72);
+  }
+
+  .quote cite {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-style: normal;
+    color: #b25e12;
+  }
+
+  .quote--margin {
+    padding-left: 16px;
+    border-left: 2px solid rgba(242, 167, 195, 0.72);
+  }
+
+  .quote--margin .quote__jp {
+    font-size: clamp(1rem, 1.35vw, 1.28rem);
+    line-height: 1.72;
+  }
+
+  .quote--margin .quote__en {
+    font-size: 0.86rem;
+  }
+
+  .field-note__label {
+    position: relative;
+    z-index: 2;
+    margin-top: clamp(48px, 7vw, 96px);
+    padding-top: 18px;
+    border-top: 1px solid rgba(43, 41, 38, 0.24);
+    border-bottom: 1px solid rgba(43, 41, 38, 0.24);
+  }
+
+  .label__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b25e12;
+  }
+
+  .label__facts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid rgba(43, 41, 38, 0.16);
+  }
+
+  .label__fact {
+    min-width: 0;
+    padding: 14px 14px 16px 0;
+    border-right: 1px solid rgba(43, 41, 38, 0.14);
+    border-bottom: 1px solid rgba(43, 41, 38, 0.14);
+  }
+
+  .label__fact:nth-child(5n) {
+    border-right: 0;
+  }
+
+  .label__fact:nth-last-child(-n + 5) {
+    border-bottom: 0;
+  }
+
+  .label__fact dt {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(43, 41, 38, 0.56);
+  }
+
+  .label__fact dd {
+    margin: 6px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(0.84rem, 0.95vw, 0.94rem);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .label__footnote {
+    margin: 18px 0 0;
+    max-width: 92ch;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+    color: rgba(43, 41, 38, 0.62);
+  }
+
+  .label__voice {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.24fr) minmax(0, 1fr);
+    gap: 18px;
+    padding: 16px 0 18px;
+    border-top: 1px solid rgba(43, 41, 38, 0.14);
+  }
+
+  .label__voice span {
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b25e12;
+  }
+
+  .label__voice p {
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .field-note__unit {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 540px);
+    margin-top: clamp(28px, 4vw, 48px);
+    padding: 18px 20px 20px;
+    border: 1px dashed rgba(43, 41, 38, 0.4);
+    background: rgba(255, 255, 255, 0.38);
+  }
+
+  .unit__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #b25e12;
+  }
+
+  .unit__name {
+    margin: 14px 0 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    line-height: 1;
+  }
+
+  .unit__name span {
+    font-size: 0.52em;
+    color: rgba(43, 41, 38, 0.62);
+  }
+
+  .unit__body {
+    margin: 12px 0 0;
+    max-width: 48ch;
+    font-family: var(--font-latin);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(43, 41, 38, 0.76);
+  }
+
+  .field-note__pressed {
+    position: absolute;
+    left: -3%;
+    bottom: 9%;
+    z-index: 1;
+    width: clamp(160px, 18vw, 300px);
+    margin: 0;
+    opacity: 0.4;
+    transform: rotate(-4deg);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .field-note__pressed img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .field-note__link {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: clamp(28px, 4vw, 48px);
+    padding: 0 18px;
+    background: #2b2926;
+    color: #f7f7f2;
+    border: 1px solid #2b2926;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 rgba(242, 167, 195, 0.8);
+    transition: translate 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .field-note__link:hover,
+  .field-note__link:focus-visible {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 rgba(242, 167, 195, 0.8);
+  }
+
+  @keyframes rgb-settle {
+    0% {
+      translate: 0 0;
+    }
+    100% {
+      translate: 0 -4px;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .field-note__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 1.1fr);
+    }
+
+    .field-note__quotes {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .field-note__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .field-note__portrait {
+      order: -1;
+      width: min(100%, 520px);
+      margin-inline: auto;
+    }
+
+    .field-note__quotes {
+      grid-template-columns: 1fr;
+    }
+
+    .label__facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .label__fact:nth-child(5n) {
+      border-right: 1px solid rgba(43, 41, 38, 0.14);
+    }
+
+    .label__fact:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .label__fact:nth-last-child(-n + 5) {
+      border-bottom: 1px solid rgba(43, 41, 38, 0.14);
+    }
+
+    .label__fact:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .label__voice {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .field-note {
+      padding-top: 34px;
+    }
+
+    .field-note__head {
+      grid-template-columns: 1fr;
+    }
+
+    .field-note__name {
+      font-size: clamp(3.8rem, 20vw, 7rem);
+    }
+
+    .field-note__en {
+      margin: 0;
+    }
+
+    .field-note__pressed {
+      display: none;
+    }
+
+    .label__facts {
+      grid-template-columns: 1fr;
+    }
+
+    .label__fact {
+      border-right: 0;
+    }
+
+    .label__fact:nth-last-child(-n + 2) {
+      border-bottom: 1px solid rgba(43, 41, 38, 0.14);
+    }
+
+    .label__fact:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .field-note__frame {
+      animation: none;
+    }
+
+    .field-note__link {
+      transition: none;
+    }
+  }
+</style>

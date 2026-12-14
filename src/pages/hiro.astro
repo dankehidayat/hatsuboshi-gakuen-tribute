@@ -2,11 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Filters from '../components/Filters.astro';
 import HiroHero from '../components/HiroHero.astro';
-import IdolProfile from '../components/idol/IdolProfile.astro';
-import IdolQuote from '../components/idol/IdolQuote.astro';
-import HiroDetail from '../components/idol/HiroDetail.astro';
-import { bySlug } from '../data/cast';
-import { profiles } from '../data/profiles';
+import HiroFieldNote from '../components/idol/HiroFieldNote.astro';
 import ProgrammeIndex from '../components/ProgrammeIndex.astro';
 import Koukei from '../components/chapters/Koukei.astro';
 import Mekurume from '../components/chapters/Mekurume.astro';
@@ -27,25 +23,7 @@ import '../styles/idol.css';
   <HiroHero />
 
   <main id="main">
-    <IdolProfile
-      idol={bySlug.hiro}
-      profile={profiles.hiro}
-      paragraphs={[
-        'She had finished a science university abroad at fourteen. There was nothing left in that world she could not do, so she enrolled at Hatsuboshi Gakuen to try the one field she was bad at. Her entrance examination was perfect on paper and scoreless in practice.',
-        'Her body does not cooperate. She has no stamina, no muscle, and no coordination. In a class of performers she is the one who cannot do the physical work, which is why she is there. She says the painful lessons are the ones she likes.',
-        'She shares Class 1-2 with Kuramoto China and Hanami Ume. The three are known as the remedial group. The game describes the other two as her first friends. With China she forms the unit Yumepathy, whose song Michinaru Hirogaru was written by Iyowa.',
-      ]}
-      quote={{
-        jp: 'いちばん、わたしに向いてなさそうだから。',
-        en: 'Because it seemed like the thing I would be worst at.',
-      }}
-      profileLine={{
-        jp: 'プロデューサーはひどい。鬼。悪魔。そういうところが……すき。',
-        en: 'The producer is awful. A demon. A devil. That is the part I like.',
-      }}
-      source="Official character page"
-    />
-    <HiroDetail />
+    <HiroFieldNote />
     <ProgrammeIndex />
     <Koukei />
     <Mekurume />
@@ -54,16 +32,6 @@ import '../styles/idol.css';
     <Contemporary />
     <Me />
     <Duet />
-    <IdolQuote
-      idol={bySlug.hiro}
-      image={bySlug.hiro.stills[0].src}
-      imageWidth={bySlug.hiro.stills[0].width}
-      imageHeight={bySlug.hiro.stills[0].height}
-      kicker="The reason"
-      quoteJp="いちばん、わたしに向いてなさそうだから。"
-      quoteEn="Because it seemed like the thing I would be worst at."
-      size="mid"
-    />
   </main>
 
   <CastColophon />
