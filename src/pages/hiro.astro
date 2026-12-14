@@ -4,6 +4,7 @@ import Filters from '../components/Filters.astro';
 import HiroHero from '../components/HiroHero.astro';
 import IdolProfile from '../components/idol/IdolProfile.astro';
 import IdolQuote from '../components/idol/IdolQuote.astro';
+import HiroDetail from '../components/idol/HiroDetail.astro';
 import { bySlug } from '../data/cast';
 import { profiles } from '../data/profiles';
 import ProgrammeIndex from '../components/ProgrammeIndex.astro';
@@ -44,6 +45,7 @@ import '../styles/idol.css';
       }}
       source="Official character page"
     />
+    <HiroDetail />
     <ProgrammeIndex />
     <Koukei />
     <Mekurume />

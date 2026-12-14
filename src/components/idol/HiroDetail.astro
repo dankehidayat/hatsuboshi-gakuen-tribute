@@ -1,0 +1,185 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+
+const hiro = bySlug.hiro;
+const still = hiro.stills[2] ?? hiro.stills[0];
+---
+
+<section class="hiro-detail" aria-labelledby="hiro-detail-title">
+  <span class="hiro-detail__mark" aria-hidden="true" lang="ja">め</span>
+
+  <div class="hiro-detail__copy">
+    <p class="hiro-detail__kicker">The girl / 学籍</p>
+    <h2 class="hiro-detail__title" id="hiro-detail-title">
+      She is not asking to be understood.
+    </h2>
+    <p class="hiro-detail__body">She is asking to be seen.</p>
+    <a class="hiro-detail__link" href="#works">
+      Seven works
+      <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+    </a>
+  </div>
+
+  <figure class="hiro-detail__image">
+    <img
+      src={still.src}
+      alt={still.alt}
+      width={still.width}
+      height={still.height}
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>Official video still</figcaption>
+  </figure>
+</section>
+
+<style>
+  .hiro-detail {
+    position: relative;
+    min-height: 72svh;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: center;
+    padding: clamp(48px, 8vw, 120px) var(--margin);
+    background:
+      radial-gradient(circle at 18% 24%, rgba(242, 167, 195, 0.16), transparent 28%),
+      radial-gradient(circle at 82% 72%, rgba(137, 201, 232, 0.14), transparent 30%),
+      #fbf7ee;
+    color: #2b2926;
+    overflow: clip;
+  }
+
+  .hiro-detail__mark {
+    position: absolute;
+    left: -3%;
+    top: -2%;
+    font-family: var(--font-mincho);
+    font-size: clamp(14rem, 34vw, 38rem);
+    line-height: 0.68;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(43, 41, 38, 0.18);
+    text-shadow:
+      7px 0 rgba(242, 167, 195, 0.5),
+      -7px 0 rgba(137, 201, 232, 0.5);
+    pointer-events: none;
+  }
+
+  .hiro-detail__copy {
+    position: relative;
+    z-index: 2;
+    grid-column: 1 / span 6;
+    max-width: 620px;
+  }
+
+  .hiro-detail__kicker {
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #a2510e;
+  }
+
+  .hiro-detail__title {
+    margin: 0;
+    font-family: var(--font-mincho);
+    font-size: clamp(2.6rem, 5.4vw, 5.8rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .hiro-detail__body {
+    margin: 22px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(1.25rem, 2vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .hiro-detail__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 30px;
+    padding: 0 16px;
+    border: 1px solid #2b2926;
+    background: #2b2926;
+    color: #f5f0e4;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 #e5892b;
+    transition: translate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .hiro-detail__link:hover,
+  .hiro-detail__link:focus-visible {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 #e5892b;
+  }
+
+  .hiro-detail__image {
+    position: relative;
+    z-index: 2;
+    grid-column: 8 / -1;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid rgba(43, 41, 38, 0.4);
+    box-shadow: 14px 14px 0 rgba(242, 167, 195, 0.4);
+    transform: rotate(1.4deg);
+  }
+
+  .hiro-detail__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) contrast(1.04);
+  }
+
+  .hiro-detail__image figcaption {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    padding: 4px 7px;
+    background: #fbf7ee;
+    border: 1px solid rgba(43, 41, 38, 0.3);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .hiro-detail {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      min-height: auto;
+      padding-block: 64px;
+    }
+
+    .hiro-detail__copy,
+    .hiro-detail__image {
+      grid-column: 1;
+    }
+
+    .hiro-detail__image {
+      aspect-ratio: 16 / 9;
+      transform: none;
+      box-shadow: 8px 8px 0 rgba(242, 167, 195, 0.4);
+    }
+
+    .hiro-detail__mark {
+      font-size: 62vw;
+      top: -2%;
+      left: -8%;
+    }
+  }
+</style>
