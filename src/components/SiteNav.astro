@@ -1,13 +1,21 @@
 ---
 import { ArrowUpRight, ChevronDown, Menu, X } from '@lucide/astro';
-import { byClass } from '../data/cast';
+import { byClass, bySlug } from '../data/cast';
 import '../styles/nav.css';
 
 const path = Astro.url.pathname;
 const isHome = path === '/';
+const slug = path.split('/').filter(Boolean)[0] ?? '';
+const idol = bySlug[slug];
+const navBg = idol?.field ?? '#ff6900';
+const navInk = idol?.ink ?? '#fff8ef';
 ---
 
-<header class="site-nav" data-site-nav>
+<header
+  class="site-nav"
+  data-site-nav
+  style={`--nav-bg:${navBg};--nav-ink:${navInk};`}
+>
   <div class="site-nav__bar">
     <a class="site-nav__mark" href="/" aria-label="Hatsuboshi Gakuen home">
       <span lang="ja">初星学園</span>

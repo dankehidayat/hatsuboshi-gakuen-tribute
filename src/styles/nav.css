@@ -421,41 +421,41 @@ body.is-menu-open {
 /* Official orange school navigation */
 
 .site-nav {
-  background: #ff6900;
-  color: #fff8ef;
-  border-bottom-color: rgba(255, 248, 239, 0.22);
+  background: var(--nav-bg, #ff6900);
+  color: var(--nav-ink, #fff8ef);
+  border-bottom-color: color-mix(in srgb, var(--nav-ink, #fff8ef) 22%, transparent);
 }
 
 .site-nav__mark,
 .site-nav__links a,
 .site-nav__mega-button,
 .site-nav__mobile-button {
-  color: #fff8ef;
+  color: var(--nav-ink, #fff8ef);
 }
 
 .site-nav__mark-en {
-  color: rgba(255, 248, 239, 0.72);
+  color: color-mix(in srgb, var(--nav-ink, #fff8ef) 72%, transparent);
 }
 
 .site-nav__links a:hover,
 .site-nav__links a:focus-visible,
 .site-nav__mega-button:hover,
 .site-nav__mega-button:focus-visible {
-  color: #ff6900;
-  background: #fff8ef;
+  color: var(--nav-bg, #ff6900);
+  background: var(--nav-ink, #fff8ef);
   padding-inline: 10px;
   margin-inline: -10px;
 }
 
 .site-nav__links a[aria-current='page'] {
-  color: #ff6900;
-  background: #fff8ef;
+  color: var(--nav-bg, #ff6900);
+  background: var(--nav-ink, #fff8ef);
   padding-inline: 10px;
   margin-inline: -10px;
 }
 
 .site-nav__mobile-button {
-  border-color: rgba(255, 248, 239, 0.55);
+  border-color: color-mix(in srgb, var(--nav-ink, #fff8ef) 55%, transparent);
 }
 
 .site-mega {
@@ -473,15 +473,15 @@ body.is-menu-open {
 }
 
 .site-menu__top {
-  background: #ff6900;
-  color: #fff8ef;
+  background: var(--nav-bg, #ff6900);
+  color: var(--nav-ink, #fff8ef);
 }
 
 .site-menu__mark,
 .site-menu__mark [lang='ja'],
 .site-menu__mark span:last-child,
 .site-menu__close {
-  color: #fff8ef;
+  color: var(--nav-ink, #fff8ef);
 }
 
 .site-menu__links a,
