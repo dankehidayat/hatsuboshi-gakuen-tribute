@@ -1,0 +1,602 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  poster: string;
+};
+
+const { video, poster } = Astro.props;
+const kanae = bySlug.kanae;
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const year = video.year ?? kanae.year;
+const note =
+  mvNotes[video.id] ??
+  'A letter, a maid, and a change that begins in a cafe.';
+const watchUrl = `https://www.youtube.com/watch?v=${video.id}`;
+const palette = [
+  { label: 'Field', value: theme.field },
+  { label: 'Ink', value: theme.ink },
+  { label: 'Accent', value: theme.accent },
+  { label: 'Second', value: theme.accent2 },
+];
+const style = [
+  `--k-field:${theme.field}`,
+  `--k-mv-ink:${theme.ink}`,
+  `--k-accent:${theme.accent}`,
+  `--k-accent-2:${theme.accent2}`,
+].join(';');
+---
+
+<section
+  class="kanae-chapter"
+  id={`entry-${video.id}`}
+  style={style}
+  aria-labelledby={`kanae-entry-title-${video.id}`}
+>
+  <header class="kanae-chapter__head">
+    <span>Entry 01 / 01</span>
+    <span>{kindLabel[video.kind]}</span>
+    <span>{year}</span>
+  </header>
+
+  <div class="kanae-chapter__spread">
+    <figure class="kanae-chapter__media">
+      <MvMedia
+        image={poster}
+        loop={loop}
+        alt={`Official still from ${video.en}.`}
+        eager
+      />
+      <figcaption>
+        <span>Moving plate</span>
+        <span>{year}</span>
+      </figcaption>
+    </figure>
+
+    <div class="kanae-chapter__letter">
+      <p class="kanae-chapter__kicker">Signed / {year}</p>
+      <h2 class="kanae-chapter__title" id={`kanae-entry-title-${video.id}`}>
+        <span class="kanae-chapter__jp" lang="ja">{video.jp}</span>
+        <span class="kanae-chapter__en">{video.en}</span>
+      </h2>
+      <p class="kanae-chapter__note-label">Note / 所感</p>
+      <p class="kanae-chapter__note">{note}</p>
+      <div class="kanae-chapter__sign">
+        <span class="kanae-chapter__signature">{kanae.nameEn}</span>
+        <span class="kanae-chapter__role">Class {kanae.classId} / No. {kanae.no}</span>
+      </div>
+    </div>
+  </div>
+
+  {
+    frames.length > 0 && (
+      <div class="kanae-chapter__plates">
+        <div class="kanae-chapter__plates-head">
+          <span>Selected plates / 場面</span>
+          <span>{String(frames.length).padStart(2, '0')} plates</span>
+        </div>
+        <div class="kanae-chapter__plates-grid">
+          {frames.slice(0, 4).map((frame, index) => (
+            <figure class="kanae-chapter__plate">
+              <img
+                src={frame}
+                alt={`${video.en}, selected still ${index + 1}.`}
+                width="1200"
+                height="676"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Plate {String(index + 1).padStart(2, '0')}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <div class="kanae-chapter__palette">
+    <div class="kanae-chapter__palette-head">
+      <span>Colour register</span>
+      <span lang="ja">色見本</span>
+    </div>
+    <div class="kanae-chapter__swatches">
+      {
+        palette.map((swatch) => (
+          <div class="kanae-chapter__swatch">
+            <span
+              class="kanae-chapter__chip"
+              style={`background:${swatch.value};`}
+              aria-hidden="true"
+            />
+            <span class="kanae-chapter__swatch-label">{swatch.label}</span>
+            <span class="kanae-chapter__swatch-value">{swatch.value}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="kanae-chapter__exit">
+    <div class="kanae-chapter__exit-copy">
+      <p>The letter is sealed. Break it to open the official work.</p>
+      <p>{video.en} / official channel</p>
+    </div>
+    <a
+      class="kanae-chapter__seal"
+      href={watchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Break the seal: open ${video.en} on the official YouTube channel`}
+    >
+      <span class="kanae-chapter__seal-mark" lang="ja" aria-hidden="true">香</span>
+      <span class="kanae-chapter__seal-copy">
+        <span class="kanae-chapter__seal-title">Break the seal</span>
+        <span class="kanae-chapter__seal-meta">Metamorphose / official</span>
+      </span>
+      <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .kanae-chapter {
+    --k-green: #0d4a38;
+    --k-green-deep: #0a3327;
+    --k-cream: #fbf4e4;
+    --k-paper: #f4ead4;
+    --k-gold: #d4a83a;
+    --k-ink: #1c2a23;
+    --k-type: 'Courier Prime', 'Courier New', 'American Typewriter', ui-monospace, monospace;
+    --k-serif: var(--font-mincho);
+
+    position: relative;
+    isolation: isolate;
+    padding: clamp(22px, 3vw, 40px) var(--margin) clamp(48px, 6vw, 88px);
+    background:
+      radial-gradient(52% 40% at 82% 0%, rgba(212, 168, 58, 0.16), transparent 62%),
+      repeating-linear-gradient(0deg, rgba(251, 244, 228, 0.035) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(90deg, rgba(251, 244, 228, 0.025) 0 1px, transparent 1px 112px),
+      var(--k-green-deep);
+    color: var(--k-cream);
+    border-top: 1px solid rgba(212, 168, 58, 0.45);
+    overflow: clip;
+  }
+
+  .kanae-chapter__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(212, 168, 58, 0.42);
+    font-family: var(--k-type);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.66);
+  }
+
+  .kanae-chapter__head span:nth-child(2) {
+    color: var(--k-gold);
+  }
+
+  .kanae-chapter__spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+    gap: clamp(26px, 3.6vw, 58px);
+    align-items: center;
+    padding-top: clamp(28px, 4vw, 56px);
+  }
+
+  .kanae-chapter__media {
+    position: relative;
+    margin: 0;
+    padding: clamp(8px, 1vw, 12px) clamp(8px, 1vw, 12px) 0;
+    background: var(--k-cream);
+    border: 1px solid rgba(212, 168, 58, 0.65);
+    box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.9);
+    transform: rotate(-0.6deg);
+  }
+
+  .kanae-chapter__media :global(video),
+  .kanae-chapter__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid rgba(13, 74, 56, 0.18);
+    background: var(--k-green-deep);
+  }
+
+  .kanae-chapter__media figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 8px 2px 10px;
+    font-family: var(--k-type);
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.62);
+  }
+
+  .kanae-chapter__letter {
+    position: relative;
+    padding: clamp(24px, 3vw, 42px) clamp(22px, 2.8vw, 38px) clamp(24px, 3vw, 38px)
+      clamp(30px, 3.2vw, 46px);
+    background:
+      repeating-linear-gradient(180deg, transparent 0 33px, rgba(13, 74, 56, 0.06) 33px 34px),
+      var(--k-cream);
+    color: var(--k-ink);
+    border-top: 5px solid var(--k-accent);
+    box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+  }
+
+  .kanae-chapter__letter::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 14px;
+    width: 1px;
+    background: rgba(212, 168, 58, 0.5);
+    pointer-events: none;
+  }
+
+  .kanae-chapter__kicker {
+    margin: 0;
+    font-family: var(--k-type);
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #7d5a12;
+  }
+
+  .kanae-chapter__title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: clamp(12px, 1.6vw, 18px) 0 0;
+  }
+
+  .kanae-chapter__jp {
+    font-family: var(--k-serif);
+    font-size: clamp(1.95rem, 3.4vw, 3.35rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--k-green);
+  }
+
+  .kanae-chapter__en {
+    font-family: var(--k-type);
+    font-size: clamp(0.58rem, 0.72vw, 0.68rem);
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.62);
+  }
+
+  .kanae-chapter__note-label {
+    margin: clamp(18px, 2.2vw, 26px) 0 0;
+    font-family: var(--k-type);
+    font-size: 0.54rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.56);
+  }
+
+  .kanae-chapter__note {
+    max-width: 38ch;
+    margin: 6px 0 0;
+    font-family: var(--k-type);
+    font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+    line-height: 1.9;
+    color: rgba(28, 42, 35, 0.82);
+  }
+
+  .kanae-chapter__sign {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin-top: clamp(20px, 2.6vw, 30px);
+    padding-top: 12px;
+    border-top: 1px solid rgba(13, 74, 56, 0.25);
+  }
+
+  .kanae-chapter__signature {
+    font-family: var(--k-serif);
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+    color: var(--k-green);
+  }
+
+  .kanae-chapter__role {
+    font-family: var(--k-type);
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.56);
+  }
+
+  .kanae-chapter__plates {
+    margin-top: clamp(30px, 4.4vw, 60px);
+  }
+
+  .kanae-chapter__plates-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 20px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(212, 168, 58, 0.42);
+    font-family: var(--k-type);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.64);
+  }
+
+  .kanae-chapter__plates-head span:first-child {
+    color: var(--k-gold);
+  }
+
+  .kanae-chapter__plates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1.1vw, 14px);
+    margin-top: clamp(12px, 1.6vw, 18px);
+  }
+
+  .kanae-chapter__plate {
+    margin: 0;
+    padding: 6px 6px 0;
+    background: var(--k-cream);
+    border: 1px dashed rgba(212, 168, 58, 0.8);
+    box-shadow: 0 14px 26px -18px rgba(0, 0, 0, 0.8);
+  }
+
+  .kanae-chapter__plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 676;
+    object-fit: cover;
+  }
+
+  .kanae-chapter__plate figcaption {
+    padding: 6px 1px 7px;
+    font-family: var(--k-type);
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.6);
+  }
+
+  .kanae-chapter__palette {
+    display: grid;
+    grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr);
+    gap: clamp(16px, 2.4vw, 36px);
+    align-items: end;
+    margin-top: clamp(28px, 4vw, 52px);
+    padding-top: 14px;
+    border-top: 1px solid rgba(212, 168, 58, 0.42);
+  }
+
+  .kanae-chapter__palette-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--k-type);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.64);
+  }
+
+  .kanae-chapter__palette-head span:first-child {
+    color: var(--k-gold);
+  }
+
+  .kanae-chapter__palette-head span:last-child {
+    font-family: var(--font-jp);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+  }
+
+  .kanae-chapter__swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(6px, 0.8vw, 10px);
+  }
+
+  .kanae-chapter__swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .kanae-chapter__chip {
+    display: block;
+    width: 100%;
+    height: clamp(28px, 3vw, 38px);
+    border: 1px solid rgba(251, 244, 228, 0.28);
+  }
+
+  .kanae-chapter__swatch-label {
+    font-family: var(--k-type);
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.74);
+  }
+
+  .kanae-chapter__swatch-value {
+    font-family: var(--k-type);
+    font-size: 0.46rem;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: rgba(251, 244, 228, 0.5);
+    overflow-wrap: anywhere;
+  }
+
+  .kanae-chapter__exit {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px 34px;
+    margin-top: clamp(30px, 4.2vw, 58px);
+    padding: clamp(20px, 2.6vw, 30px);
+    border: 1px solid rgba(212, 168, 58, 0.5);
+    background: linear-gradient(100deg, rgba(212, 168, 58, 0.14), rgba(251, 244, 228, 0.02) 60%);
+  }
+
+  .kanae-chapter__exit-copy p:first-child {
+    max-width: 36ch;
+    font-family: var(--k-serif);
+    font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+    line-height: 1.4;
+    color: var(--k-cream);
+  }
+
+  .kanae-chapter__exit-copy p:last-child {
+    margin-top: 6px;
+    font-family: var(--k-type);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.6);
+  }
+
+  .kanae-chapter__seal {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(10px, 1.4vw, 16px);
+    min-height: 64px;
+    padding: 4px 4px 4px 0;
+    color: var(--k-cream);
+    text-decoration: none;
+  }
+
+  .kanae-chapter__seal-mark {
+    display: grid;
+    place-items: center;
+    width: clamp(58px, 5.4vw, 72px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #f7e09a, #d4a83a 52%, #8e6716 100%);
+    color: var(--k-green-deep);
+    font-family: var(--k-serif);
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    line-height: 1;
+    box-shadow:
+      inset 0 0 0 4px rgba(10, 51, 39, 0.18),
+      inset 0 0 0 6px rgba(247, 224, 154, 0.5),
+      0 8px 18px rgba(0, 0, 0, 0.4);
+    transition:
+      rotate 0.25s var(--ease),
+      translate 0.25s var(--ease);
+  }
+
+  .kanae-chapter__seal-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .kanae-chapter__seal-title {
+    font-family: var(--k-type);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--k-gold);
+  }
+
+  .kanae-chapter__seal-meta {
+    font-family: var(--k-type);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.58);
+  }
+
+  .kanae-chapter__seal:hover .kanae-chapter__seal-mark,
+  .kanae-chapter__seal:focus-visible .kanae-chapter__seal-mark {
+    rotate: -6deg;
+    translate: 0 -2px;
+  }
+
+  .kanae-chapter__seal:hover .kanae-chapter__seal-title,
+  .kanae-chapter__seal:focus-visible .kanae-chapter__seal-title {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 1000px) {
+    .kanae-chapter__spread {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+
+    .kanae-chapter__media {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .kanae-chapter {
+      padding-top: 22px;
+    }
+
+    .kanae-chapter__head {
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .kanae-chapter__plates-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kanae-chapter__palette {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .kanae-chapter__exit {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .kanae-chapter__seal {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,1345 @@
+---
+import { ArrowDown, ArrowRight, ArrowUpRight, Turtle } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import {
+  kindLabel,
+  thumbFor,
+  videosFor,
+  type MusicVideo,
+  type MusicVideoKind,
+} from '../../data/musicVideos';
+import MisuzuChapter from './MisuzuChapter.astro';
+
+const misuzu = bySlug.misuzu;
+const videos = videosFor('misuzu');
+const signature = videos.find((video) => video.id === misuzu.videoId);
+
+const posterFor = (video: MusicVideo) => {
+  if (video.id === misuzu.videoId) return misuzu.stills[0].src;
+  const extra = misuzu.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+
+const kinds: MusicVideoKind[] = ['solo', 'shared', 'ensemble', 'remix'];
+const groups = kinds
+  .map((kind) => {
+    const items = videos.filter((video) => video.kind === kind);
+    const groupYears = items
+      .map((video) => video.year)
+      .filter((year): year is string => Boolean(year))
+      .sort();
+    const first = groupYears[0];
+    const last = groupYears[groupYears.length - 1];
+    const span = first ? (first === last ? first : `${first} to ${last}`) : '';
+
+    return { kind, label: kindLabel[kind], items, span };
+  })
+  .filter((group) => group.items.length > 0);
+
+const plateNos: Record<string, string> = Object.fromEntries(
+  videos.map((video, index) => [video.id, String(index + 1).padStart(2, '0')]),
+);
+---
+
+<main id="main" class="aq">
+  <header class="aq-hero" aria-labelledby="misuzu-title">
+    <span class="aq-hero__surface" aria-hidden="true"></span>
+    <span class="aq-hero__moon" aria-hidden="true"></span>
+
+    <svg
+      class="aq-hero__motes"
+      viewBox="0 0 1200 900"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g fill="currentColor">
+        <circle cx="118" cy="196" r="1.6" opacity="0.7"></circle>
+        <circle cx="224" cy="728" r="1.2" opacity="0.5"></circle>
+        <circle cx="312" cy="420" r="2" opacity="0.4"></circle>
+        <circle cx="436" cy="140" r="1.2" opacity="0.6"></circle>
+        <circle cx="512" cy="616" r="1.6" opacity="0.45"></circle>
+        <circle cx="628" cy="312" r="1.2" opacity="0.5"></circle>
+        <circle cx="724" cy="760" r="2" opacity="0.35"></circle>
+        <circle cx="812" cy="188" r="1.4" opacity="0.6"></circle>
+        <circle cx="906" cy="488" r="1.2" opacity="0.4"></circle>
+        <circle cx="1014" cy="676" r="1.8" opacity="0.5"></circle>
+        <circle cx="1086" cy="268" r="1.2" opacity="0.45"></circle>
+        <circle cx="164" cy="540" r="1" opacity="0.4"></circle>
+        <circle cx="388" cy="806" r="1.4" opacity="0.35"></circle>
+        <circle cx="944" cy="84" r="1" opacity="0.4"></circle>
+      </g>
+    </svg>
+
+    <div class="aq-hero__mast">
+      <span><span lang="ja">初星学園</span> / Night aquarium</span>
+      <span>No. 09</span>
+      <span>Class 1-2</span>
+    </div>
+
+    <div class="aq-hero__stage">
+      <div class="aq-hero__copy">
+        <p class="aq-hero__kicker">
+          Night aquarium / <span lang="ja">夜の水族館</span>
+        </p>
+
+        <h1 class="aq-hero__name" id="misuzu-title">
+          <span class="aq-hero__given">Misuzu</span>
+          <span class="aq-hero__family">Hataya</span>
+        </h1>
+
+        <p class="aq-hero__jp" lang="ja">秦谷 美鈴</p>
+
+        <div class="aq-hero__note">
+          <p class="aq-hero__note-label">Surface note / <span lang="ja">水面の声</span></p>
+          <blockquote>
+            <p class="aq-hero__quote-jp" lang="ja">{misuzu.quoteJp}</p>
+            <p class="aq-hero__quote-en">{misuzu.quoteEn}</p>
+          </blockquote>
+        </div>
+
+        <p class="aq-hero__voice">
+          <span class="aq-hero__voice-label">Voice</span>
+          <span>{misuzu.cvEn}</span>
+          <span class="aq-hero__voice-jp" lang="ja">{misuzu.cvJp}</span>
+        </p>
+
+        <div class="aq-hero__links">
+          <a
+            class="aq-hero__link"
+            href={misuzu.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official profile
+            <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+          </a>
+          <a class="aq-hero__link aq-hero__link--descend" href="#labels">
+            Descend to the tanks
+            <ArrowDown size={14} strokeWidth={1.6} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <figure class="aq-hero__tank">
+        <div class="aq-hero__glass">
+          <img
+            src={misuzu.portrait}
+            srcset={`${misuzu.portraitSmall} 420w, ${misuzu.portrait} 690w`}
+            sizes="(max-width: 1020px) 86vw, 450px"
+            width="690"
+            height="947"
+            alt={`Official portrait of ${misuzu.nameEn}.`}
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="aq-hero__waterline" aria-hidden="true"></span>
+          <span class="aq-hero__glint" aria-hidden="true"></span>
+          <span class="aq-hero__bubbles" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </div>
+
+        <figcaption class="aq-hero__plate">
+          <span class="aq-hero__serial">No. 09</span>
+          <span class="aq-hero__plate-body">
+            <span class="aq-hero__plate-name">Hataya Misuzu</span>
+            <span class="aq-hero__plate-meta">Class 1-2 / Moon turtle</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <dl class="aq-hero__tide">
+      <div>
+        <dt>Class</dt>
+        <dd>1-2</dd>
+      </div>
+      <div>
+        <dt>Voice</dt>
+        <dd>{misuzu.cvEn} <span lang="ja">{misuzu.cvJp}</span></dd>
+      </div>
+      <div>
+        <dt>Signature</dt>
+        <dd>
+          <a href={signature ? `#tank-${signature.id}` : '#labels'}>
+            <span lang="ja">{misuzu.songJp}</span> {misuzu.songEn}
+          </a>
+        </dd>
+      </div>
+      <div>
+        <dt>Tanks</dt>
+        <dd>{videos.length} on view</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="aq-labels" id="labels" aria-labelledby="aq-labels-title">
+    <header class="aq-labels__head">
+      <p class="aq-labels__kicker">Tank labels / <span lang="ja">水槽札</span></p>
+      <h2 id="aq-labels-title">Eleven labels.</h2>
+      <p>
+        Every official music video featuring Misuzu Hataya, labelled by kind and year. Choose a
+        label to enter its tank below.
+      </p>
+    </header>
+
+    <div class="aq-labels__racks">
+      {
+        groups.map((group) => (
+          <section class="aq-rack" aria-labelledby={`aq-rack-${group.kind}`}>
+            <header class="aq-rack__head">
+              <h3 id={`aq-rack-${group.kind}`}>{group.label}</h3>
+              <p>
+                {String(group.items.length).padStart(2, '0')}{' '}
+                {group.items.length === 1 ? 'tank' : 'tanks'}
+                {group.span ? ` / ${group.span}` : ''}
+              </p>
+            </header>
+
+            <div class="aq-rack__grid">
+              {group.items.map((video) => (
+                <a class="aq-label" href={`#tank-${video.id}`}>
+                  <span class="aq-label__bar">
+                    <span>Tank {plateNos[video.id]}</span>
+                    <span>{video.year}</span>
+                  </span>
+                  <span class="aq-label__jp" lang="ja">
+                    {video.jp}
+                  </span>
+                  <span class="aq-label__en">{video.en}</span>
+                  <span class="aq-label__foot">
+                    <span class="aq-label__foot-text">
+                      {video.id === misuzu.videoId ? (
+                        <>
+                          <Turtle size={12} strokeWidth={1.5} aria-hidden="true" /> Moon turtle
+                        </>
+                      ) : (
+                        'Enter tank'
+                      )}
+                    </span>
+                    <ArrowRight size={13} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="aq-plates" aria-labelledby="aq-plates-title">
+    <header class="aq-plates__head">
+      <p class="aq-plates__kicker">The tanks / <span lang="ja">水槽</span></p>
+      <h2 id="aq-plates-title">Eleven tanks.</h2>
+      <p>One work per tank. Move from glass to glass and leave by the current.</p>
+    </header>
+
+    {
+      videos.map((video, index) => (
+        <MisuzuChapter
+          video={video}
+          index={index}
+          total={videos.length}
+          poster={posterFor(video)}
+        />
+      ))
+    }
+  </section>
+
+  <section class="aq-out" aria-labelledby="aq-out-title">
+    <span class="aq-out__moon" aria-hidden="true"></span>
+
+    <p class="aq-out__kicker">Return to the surface / <span lang="ja">水面へ</span></p>
+    <h2 id="aq-out-title">The surface.</h2>
+
+    <blockquote class="aq-out__quote">
+      <p class="aq-out__quote-jp" lang="ja">{misuzu.quoteJp}</p>
+      <p class="aq-out__quote-en">{misuzu.quoteEn}</p>
+    </blockquote>
+
+    <div class="aq-out__links">
+      <a class="aq-out__link" href="/kanae">
+        Next room: Kanae Hiwatari
+        <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
+      </a>
+      <a class="aq-out__link" href="/">
+        All students
+        <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+</main>
+
+<style>
+  :global(html),
+  :global(body) {
+    background-color: #04081d;
+  }
+
+  .aq {
+    --aq-abyss: #04081d;
+    --aq-deep: #060d2c;
+    --aq-moon: #e6f1ff;
+    --aq-cyan: #7fe3ff;
+    --aq-cyan-deep: #0b6a8c;
+    --aq-line: rgba(190, 220, 255, 0.22);
+    --aq-muted: rgba(207, 233, 255, 0.62);
+    --aq-serif: 'Bodoni 72', Didot, 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
+      serif;
+    position: relative;
+    background: var(--aq-abyss);
+    color: var(--aq-moon);
+    font-family: var(--aq-serif);
+    overflow-x: clip;
+  }
+
+  .aq a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .aq a:hover {
+    color: var(--aq-cyan);
+  }
+
+  .aq ::selection {
+    background: var(--aq-cyan);
+    color: #04081d;
+  }
+
+  /* Hero */
+
+  .aq-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: clamp(16px, 2.4vw, 30px) var(--margin) 0;
+    background:
+      radial-gradient(ellipse 56% 50% at 74% 6%, rgba(70, 120, 235, 0.28), transparent 64%),
+      radial-gradient(ellipse 46% 42% at 10% 92%, rgba(20, 110, 150, 0.22), transparent 68%),
+      linear-gradient(180deg, #070f36 0%, #050b28 58%, #04081d 100%);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .aq-hero__surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    height: 96px;
+    border-top: 1px solid rgba(207, 233, 255, 0.26);
+    background: linear-gradient(180deg, rgba(127, 227, 255, 0.1), transparent);
+    pointer-events: none;
+  }
+
+  .aq-hero__surface::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(207, 233, 255, 0.5);
+    box-shadow: 0 0 26px rgba(127, 227, 255, 0.4);
+  }
+
+  .aq-hero__moon {
+    position: absolute;
+    top: 4%;
+    right: 4%;
+    z-index: 0;
+    width: min(48vw, 580px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 42% 38%,
+      rgba(234, 244, 255, 0.3),
+      rgba(127, 227, 255, 0.1) 44%,
+      transparent 72%
+    );
+    filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .aq-hero__moon::after {
+    content: '';
+    position: absolute;
+    inset: 13%;
+    border: 1px solid rgba(207, 233, 255, 0.16);
+    border-radius: 50%;
+  }
+
+  .aq-hero__motes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--aq-cyan);
+    opacity: 0.45;
+    animation: aq-motes 26s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .aq-hero__mast {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--aq-line);
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--aq-muted);
+  }
+
+  .aq-hero__mast > span:last-child {
+    color: var(--aq-cyan);
+  }
+
+  .aq-hero__stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: clamp(30px, 4.6vw, 88px);
+    align-items: center;
+    padding: clamp(30px, 4.6vw, 64px) 0 clamp(26px, 3.6vw, 48px);
+  }
+
+  .aq-hero__copy {
+    position: relative;
+    z-index: 3;
+  }
+
+  .aq-hero__kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-hero__kicker::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .aq-hero__name {
+    margin: clamp(12px, 1.8vw, 22px) 0 0;
+    font-family: var(--aq-serif);
+    font-size: clamp(4.2rem, 9.8vw, 10.4rem);
+    font-weight: 400;
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    color: var(--aq-moon);
+  }
+
+  .aq-hero__given {
+    display: block;
+  }
+
+  .aq-hero__family {
+    display: block;
+    margin-left: 0.08em;
+    font-style: italic;
+    color: rgba(207, 233, 255, 0.52);
+  }
+
+  .aq-hero__jp {
+    margin: clamp(16px, 2vw, 24px) 0 0;
+    font-family: var(--font-jp);
+    font-size: clamp(0.86rem, 1vw, 1.02rem);
+    letter-spacing: 0.34em;
+    color: rgba(207, 233, 255, 0.72);
+  }
+
+  .aq-hero__note {
+    position: relative;
+    max-width: 44ch;
+    margin: clamp(22px, 3vw, 34px) 0 0;
+    padding: clamp(14px, 1.6vw, 20px) clamp(16px, 1.8vw, 22px);
+    border: 1px solid rgba(190, 220, 255, 0.22);
+    background: linear-gradient(152deg, rgba(190, 220, 255, 0.08), rgba(6, 13, 40, 0.42));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .aq-hero__note::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 56px;
+    height: 1px;
+    background: var(--aq-cyan);
+    box-shadow: 0 0 12px var(--aq-cyan);
+  }
+
+  .aq-hero__note-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-hero__note blockquote {
+    margin: 10px 0 0;
+  }
+
+  .aq-hero__quote-jp {
+    font-family: var(--font-jp);
+    font-size: clamp(0.98rem, 1.2vw, 1.14rem);
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+    color: var(--aq-moon);
+  }
+
+  .aq-hero__quote-en {
+    margin-top: 7px;
+    font-family: var(--aq-serif);
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: rgba(207, 233, 255, 0.68);
+  }
+
+  .aq-hero__voice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin: 16px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--aq-muted);
+  }
+
+  .aq-hero__voice-label {
+    color: var(--aq-cyan);
+  }
+
+  .aq-hero__voice-jp {
+    font-family: var(--font-jp);
+    letter-spacing: 0.12em;
+    text-transform: none;
+  }
+
+  .aq-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: clamp(20px, 2.6vw, 30px);
+  }
+
+  .aq-hero__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    border-bottom: 1px solid rgba(190, 220, 255, 0.4);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aq-moon);
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .aq-hero__link:hover,
+  .aq-hero__link:focus-visible {
+    border-color: var(--aq-cyan);
+    color: var(--aq-cyan);
+  }
+
+  .aq-hero__link--descend {
+    border-color: rgba(127, 227, 255, 0.6);
+    color: var(--aq-cyan);
+  }
+
+  /* Portrait tank */
+
+  .aq-hero__tank {
+    position: relative;
+    z-index: 2;
+    justify-self: end;
+    width: min(100%, 450px);
+    margin: 0;
+  }
+
+  .aq-hero__glass {
+    position: relative;
+    padding: clamp(8px, 1vw, 12px);
+    border: 1px solid rgba(190, 220, 255, 0.38);
+    background: linear-gradient(
+      152deg,
+      rgba(190, 220, 255, 0.18),
+      rgba(8, 18, 52, 0.55) 48%,
+      rgba(127, 227, 255, 0.08)
+    );
+    box-shadow:
+      0 50px 140px -70px rgba(70, 150, 255, 0.85),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .aq-hero__glass img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: min(62svh, 620px);
+    object-fit: cover;
+    object-position: 50% 8%;
+    filter: saturate(0.96) contrast(1.03);
+  }
+
+  .aq-hero__waterline {
+    position: absolute;
+    top: clamp(8px, 1vw, 12px);
+    left: clamp(8px, 1vw, 12px);
+    right: clamp(8px, 1vw, 12px);
+    z-index: 2;
+    height: 16px;
+    border-top: 1px solid rgba(207, 233, 255, 0.5);
+    background: linear-gradient(180deg, rgba(207, 233, 255, 0.08), transparent);
+    box-shadow:
+      0 1px 0 rgba(127, 227, 255, 0.18),
+      0 10px 22px -10px rgba(127, 227, 255, 0.3);
+    pointer-events: none;
+  }
+
+  .aq-hero__glint {
+    position: absolute;
+    inset: clamp(8px, 1vw, 12px);
+    z-index: 3;
+    background: linear-gradient(
+      114deg,
+      rgba(234, 244, 255, 0.18) 0%,
+      transparent 15%,
+      transparent 74%,
+      rgba(127, 227, 255, 0.1) 100%
+    );
+    pointer-events: none;
+  }
+
+  .aq-hero__bubbles {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .aq-hero__bubbles i {
+    position: absolute;
+    bottom: 14%;
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgba(207, 233, 255, 0.55);
+    border-radius: 50%;
+    opacity: 0;
+    animation: aq-bubble 12s linear infinite;
+  }
+
+  .aq-hero__bubbles i:nth-child(1) {
+    left: 12%;
+    animation-delay: 1s;
+  }
+
+  .aq-hero__bubbles i:nth-child(2) {
+    left: 16%;
+    bottom: 26%;
+    width: 4px;
+    height: 4px;
+    animation-delay: 5s;
+    animation-duration: 14s;
+  }
+
+  .aq-hero__bubbles i:nth-child(3) {
+    right: 14%;
+    bottom: 20%;
+    width: 5px;
+    height: 5px;
+    animation-delay: 9s;
+    animation-duration: 16s;
+  }
+
+  .aq-hero__plate {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 14px;
+    margin-top: 12px;
+    padding: 11px 14px;
+    border: 1px solid rgba(190, 220, 255, 0.3);
+    background: linear-gradient(158deg, rgba(238, 247, 255, 0.95), rgba(199, 219, 238, 0.88));
+    color: #071127;
+    box-shadow: 0 24px 50px -34px rgba(4, 12, 40, 0.9);
+  }
+
+  .aq-hero__serial {
+    display: flex;
+    align-items: center;
+    padding-right: 14px;
+    border-right: 1px solid rgba(7, 17, 39, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #0b6a8c;
+  }
+
+  .aq-hero__plate-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .aq-hero__plate-name {
+    font-family: var(--aq-serif);
+    font-size: 1.08rem;
+    line-height: 1.2;
+    color: #071127;
+  }
+
+  .aq-hero__plate-meta {
+    font-family: var(--font-mono);
+    font-size: 0.44rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #3a5268;
+  }
+
+  .aq-hero__tide {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px clamp(16px, 2.6vw, 36px);
+    margin: 0;
+    padding: 16px 0 clamp(16px, 2vw, 24px);
+    border-top: 1px solid var(--aq-line);
+  }
+
+  .aq-hero__tide div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .aq-hero__tide dt {
+    font-family: var(--font-mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(207, 233, 255, 0.44);
+  }
+
+  .aq-hero__tide dd {
+    margin: 0;
+    font-family: var(--aq-serif);
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: var(--aq-moon);
+  }
+
+  .aq-hero__tide dd [lang='ja'] {
+    font-family: var(--font-jp);
+    font-size: 0.84em;
+    letter-spacing: 0.04em;
+    color: rgba(207, 233, 255, 0.68);
+  }
+
+  .aq-hero__tide dd a {
+    border-bottom: 1px solid rgba(127, 227, 255, 0.34);
+  }
+
+  .aq-hero__tide dd a:hover {
+    border-color: var(--aq-cyan);
+  }
+
+  /* Tank labels */
+
+  .aq-labels {
+    position: relative;
+    padding: clamp(56px, 7.4vw, 116px) var(--margin);
+    background:
+      radial-gradient(ellipse 70% 46% at 50% 0%, rgba(34, 68, 160, 0.38), transparent 66%),
+      linear-gradient(180deg, #050b28 0%, #04081d 100%);
+    border-top: 1px solid rgba(190, 220, 255, 0.14);
+    overflow: clip;
+  }
+
+  .aq-labels::before {
+    content: '';
+    position: absolute;
+    inset: -20% -10% 40% -10%;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 20% 8% at 24% 40%, rgba(127, 227, 255, 0.08), transparent 70%),
+      radial-gradient(ellipse 16% 7% at 72% 24%, rgba(140, 210, 255, 0.07), transparent 70%),
+      radial-gradient(ellipse 24% 9% at 52% 60%, rgba(120, 200, 255, 0.06), transparent 70%);
+    filter: blur(12px);
+  }
+
+  .aq-labels__head {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.6fr);
+    gap: 18px clamp(24px, 4vw, 64px);
+    align-items: end;
+    padding-bottom: clamp(22px, 3vw, 38px);
+    border-bottom: 1px solid rgba(190, 220, 255, 0.2);
+  }
+
+  .aq-labels__kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-labels__head h2 {
+    margin: 0;
+    font-family: var(--aq-serif);
+    font-size: clamp(2.9rem, 5.8vw, 6.3rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--aq-moon);
+  }
+
+  .aq-labels__head > p:last-child {
+    justify-self: end;
+    max-width: 34ch;
+    margin: 0;
+    font-family: var(--aq-serif);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: rgba(207, 233, 255, 0.62);
+  }
+
+  .aq-labels__racks {
+    position: relative;
+    z-index: 2;
+  }
+
+  .aq-rack {
+    padding-top: clamp(24px, 3vw, 40px);
+  }
+
+  .aq-rack + .aq-rack {
+    margin-top: clamp(26px, 3.4vw, 46px);
+    border-top: 1px solid rgba(190, 220, 255, 0.12);
+  }
+
+  .aq-rack__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    margin-bottom: 14px;
+  }
+
+  .aq-rack__head h3 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-rack__head p {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(207, 233, 255, 0.42);
+  }
+
+  .aq-rack__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: clamp(10px, 1.4vw, 18px);
+  }
+
+  .aq-label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 164px;
+    padding: clamp(14px, 1.6vw, 20px);
+    border: 1px solid rgba(11, 50, 80, 0.18);
+    background: linear-gradient(158deg, #eef7ff 0%, #d9e9f6 58%, #c6d9ec 100%);
+    color: #071127;
+    text-decoration: none;
+    box-shadow: 0 18px 40px -34px rgba(4, 12, 40, 0.9);
+    transition:
+      translate 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .aq-label::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: #0b6a8c;
+    opacity: 0.75;
+  }
+
+  .aq-label::after {
+    content: '';
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 11px;
+    height: 11px;
+    border-top: 1px solid rgba(11, 106, 140, 0.55);
+    border-right: 1px solid rgba(11, 106, 140, 0.55);
+  }
+
+  .aq-label:hover,
+  .aq-label:focus-visible {
+    translate: 0 -4px;
+    border-color: rgba(127, 227, 255, 0.7);
+    box-shadow:
+      0 26px 54px -30px rgba(80, 170, 255, 0.55),
+      0 0 0 1px rgba(127, 227, 255, 0.25);
+    color: #071127;
+  }
+
+  .aq-labels a:hover {
+    color: #071127;
+  }
+
+  .aq-label__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #31506a;
+  }
+
+  .aq-label__jp {
+    margin-top: 4px;
+    font-family: var(--font-jp);
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: #29405a;
+  }
+
+  .aq-label__en {
+    font-family: var(--aq-serif);
+    font-size: clamp(1.18rem, 1.5vw, 1.45rem);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: #071127;
+  }
+
+  .aq-label__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(7, 17, 39, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #0b6a8c;
+  }
+
+  .aq-label__foot-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  /* Tanks */
+
+  .aq-plates {
+    background: #04081d;
+  }
+
+  .aq-plates__head {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(230px, 0.68fr);
+    gap: 18px clamp(24px, 4vw, 64px);
+    align-items: end;
+    padding: clamp(48px, 6.4vw, 98px) var(--margin) clamp(28px, 4vw, 50px);
+    border-bottom: 1px solid rgba(190, 220, 255, 0.14);
+  }
+
+  .aq-plates__kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-plates__head h2 {
+    margin: 0;
+    font-family: var(--aq-serif);
+    font-size: clamp(2.9rem, 6vw, 6.8rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--aq-moon);
+  }
+
+  .aq-plates__head > p:last-child {
+    justify-self: end;
+    max-width: 32ch;
+    margin: 0;
+    font-family: var(--aq-serif);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: rgba(207, 233, 255, 0.6);
+  }
+
+  /* Outro */
+
+  .aq-out {
+    position: relative;
+    padding: clamp(64px, 9vw, 146px) var(--margin) clamp(56px, 7vw, 108px);
+    background:
+      radial-gradient(ellipse 52% 58% at 78% 22%, rgba(70, 120, 235, 0.2), transparent 66%),
+      radial-gradient(ellipse 44% 46% at 8% 88%, rgba(20, 110, 150, 0.18), transparent 68%),
+      #060d2c;
+    border-top: 1px solid var(--aq-line);
+    overflow: clip;
+  }
+
+  .aq-out__moon {
+    position: absolute;
+    top: 12%;
+    right: 8%;
+    z-index: 0;
+    width: min(360px, 46vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 40% 36%,
+      rgba(234, 244, 255, 0.24),
+      rgba(127, 227, 255, 0.08) 46%,
+      transparent 72%
+    );
+    border: 1px solid rgba(207, 233, 255, 0.12);
+    pointer-events: none;
+  }
+
+  .aq-out__kicker {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-out h2 {
+    position: relative;
+    z-index: 2;
+    margin: clamp(12px, 1.6vw, 20px) 0 0;
+    font-family: var(--aq-serif);
+    font-size: clamp(3.2rem, 8vw, 8.6rem);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    color: var(--aq-moon);
+  }
+
+  .aq-out__quote {
+    position: relative;
+    z-index: 2;
+    max-width: 44ch;
+    margin: clamp(30px, 4vw, 48px) 0 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--aq-cyan);
+  }
+
+  .aq-out__quote-jp {
+    font-family: var(--font-jp);
+    font-size: clamp(1.14rem, 1.7vw, 1.56rem);
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+    color: var(--aq-moon);
+  }
+
+  .aq-out__quote-en {
+    margin-top: 7px;
+    font-family: var(--aq-serif);
+    font-size: clamp(1rem, 1.2vw, 1.14rem);
+    font-style: italic;
+    line-height: 1.5;
+    color: rgba(207, 233, 255, 0.68);
+  }
+
+  .aq-out__links {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 34px;
+    margin-top: clamp(28px, 3.8vw, 44px);
+  }
+
+  .aq-out__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    border-bottom: 1px solid rgba(127, 227, 255, 0.4);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aq-moon);
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .aq-out__link:hover,
+  .aq-out__link:focus-visible {
+    border-color: var(--aq-cyan);
+    color: var(--aq-cyan);
+  }
+
+  @keyframes aq-motes {
+    from {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.32;
+    }
+    to {
+      transform: translate3d(0, -18px, 0);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes aq-bubble {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.8);
+    }
+    12% {
+      opacity: 0.75;
+    }
+    78% {
+      opacity: 0.35;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-220px) scale(1.15);
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .aq-hero {
+      min-height: 0;
+    }
+
+    .aq-hero__stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(30px, 5vw, 44px);
+      padding-top: clamp(26px, 5vw, 40px);
+    }
+
+    .aq-hero__tank {
+      justify-self: start;
+      width: min(100%, 420px);
+    }
+
+    .aq-hero__glass img {
+      height: min(56svh, 520px);
+    }
+
+    .aq-hero__moon {
+      top: 30%;
+      right: -10%;
+      width: 70vw;
+    }
+
+    .aq-labels__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aq-labels__head > p:last-child {
+      justify-self: start;
+    }
+
+    .aq-plates__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aq-plates__head > p:last-child {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .aq-hero__tide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aq-hero__name {
+      font-size: clamp(3.7rem, 16vw, 5.6rem);
+    }
+
+    .aq-hero__tank {
+      width: min(100%, 360px);
+    }
+
+    .aq-rack__grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .aq-hero {
+      padding-top: 14px;
+    }
+
+    .aq-hero__mast {
+      font-size: 0.47rem;
+      letter-spacing: 0.14em;
+    }
+
+    .aq-hero__mast > span:nth-child(2) {
+      display: none;
+    }
+
+    .aq-hero__jp {
+      letter-spacing: 0.26em;
+    }
+
+    .aq-hero__links {
+      gap: 6px 22px;
+    }
+
+    .aq-hero__link {
+      font-size: 0.51rem;
+    }
+
+    .aq-hero__plate-name {
+      font-size: 1rem;
+    }
+
+    .aq-hero__tide dd {
+      font-size: 0.92rem;
+    }
+
+    .aq-labels {
+      padding-top: 50px;
+      padding-bottom: 54px;
+    }
+
+    .aq-labels__head h2 {
+      font-size: clamp(2.6rem, 12.5vw, 3.9rem);
+    }
+
+    .aq-labels__head > p:last-child {
+      font-size: 0.96rem;
+    }
+
+    .aq-rack__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aq-label {
+      min-height: 150px;
+    }
+
+    .aq-plates__head h2 {
+      font-size: clamp(2.7rem, 13vw, 4rem);
+    }
+
+    .aq-plates__head > p:last-child {
+      font-size: 0.96rem;
+    }
+
+    .aq-out h2 {
+      font-size: clamp(2.9rem, 14vw, 4.8rem);
+    }
+
+    .aq-out__moon {
+      top: 6%;
+      right: -22%;
+      width: 76vw;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aq-hero__motes,
+    .aq-hero__bubbles i {
+      animation: none;
+    }
+
+    .aq-hero__bubbles i {
+      opacity: 0;
+    }
+
+    .aq-label,
+    .aq-hero__link,
+    .aq-out__link {
+      transition: none;
+    }
+
+    .aq-label:hover {
+      translate: none;
+    }
+  }
+</style>

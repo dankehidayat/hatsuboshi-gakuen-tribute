@@ -1,0 +1,1198 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, thumbFor, videosFor, type MusicVideo } from '../../data/musicVideos';
+import { themeFor } from '../../data/mvThemes';
+import { framesFor } from '../../data/mvFrames';
+import SumikaChapter from './SumikaChapter.astro';
+
+const sumika = bySlug.sumika;
+const videos = videosFor('sumika');
+
+/* The rack is a running order, not the catalogue order: signature first,
+   then solos, shared songs, the full cast, and the official remixes. */
+const runningOrder = [
+  'Z-LWjF5J6Mw',
+  'O0Ylv6GNWMQ',
+  'IwWo55RUPCc',
+  'YzBr_c61TsU',
+  'QulHtowM_6o',
+  'CcA49B2t7j4',
+  'dp-x87l413o',
+  'O9oCfxSJXTY',
+  'TZ7LwdN--FI',
+  'l1T_2zCHTk0',
+  'AUqf24HCNk0',
+  'OgifeukdXnU',
+] as const;
+
+const tape = runningOrder
+  .map((id) => videos.find((video) => video.id === id))
+  .filter((video): video is MusicVideo => Boolean(video));
+
+const missing = runningOrder.filter((id) => !videos.some((video) => video.id === id));
+if (missing.length > 0) {
+  throw new Error(`Sumika tape is missing videos: ${missing.join(', ')}`);
+}
+if (tape.length !== videos.length) {
+  throw new Error('Sumika tape does not cover every video in the catalogue.');
+}
+
+const posterFor = (video: MusicVideo) => {
+  if (video.id === sumika.videoId) return sumika.stills[0].src;
+  const extra = sumika.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+
+const hasJapanese = (value: string) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(value);
+const sideFor = (index: number) => (index < 6 ? 'Side A' : 'Side B');
+const noFor = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<main id="main" class="sumika-page">
+  <header class="sumika-hero" aria-labelledby="sumika-title">
+    <div class="sumika-hero__inner">
+      <div class="sumika-hero__head">
+        <span>Summer tape / 05</span>
+        <span>Hatsuboshi Gakuen / Class 1-1</span>
+        <span>Side A / Side B</span>
+      </div>
+
+      <div class="sumika-hero__display">
+        <p class="sumika-hero__kicker">Poolside / cassette / sun</p>
+        <h1 class="sumika-hero__title" id="sumika-title">
+          <span class="sumika-hero__name">Sumika</span>
+          <span class="sumika-hero__name sumika-hero__name--outline">Shiun</span>
+        </h1>
+        <span class="sumika-hero__hand" aria-hidden="true">one summer, kept on tape</span>
+      </div>
+
+      <div class="sumika-hero__body">
+        <div class="sumika-hero__copy">
+          <p class="sumika-hero__jp" lang="ja">紫雲 清夏</p>
+          <p class="sumika-hero__cv">CV / Miya Minato <span lang="ja">湊みや</span></p>
+
+          <blockquote class="sumika-hero__quote">
+            <p lang="ja">「あたしが本気で踊るとこ、見せたげる♪」</p>
+            <p>I will show you what I look like when I dance for real.</p>
+          </blockquote>
+
+          <div class="sumika-hero__links">
+            <a
+              class="sumika-hero__link sumika-hero__link--solid"
+              href={sumika.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Official profile
+              <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <a class="sumika-hero__link" href="#tape-rack">
+              Open the tape rack
+              <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <figure class="sumika-tape-frame">
+          <div class="sumika-tape-frame__mat">
+            <div class="sumika-tape-frame__shell">
+              <div class="sumika-tape-frame__window">
+                <img
+                  src={sumika.portrait}
+                  srcset={`${sumika.portraitSmall} 420w, ${sumika.portrait} 690w`}
+                  sizes="(max-width: 980px) 82vw, 34vw"
+                  width="690"
+                  height="947"
+                  alt={`Official portrait of ${sumika.nameEn}.`}
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <span class="sumika-tape-frame__gloss" aria-hidden="true" />
+                <span class="sumika-tape-frame__sun" aria-hidden="true" />
+              </div>
+
+              <div class="sumika-tape-frame__controls" aria-hidden="true">
+                <span class="sumika-tape-frame__reel" />
+                <span class="sumika-tape-frame__label">Summer tape / 05</span>
+                <span class="sumika-tape-frame__reel" />
+              </div>
+            </div>
+          </div>
+
+          <figcaption>
+            <span>Official portrait</span>
+            <span>Class 1-1 / Hokkaido</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="sumika-hero__deck" aria-hidden="true">
+        <span>Side A / 01 to 06</span>
+        <span class="sumika-hero__deck-reels"><span /><span /></span>
+        <span>Side B / 07 to 12</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="sumika-rack-section" id="tape-rack" aria-labelledby="sumika-rack-title">
+    <div class="sumika-rack__inner">
+      <header class="sumika-rack__head">
+        <p class="sumika-kicker">Tape rack / twelve sleeves</p>
+        <h2 id="sumika-rack-title">Pick a sleeve.</h2>
+        <p class="sumika-rack__lede">
+          Every official music video with Sumika Shiun, filed side A to side B.
+          Each sleeve opens its own chapter below.
+        </p>
+        <span class="sumika-rack__hand" aria-hidden="true">twelve, all summer</span>
+      </header>
+
+      <ol class="sumika-rack" aria-label="Sumika Shiun tape rack">
+        {
+          tape.map((video, index) => {
+            const theme = themeFor(video.id);
+            return (
+              <li class="sumika-rack__slot">
+                <a
+                  class="sumika-rack__card"
+                  href={`#tape-${video.id}`}
+                  style={`--card-field:${theme.field};--card-ink:${theme.ink};--card-accent:${theme.accent};--card-accent-2:${theme.accent2};`}
+                >
+                  <span class="sumika-rack__top">
+                    <span>{sideFor(index)}</span>
+                    <span>{noFor(index)}</span>
+                  </span>
+
+                  <span class="sumika-rack__window">
+                    <img
+                      src={posterFor(video)}
+                      alt=""
+                      width="640"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="sumika-rack__gloss" aria-hidden="true" />
+                  </span>
+
+                  <span class="sumika-rack__label">
+                    <span class="sumika-rack__reels" aria-hidden="true">
+                      <span />
+                      <span />
+                    </span>
+                    <span class="sumika-rack__titles">
+                      <span
+                        class="sumika-rack__jp"
+                        lang={hasJapanese(video.jp) ? 'ja' : undefined}
+                      >
+                        {video.jp}
+                      </span>
+                      {video.jp !== video.en && (
+                        <span class="sumika-rack__en">{video.en}</span>
+                      )}
+                    </span>
+                    <span class="sumika-rack__meta">
+                      {kindLabel[video.kind]} / {video.year ?? 'Hatsuboshi Gakuen'}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </section>
+
+  <div class="sumika-running" id="running-order">
+    <header class="sumika-running__head">
+      <p class="sumika-kicker">Side A / Side B</p>
+      <h2>The running order.</h2>
+      <p>
+        One chapter per official video, from the signature song through the
+        shared videos, the full cast, and the official remixes.
+      </p>
+    </header>
+
+    {
+      tape.map((video, index) => (
+        <SumikaChapter
+          video={video}
+          index={index}
+          total={tape.length}
+          poster={posterFor(video)}
+          frames={framesFor(video.id)}
+        />
+      ))
+    }
+  </div>
+
+  <section class="sumika-outro" aria-labelledby="sumika-outro-title">
+    <span class="sumika-outro__ghost" aria-hidden="true">05</span>
+
+    <div class="sumika-outro__inner">
+      <p class="sumika-outro__exit">Exit / 出口</p>
+      <p class="sumika-kicker">End of side B</p>
+      <h2 id="sumika-outro-title">Keep the tape.</h2>
+
+      <blockquote class="sumika-outro__quote">
+        <p lang="ja">「あたしが本気で踊るとこ、見せたげる♪」</p>
+        <p>I will show you what I look like when I dance for real.</p>
+      </blockquote>
+
+      <div class="sumika-outro__links">
+        <a href="/china">
+          Next: China Kuramoto
+          <ArrowRight size={16} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+        <a href="/">
+          All students
+          <ArrowRight size={16} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+      </div>
+
+      <span class="sumika-outro__hand" aria-hidden="true">see you at the pool</span>
+    </div>
+  </section>
+</main>
+
+<style is:global>
+  body {
+    background: #07556e;
+  }
+</style>
+
+<style>
+  .sumika-page {
+    --pool: #2ea8e6;
+    --pool-deep: #07556e;
+    --pool-ink: #103c4a;
+    --sun: #ffe45e;
+    --cream: #fff8e9;
+    --white: #fffdf6;
+    background: var(--cream);
+    color: var(--pool-ink);
+    overflow-x: clip;
+  }
+
+  .sumika-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #0b6f8e;
+  }
+
+  /* Hero */
+
+  .sumika-hero {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+    color: var(--pool-deep);
+    background:
+      radial-gradient(circle at 82% 7%, #fff6b9 0 6.2%, rgba(255, 246, 185, 0) 6.8%),
+      radial-gradient(circle at 82% 7%, rgba(255, 228, 94, 0.72), transparent 25%),
+      radial-gradient(circle at 10% 92%, rgba(255, 255, 255, 0.24) 0 3%, transparent 3.4%),
+      linear-gradient(180deg, #a9ecfa 0%, #5cc7ee 36%, #2ea8e6 72%, #1b8cc4 100%);
+  }
+
+  .sumika-hero::before {
+    content: '';
+    position: absolute;
+    left: -12%;
+    bottom: -42%;
+    z-index: 0;
+    width: 74vw;
+    height: 74vw;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+      circle,
+      transparent 0 26px,
+      rgba(255, 255, 255, 0.2) 26px 28px
+    );
+    opacity: 0.65;
+    pointer-events: none;
+  }
+
+  .sumika-hero::after {
+    content: '';
+    position: absolute;
+    inset: -24% -12% auto;
+    z-index: 0;
+    height: 130%;
+    background: repeating-conic-gradient(
+      from 196deg at 82% 8%,
+      rgba(255, 255, 255, 0.18) 0 2.6deg,
+      transparent 2.6deg 11deg
+    );
+    mask-image: linear-gradient(180deg, #000 0 48%, transparent 78%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .sumika-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(14px, 1.6vw, 22px) var(--margin) clamp(22px, 3vw, 38px);
+  }
+
+  .sumika-hero__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(7, 85, 110, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .sumika-hero__display {
+    position: relative;
+    padding: clamp(22px, 3.6vw, 48px) 0 clamp(12px, 2vw, 22px);
+  }
+
+  .sumika-hero__kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .sumika-hero__title {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(4.4rem, 18.5vw, 16rem);
+    font-weight: 800;
+    line-height: 0.78;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-shadow: 5px 7px 0 rgba(7, 85, 110, 0.24);
+  }
+
+  .sumika-hero__name {
+    display: block;
+  }
+
+  .sumika-hero__name--outline {
+    color: rgba(7, 85, 110, 0.12);
+    -webkit-text-stroke: clamp(1px, 0.16vw, 3px) var(--pool-deep);
+    text-shadow: none;
+  }
+
+  .sumika-hero__hand {
+    position: absolute;
+    top: clamp(20px, 4vw, 54px);
+    right: 1.5%;
+    max-width: 14ch;
+    font-family: 'Bradley Hand', 'Chalkboard SE', 'Segoe Print', 'Comic Sans MS', cursive;
+    font-size: clamp(1rem, 1.9vw, 1.55rem);
+    line-height: 1.15;
+    color: var(--pool-deep);
+    rotate: -4deg;
+  }
+
+  .sumika-hero__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+    padding-top: clamp(4px, 1.6vw, 16px);
+  }
+
+  .sumika-hero__copy {
+    min-width: 0;
+  }
+
+  .sumika-hero__jp {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+  }
+
+  .sumika-hero__cv {
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(7, 85, 110, 0.8);
+  }
+
+  .sumika-hero__quote {
+    position: relative;
+    max-width: 48ch;
+    margin: clamp(18px, 2.8vw, 32px) 0 0;
+    padding: clamp(14px, 2vw, 22px);
+    background: rgba(255, 253, 246, 0.95);
+    border: 1px solid rgba(7, 85, 110, 0.24);
+    box-shadow: 7px 8px 0 rgba(255, 228, 94, 0.85);
+    rotate: -0.7deg;
+  }
+
+  .sumika-hero__quote::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 8%;
+    width: 74px;
+    height: 20px;
+    background: rgba(255, 228, 94, 0.82);
+    border-left: 1px dashed rgba(7, 85, 110, 0.28);
+    border-right: 1px dashed rgba(7, 85, 110, 0.28);
+    rotate: -4deg;
+  }
+
+  .sumika-hero__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1rem, 1.45vw, 1.3rem);
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  .sumika-hero__quote p:last-child {
+    margin: 10px 0 0;
+    font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+    line-height: 1.6;
+    color: #1c4b59;
+  }
+
+  .sumika-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 18px;
+    margin-top: clamp(20px, 2.8vw, 30px);
+  }
+
+  .sumika-hero__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--pool-deep);
+    background: transparent;
+    color: var(--pool-deep);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      translate 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .sumika-hero__link--solid {
+    background: var(--pool-deep);
+    color: var(--white);
+    box-shadow: 5px 5px 0 var(--sun);
+  }
+
+  .sumika-hero__link:hover,
+  .sumika-hero__link:focus-visible {
+    color: var(--white);
+    background: var(--pool-deep);
+    translate: 2px 2px;
+  }
+
+  .sumika-hero__link--solid:hover,
+  .sumika-hero__link--solid:focus-visible {
+    box-shadow: 2px 2px 0 var(--sun);
+  }
+
+  .sumika-tape-frame {
+    width: 100%;
+    max-width: 470px;
+    margin: 0;
+    justify-self: end;
+    rotate: 2deg;
+  }
+
+  .sumika-tape-frame__mat {
+    position: relative;
+    padding: clamp(10px, 1.2vw, 16px);
+    background: var(--white);
+    border: 1px solid rgba(7, 85, 110, 0.25);
+    box-shadow:
+      14px 16px 0 rgba(7, 85, 110, 0.22),
+      0 30px 60px rgba(7, 85, 110, 0.2);
+  }
+
+  .sumika-tape-frame__mat::before,
+  .sumika-tape-frame__mat::after {
+    content: '';
+    position: absolute;
+    z-index: 4;
+    width: 88px;
+    height: 22px;
+    background: rgba(255, 228, 94, 0.88);
+    border-left: 1px dashed rgba(7, 85, 110, 0.25);
+    border-right: 1px dashed rgba(7, 85, 110, 0.25);
+    pointer-events: none;
+  }
+
+  .sumika-tape-frame__mat::before {
+    top: -11px;
+    left: 7%;
+    rotate: -6deg;
+  }
+
+  .sumika-tape-frame__mat::after {
+    right: 6%;
+    bottom: 22%;
+    rotate: 5deg;
+    opacity: 0.72;
+  }
+
+  .sumika-tape-frame__shell {
+    padding: 10px 10px 0;
+    background: var(--pool-deep);
+    border-radius: 14px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -10px 22px rgba(0, 0, 0, 0.3);
+  }
+
+  .sumika-tape-frame__window {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #0c6d8a;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+  }
+
+  .sumika-tape-frame__window img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 14%;
+  }
+
+  .sumika-tape-frame__gloss {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.42) 0 13%,
+      rgba(255, 255, 255, 0.1) 13.5% 16%,
+      transparent 16.5% 56%,
+      rgba(255, 255, 255, 0.2) 56.5% 62%,
+      transparent 62.5%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .sumika-tape-frame__sun {
+    position: absolute;
+    top: 8%;
+    right: 8%;
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff6b9 0 30%, rgba(255, 228, 94, 0.55) 62%, transparent 70%);
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .sumika-tape-frame__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 4px 12px;
+    color: var(--white);
+  }
+
+  .sumika-tape-frame__reel {
+    width: clamp(30px, 3.2vw, 40px);
+    aspect-ratio: 1;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--pool-deep) 0 20%, var(--white) 21% 27%, transparent 28%),
+      repeating-conic-gradient(rgba(255, 255, 255, 0.8) 0 10deg, transparent 10deg 60deg);
+    opacity: 0.9;
+  }
+
+  .sumika-tape-frame__label {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .sumika-tape-frame figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(7, 85, 110, 0.78);
+  }
+
+  .sumika-hero__deck {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 18px;
+    margin-top: clamp(22px, 3vw, 40px);
+    padding-top: 10px;
+    border-top: 1px solid rgba(7, 85, 110, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .sumika-hero__deck-reels {
+    display: flex;
+    gap: 7px;
+  }
+
+  .sumika-hero__deck-reels span {
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: radial-gradient(circle, currentColor 0 18%, transparent 20%);
+  }
+
+  /* Tape rack index */
+
+  .sumika-rack-section {
+    position: relative;
+    padding-block: clamp(56px, 7vw, 108px);
+    background: var(--cream);
+    overflow: clip;
+  }
+
+  .sumika-rack-section::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 12px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--pool) 0 18px,
+      #fffdf6 18px 36px
+    );
+    border-bottom: 1px solid rgba(7, 85, 110, 0.24);
+  }
+
+  .sumika-rack__inner {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .sumika-rack__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: 6px clamp(24px, 4vw, 62px);
+    align-items: end;
+    padding-bottom: clamp(20px, 3vw, 34px);
+    border-bottom: 2px solid var(--pool-deep);
+  }
+
+  .sumika-rack__head .sumika-kicker {
+    grid-column: 1 / -1;
+  }
+
+  .sumika-rack__head h2 {
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(3rem, 7vw, 7.4rem);
+    font-weight: 800;
+    line-height: 0.84;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    color: var(--pool-deep);
+  }
+
+  .sumika-rack__lede {
+    max-width: 38ch;
+    font-size: clamp(0.94rem, 1.06vw, 1.02rem);
+    line-height: 1.7;
+    color: #1c4b59;
+  }
+
+  .sumika-rack__hand {
+    grid-column: 2;
+    justify-self: start;
+    font-family: 'Bradley Hand', 'Chalkboard SE', 'Segoe Print', 'Comic Sans MS', cursive;
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+    line-height: 1.15;
+    color: #0b6f8e;
+    rotate: -2deg;
+  }
+
+  .sumika-rack {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 24px);
+    list-style: none;
+    margin: clamp(28px, 4vw, 48px) 0 0;
+    padding: 0;
+  }
+
+  .sumika-rack__slot {
+    min-width: 0;
+  }
+
+  .sumika-rack__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 9px 9px 10px;
+    background: var(--card-field);
+    color: var(--card-ink);
+    border: 1px solid color-mix(in srgb, var(--card-ink) 34%, transparent);
+    border-radius: 10px;
+    box-shadow: 6px 7px 0 color-mix(in srgb, var(--card-accent-2) 55%, transparent);
+    text-decoration: none;
+    transition:
+      translate 0.22s ease,
+      box-shadow 0.22s ease,
+      rotate 0.22s ease;
+  }
+
+  .sumika-rack__slot:nth-child(3n + 1) .sumika-rack__card {
+    rotate: -1deg;
+  }
+
+  .sumika-rack__slot:nth-child(3n + 2) .sumika-rack__card {
+    rotate: 1.1deg;
+  }
+
+  .sumika-rack__card:hover,
+  .sumika-rack__card:focus-visible {
+    translate: 0 -5px;
+    rotate: 0deg;
+    box-shadow: 8px 12px 0 color-mix(in srgb, var(--card-accent-2) 55%, transparent);
+  }
+
+  .sumika-rack__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    opacity: 0.82;
+  }
+
+  .sumika-rack__window {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--card-ink) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-ink) 35%, transparent);
+  }
+
+  .sumika-rack__window img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sumika-rack__gloss {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      108deg,
+      rgba(255, 255, 255, 0.32) 0 12%,
+      transparent 12.5% 52%,
+      rgba(255, 255, 255, 0.18) 52.5% 58%,
+      transparent 58.5%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .sumika-rack__label {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 5px 9px;
+    align-items: center;
+    padding-top: 9px;
+  }
+
+  .sumika-rack__reels {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .sumika-rack__reels span {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.86;
+  }
+
+  .sumika-rack__reels span::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  .sumika-rack__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .sumika-rack__jp {
+    font-family: var(--font-jp);
+    font-size: clamp(0.82rem, 1vw, 0.98rem);
+    font-weight: 900;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .sumika-rack__en {
+    font-family: var(--font-latin);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    opacity: 0.86;
+  }
+
+  .sumika-rack__meta {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  /* Running order */
+
+  .sumika-running {
+    background: var(--cream);
+  }
+
+  .sumika-running__head {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(46px, 6vw, 88px) var(--margin) clamp(20px, 3vw, 34px);
+  }
+
+  .sumika-running__head h2 {
+    margin: 4px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(2.9rem, 6.4vw, 7rem);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    color: var(--pool-deep);
+  }
+
+  .sumika-running__head > p:last-child {
+    max-width: 44ch;
+    margin-top: clamp(14px, 2vw, 20px);
+    font-size: clamp(0.94rem, 1.06vw, 1.02rem);
+    line-height: 1.7;
+    color: #1c4b59;
+  }
+
+  /* Closing */
+
+  .sumika-outro {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(60px, 8vw, 120px);
+    background:
+      radial-gradient(circle at 82% 16%, rgba(255, 228, 94, 0.42), transparent 30%),
+      linear-gradient(180deg, #0b6f8e 0%, #07556e 100%);
+    color: var(--white);
+    overflow: clip;
+  }
+
+  .sumika-outro__ghost {
+    position: absolute;
+    right: -2%;
+    bottom: -10%;
+    z-index: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(10rem, 34vw, 30rem);
+    font-weight: 800;
+    line-height: 0.7;
+    letter-spacing: -0.08em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 253, 246, 0.18);
+    pointer-events: none;
+  }
+
+  .sumika-outro__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .sumika-outro__exit {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--sun);
+  }
+
+  .sumika-outro .sumika-kicker {
+    color: rgba(255, 253, 246, 0.7);
+  }
+
+  .sumika-outro h2 {
+    margin: 6px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(3rem, 8vw, 8.4rem);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .sumika-outro__quote {
+    max-width: 46ch;
+    margin: clamp(26px, 4vw, 48px) 0 0;
+    padding-left: 18px;
+    border-left: 3px solid var(--sun);
+  }
+
+  .sumika-outro__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  .sumika-outro__quote p:last-child {
+    margin: 8px 0 0;
+    font-size: clamp(0.96rem, 1.1vw, 1.04rem);
+    line-height: 1.6;
+    color: rgba(255, 253, 246, 0.78);
+  }
+
+  .sumika-outro__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+
+  .sumika-outro__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 253, 246, 0.45);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .sumika-outro__links a:hover,
+  .sumika-outro__links a:focus-visible {
+    background: var(--sun);
+    color: var(--pool-deep);
+  }
+
+  .sumika-outro__hand {
+    display: inline-block;
+    margin-top: clamp(28px, 4vw, 44px);
+    font-family: 'Bradley Hand', 'Chalkboard SE', 'Segoe Print', 'Comic Sans MS', cursive;
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    line-height: 1.15;
+    color: var(--sun);
+    rotate: -3deg;
+  }
+
+  @media (max-width: 1100px) {
+    .sumika-rack {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 980px) {
+    .sumika-hero__body {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .sumika-tape-frame {
+      order: -1;
+      justify-self: center;
+      max-width: min(100%, 420px);
+      rotate: 0deg;
+    }
+
+    .sumika-tape-frame__mat::before,
+    .sumika-tape-frame__mat::after {
+      display: none;
+    }
+
+    .sumika-hero__hand {
+      position: static;
+      display: block;
+      margin-top: 12px;
+      rotate: -1deg;
+    }
+
+    .sumika-hero__quote,
+    .sumika-rack__hand,
+    .sumika-outro__hand {
+      rotate: 0deg;
+    }
+
+    .sumika-rack__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sumika-rack__hand {
+      grid-column: 1;
+    }
+
+    .sumika-rack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sumika-hero__head span:nth-child(2) {
+      display: none;
+    }
+
+    .sumika-hero__title {
+      font-size: clamp(4rem, 19vw, 7.2rem);
+      text-shadow: 3px 4px 0 rgba(7, 85, 110, 0.24);
+    }
+
+    .sumika-hero__quote {
+      box-shadow: 5px 6px 0 rgba(255, 228, 94, 0.85);
+    }
+
+    .sumika-hero__link {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+
+    .sumika-rack {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sumika-rack__slot:nth-child(3n + 1) .sumika-rack__card,
+    .sumika-rack__slot:nth-child(3n + 2) .sumika-rack__card {
+      rotate: 0deg;
+    }
+
+    .sumika-rack__card {
+      padding: 10px;
+    }
+
+    .sumika-rack__jp {
+      font-size: 0.98rem;
+    }
+
+    .sumika-rack__en {
+      font-size: 0.84rem;
+    }
+
+    .sumika-rack__meta {
+      font-size: 0.5rem;
+    }
+
+    .sumika-outro__links a {
+      flex: 1 1 100%;
+      justify-content: space-between;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sumika-hero__quote,
+    .sumika-tape-frame,
+    .sumika-rack__hand,
+    .sumika-outro__hand,
+    .sumika-rack__slot:nth-child(3n + 1) .sumika-rack__card,
+    .sumika-rack__slot:nth-child(3n + 2) .sumika-rack__card {
+      rotate: 0deg;
+    }
+
+    .sumika-rack__card,
+    .sumika-hero__link,
+    .sumika-outro__links a {
+      transition: none;
+    }
+  }
+</style>

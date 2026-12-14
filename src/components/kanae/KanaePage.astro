@@ -1,0 +1,1040 @@
+---
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { bySlug, classes } from '../../data/cast';
+import { kindLabel, thumbFor, videosFor } from '../../data/musicVideos';
+import KanaeChapter from './KanaeChapter.astro';
+
+const kanae = bySlug.kanae;
+const klass = classes.find((entry) => entry.id === kanae.classId);
+const videos = videosFor('kanae');
+const signature = videos[0];
+const portrait = kanae.portrait;
+const portraitSmall = kanae.portraitSmall;
+const workCount = String(videos.length).padStart(2, '0');
+const workLabel = `${workCount} ${videos.length === 1 ? 'work' : 'works'}`;
+---
+
+<main id="main" class="kanae-page">
+  <header class="kanae-hero" aria-labelledby="kanae-title">
+    <span class="kanae-hero__ghost" aria-hidden="true">10</span>
+
+    <div class="kanae-hero__file">
+      <span>Letter file / <span lang="ja">書簡</span></span>
+      <span>Hatsuboshi Gakuen / <span lang="ja">初星学園</span></span>
+      <span>Class 1-2 / No. 10</span>
+    </div>
+
+    <div class="kanae-hero__stage">
+      <div class="kanae-hero__sheet">
+        <span class="kanae-hero__tab" aria-hidden="true">No. 10</span>
+        <span class="kanae-hero__ribbon" aria-hidden="true"></span>
+
+        <div class="kanae-hero__head">
+          <span>From the desk of</span>
+          <span lang="ja">{klass?.jp ?? '一年二組'}</span>
+        </div>
+
+        <h1 class="kanae-hero__name" id="kanae-title">
+          <span class="kanae-hero__given">Kanae</span>
+          <span class="kanae-hero__family">Hiwatari</span>
+        </h1>
+
+        <p class="kanae-hero__jp" lang="ja">{kanae.nameJp}</p>
+
+        <dl class="kanae-hero__meta">
+          <div>
+            <dt>CV</dt>
+            <dd>{kanae.cvEn} <span lang="ja">{kanae.cvJp}</span></dd>
+          </div>
+          <div>
+            <dt>Class</dt>
+            <dd>{kanae.classId} <span lang="ja">{klass?.jp ?? '一年二組'}</span></dd>
+          </div>
+          <div>
+            <dt>Signature</dt>
+            <dd>{kanae.songEn} <span lang="ja">{kanae.songJp}</span></dd>
+          </div>
+          <div>
+            <dt>In file</dt>
+            <dd>{workLabel}</dd>
+          </div>
+        </dl>
+
+        <blockquote class="kanae-hero__quote">
+          <p lang="ja">{kanae.quoteJp}</p>
+          <p>{kanae.quoteEn}</p>
+        </blockquote>
+
+        <div class="kanae-hero__links">
+          <a href={kanae.profileUrl} target="_blank" rel="noopener noreferrer">
+            Official profile
+            <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+          <a href="#register">
+            Register of works
+            <ArrowDownRight size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <figure class="kanae-hero__portrait">
+        <span class="kanae-hero__seal" aria-hidden="true">
+          <span lang="ja">香</span>
+        </span>
+        <img
+          src={portrait}
+          srcset={`${portraitSmall} 420w, ${portrait} 690w`}
+          sizes="(max-width: 900px) 88vw, 32vw"
+          width="690"
+          height="947"
+          alt={`Official portrait of ${kanae.nameEn}.`}
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>
+          <span>Official portrait</span>
+          <span>{kanae.year}</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="kanae-hero__foot" aria-hidden="true">
+      <span>Registered / {kanae.year}</span>
+      <span>One work, sealed</span>
+      <span lang="ja">{kanae.nameJp}</span>
+    </div>
+  </header>
+
+  <section class="kanae-register" id="register" aria-labelledby="kanae-register-title">
+    <header class="kanae-register__head">
+      <p class="kanae-kicker">Register of works / <span lang="ja">著作目録</span></p>
+      <h2 id="kanae-register-title">One entry, on file.</h2>
+      <p>Her first work in the register, and so far the only one.</p>
+    </header>
+
+    <div class="kanae-register__body">
+      <ol class="kanae-ledger">
+        <li>
+          <a
+            href={`#entry-${signature.id}`}
+            aria-label={`Open the entry for ${signature.en}`}
+          >
+            <span class="kanae-ledger__no">01</span>
+            <span class="kanae-ledger__main">
+              <span class="kanae-ledger__jp" lang="ja">{signature.jp}</span>
+              <span class="kanae-ledger__en">{signature.en}</span>
+            </span>
+            <span class="kanae-ledger__meta">
+              <span>{signature.year ?? kanae.year}</span>
+              <span>{kindLabel[signature.kind]}</span>
+            </span>
+            <span class="kanae-ledger__open">
+              <span class="kanae-ledger__open-text">Open the entry</span>
+              <ArrowDownRight size={16} strokeWidth={1.7} aria-hidden="true" />
+            </span>
+          </a>
+        </li>
+      </ol>
+
+      <figure class="kanae-register__card">
+        <img
+          src={thumbFor(signature.id)}
+          alt={`Official still from ${signature.en}.`}
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          <span>Official still / {signature.en}</span>
+          <span class="kanae-register__stamp">Filed / {signature.year ?? kanae.year}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <KanaeChapter video={signature} poster={kanae.stills[0].src} />
+
+  <section class="kanae-close" aria-labelledby="kanae-close-title">
+    <span class="kanae-close__ghost" aria-hidden="true" lang="ja">香</span>
+    <p class="kanae-kicker">Filed / {kanae.year}</p>
+    <h2 id="kanae-close-title">Filed under 1-2.</h2>
+
+    <div class="kanae-close__ps">
+      <span class="kanae-close__label">P.S.</span>
+      <p lang="ja">{kanae.quoteJp}</p>
+      <p>{kanae.quoteEn}</p>
+    </div>
+
+    <div class="kanae-close__links">
+      <a href="/">
+        All students
+        <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+      </a>
+      <a href="/#class-1-2">
+        Class 1-2
+        <ArrowRight size={15} strokeWidth={1.7} aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+</main>
+
+<style>
+  .kanae-page {
+    --k-green: #0d4a38;
+    --k-green-deep: #0a3327;
+    --k-green-ink: #072a1f;
+    --k-cream: #fbf4e4;
+    --k-paper: #f4ead4;
+    --k-gold: #d4a83a;
+    --k-gold-text: #7d5a12;
+    --k-ink: #1c2a23;
+    --k-rose: #ffd6e7;
+    --k-type: 'Courier Prime', 'Courier New', 'American Typewriter', ui-monospace, monospace;
+    --k-serif: var(--font-mincho);
+
+    position: relative;
+    background: var(--k-green-deep);
+    color: var(--k-cream);
+    overflow: clip;
+  }
+
+  .kanae-page a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kanae-kicker {
+    margin: 0;
+    font-family: var(--k-type);
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--k-gold-text);
+  }
+
+  /* ---------- hero ---------- */
+
+  .kanae-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: 0 var(--margin);
+    background:
+      radial-gradient(55% 46% at 82% 20%, rgba(212, 168, 58, 0.2), transparent 62%),
+      radial-gradient(46% 40% at 6% 88%, rgba(255, 214, 231, 0.07), transparent 62%),
+      repeating-linear-gradient(0deg, rgba(251, 244, 228, 0.045) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, rgba(251, 244, 228, 0.03) 0 1px, transparent 1px 118px),
+      var(--k-green-deep);
+    overflow: clip;
+  }
+
+  .kanae-hero__ghost {
+    position: absolute;
+    z-index: 0;
+    right: -3%;
+    bottom: 1%;
+    font-family: var(--k-serif);
+    font-size: clamp(14rem, 34vw, 36rem);
+    font-weight: 500;
+    line-height: 0.62;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212, 168, 58, 0.16);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .kanae-hero__file {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 14px 0 12px;
+    border-bottom: 1px solid rgba(212, 168, 58, 0.42);
+    font-family: var(--k-type);
+    font-size: 0.57rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.72);
+  }
+
+  .kanae-hero__file > span:first-child {
+    color: var(--k-gold);
+  }
+
+  .kanae-hero__stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.7fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 88px);
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(38px, 5.4vw, 84px) 0 clamp(36px, 4.6vw, 68px);
+  }
+
+  .kanae-hero__sheet {
+    position: relative;
+    z-index: 2;
+    padding: clamp(30px, 3.4vw, 54px) clamp(24px, 3.4vw, 56px) clamp(26px, 3vw, 44px);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 26%),
+      repeating-linear-gradient(180deg, transparent 0 33px, rgba(13, 74, 56, 0.07) 33px 34px),
+      var(--k-cream);
+    color: var(--k-ink);
+    border: 1px solid rgba(212, 168, 58, 0.5);
+    box-shadow:
+      0 34px 70px -34px rgba(0, 0, 0, 0.75),
+      inset 0 2px 0 rgba(251, 244, 228, 0.2);
+    transform: rotate(-0.5deg);
+    animation: kanae-settle 900ms var(--ease) both;
+  }
+
+  .kanae-hero__sheet::before {
+    content: '';
+    position: absolute;
+    top: clamp(18px, 2vw, 28px);
+    bottom: clamp(18px, 2vw, 28px);
+    left: clamp(14px, 1.7vw, 22px);
+    width: 1px;
+    background: rgba(212, 168, 58, 0.55);
+    pointer-events: none;
+  }
+
+  .kanae-hero__tab {
+    position: absolute;
+    top: -26px;
+    left: clamp(22px, 2.4vw, 38px);
+    padding: 6px 14px;
+    background: var(--k-gold);
+    color: var(--k-green-ink);
+    font-family: var(--k-type);
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .kanae-hero__ribbon {
+    position: absolute;
+    top: -18px;
+    right: clamp(30px, 4vw, 54px);
+    width: 10px;
+    height: clamp(40px, 5vw, 58px);
+    background: linear-gradient(180deg, #ffe3ee, #e6a6bb);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .kanae-hero__head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(13, 74, 56, 0.28);
+    font-family: var(--k-type);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.66);
+  }
+
+  .kanae-hero__head span:last-child {
+    color: var(--k-green);
+  }
+
+  .kanae-hero__name {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    margin: clamp(18px, 2.6vw, 30px) 0 0;
+    font-family: var(--k-serif);
+    font-weight: 500;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    color: var(--k-green);
+  }
+
+  .kanae-hero__given {
+    font-size: clamp(1.7rem, 2.4vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: rgba(13, 74, 56, 0.72);
+  }
+
+  .kanae-hero__family {
+    font-size: clamp(3.4rem, 7vw, 7rem);
+    line-height: 0.9;
+  }
+
+  .kanae-hero__family::after {
+    content: '.';
+    color: var(--k-gold);
+  }
+
+  .kanae-hero__jp {
+    margin: clamp(12px, 1.6vw, 18px) 0 0;
+    font-family: var(--font-jp);
+    font-size: clamp(0.82rem, 1vw, 0.96rem);
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    line-height: 1.6;
+    color: rgba(28, 42, 35, 0.62);
+  }
+
+  .kanae-hero__meta {
+    margin: clamp(18px, 2.4vw, 26px) 0 0;
+    border-top: 1px solid rgba(13, 74, 56, 0.28);
+  }
+
+  .kanae-hero__meta > div {
+    display: grid;
+    grid-template-columns: 5.8rem minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(13, 74, 56, 0.16);
+  }
+
+  .kanae-hero__meta dt {
+    font-family: var(--k-type);
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.58);
+  }
+
+  .kanae-hero__meta dd {
+    margin: 0;
+    font-family: var(--k-type);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--k-ink);
+  }
+
+  .kanae-hero__meta dd span[lang='ja'] {
+    margin-left: 6px;
+    color: rgba(28, 42, 35, 0.54);
+  }
+
+  .kanae-hero__quote {
+    margin: clamp(20px, 2.8vw, 30px) 0 0;
+    padding-left: clamp(14px, 1.6vw, 20px);
+    border-left: 2px solid var(--k-gold);
+  }
+
+  .kanae-hero__quote p:first-child {
+    font-family: var(--font-jp);
+    font-size: clamp(1rem, 1.3vw, 1.22rem);
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+    color: var(--k-green);
+  }
+
+  .kanae-hero__quote p:last-child {
+    margin-top: 6px;
+    font-family: var(--k-type);
+    font-size: 0.76rem;
+    line-height: 1.7;
+    color: rgba(28, 42, 35, 0.66);
+  }
+
+  .kanae-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    margin-top: clamp(20px, 2.6vw, 28px);
+  }
+
+  .kanae-hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-family: var(--k-type);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--k-green);
+    border-bottom: 1px solid rgba(212, 168, 58, 0.8);
+    transition:
+      color 0.2s linear,
+      border-color 0.2s linear;
+  }
+
+  .kanae-hero__links a:hover,
+  .kanae-hero__links a:focus-visible {
+    color: var(--k-green-ink);
+    border-bottom-color: var(--k-green);
+  }
+
+  .kanae-hero__portrait {
+    position: relative;
+    z-index: 3;
+    justify-self: end;
+    width: min(100%, 420px);
+    margin: 0;
+    padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.1vw, 14px) 0;
+    background: var(--k-cream);
+    border: 1px solid rgba(212, 168, 58, 0.7);
+    box-shadow: 0 36px 70px -30px rgba(0, 0, 0, 0.8);
+    transform: rotate(1.1deg);
+    animation: kanae-portrait 1100ms var(--ease) 120ms both;
+  }
+
+  .kanae-hero__portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 690 / 947;
+    object-fit: cover;
+    object-position: 50% 8%;
+    border: 1px solid rgba(13, 74, 56, 0.2);
+    filter: saturate(0.96) contrast(1.02);
+  }
+
+  .kanae-hero__portrait figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 2px 11px;
+    font-family: var(--k-type);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.6);
+  }
+
+  .kanae-hero__seal {
+    position: absolute;
+    z-index: 5;
+    right: clamp(-26px, -1.6vw, -18px);
+    bottom: clamp(-22px, -1.4vw, -16px);
+    display: grid;
+    place-items: center;
+    width: clamp(66px, 6vw, 84px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #f7e09a, #d4a83a 52%, #8e6716 100%);
+    color: var(--k-green-ink);
+    font-family: var(--k-serif);
+    font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+    line-height: 1;
+    text-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.35),
+      0 -1px 0 rgba(0, 0, 0, 0.18);
+    box-shadow:
+      inset 0 0 0 4px rgba(10, 51, 39, 0.18),
+      inset 0 0 0 6px rgba(247, 224, 154, 0.55),
+      0 10px 22px rgba(0, 0, 0, 0.4);
+    transform: rotate(-7deg);
+  }
+
+  .kanae-hero__foot {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 24px;
+    padding: 12px 0 15px;
+    border-top: 1px solid rgba(212, 168, 58, 0.4);
+    font-family: var(--k-type);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(251, 244, 228, 0.58);
+  }
+
+  /* ---------- register ---------- */
+
+  .kanae-register {
+    position: relative;
+    padding: clamp(58px, 7vw, 112px) var(--margin);
+    background: var(--k-cream);
+    color: var(--k-ink);
+    overflow: clip;
+  }
+
+  .kanae-register::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(13, 74, 56, 0.035) 0 1px,
+      transparent 1px 54px
+    );
+    pointer-events: none;
+  }
+
+  .kanae-register > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .kanae-register__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.5fr);
+    gap: 18px 32px;
+    align-items: end;
+    padding-bottom: clamp(20px, 2.6vw, 30px);
+    border-bottom: 2px solid var(--k-green);
+  }
+
+  .kanae-register__head .kanae-kicker {
+    grid-column: 1 / -1;
+  }
+
+  .kanae-register__head h2 {
+    margin: 0;
+    font-family: var(--k-serif);
+    font-size: clamp(2.8rem, 6vw, 6.4rem);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: var(--k-green);
+  }
+
+  .kanae-register__head > p:last-child {
+    max-width: 34ch;
+    font-family: var(--k-type);
+    font-size: 0.82rem;
+    line-height: 1.85;
+    color: rgba(28, 42, 35, 0.72);
+  }
+
+  .kanae-register__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(260px, 0.58fr);
+    gap: clamp(24px, 3.6vw, 54px);
+    align-items: start;
+    margin-top: clamp(26px, 3.6vw, 48px);
+  }
+
+  .kanae-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .kanae-ledger li {
+    margin: 0;
+  }
+
+  .kanae-ledger a {
+    display: grid;
+    grid-template-columns: 3.6rem minmax(0, 1fr) 10rem 11.5rem;
+    gap: 12px 18px;
+    align-items: center;
+    min-height: 96px;
+    padding: clamp(16px, 2vw, 24px) clamp(16px, 2.2vw, 26px);
+    background: var(--k-paper);
+    border: 1px solid rgba(13, 74, 56, 0.28);
+    box-shadow: 7px 7px 0 rgba(13, 74, 56, 0.14);
+    color: var(--k-ink);
+    transition:
+      translate 0.22s var(--ease),
+      box-shadow 0.22s var(--ease),
+      border-color 0.22s linear;
+  }
+
+  .kanae-ledger a:hover,
+  .kanae-ledger a:focus-visible {
+    translate: 4px 4px;
+    border-color: var(--k-green);
+    box-shadow: 3px 3px 0 rgba(13, 74, 56, 0.14);
+    color: var(--k-ink);
+  }
+
+  .kanae-ledger__no {
+    font-family: var(--k-serif);
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+    line-height: 1;
+    color: var(--k-green);
+  }
+
+  .kanae-ledger__main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .kanae-ledger__jp {
+    font-family: var(--font-jp);
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+  }
+
+  .kanae-ledger__en {
+    font-family: var(--k-serif);
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--k-green);
+  }
+
+  .kanae-ledger__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--k-type);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.62);
+  }
+
+  .kanae-ledger__open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 44px;
+    font-family: var(--k-type);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--k-green);
+    text-align: right;
+  }
+
+  .kanae-register__card {
+    margin: 0;
+    padding: 10px 10px 0;
+    background: var(--k-paper);
+    border: 1px solid rgba(13, 74, 56, 0.28);
+    box-shadow: 7px 7px 0 rgba(13, 74, 56, 0.12);
+    transform: rotate(1.2deg);
+  }
+
+  .kanae-register__card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid rgba(13, 74, 56, 0.16);
+  }
+
+  .kanae-register__card figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding: 9px 2px 11px;
+    font-family: var(--k-type);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(28, 42, 35, 0.62);
+  }
+
+  .kanae-register__stamp {
+    padding: 3px 8px;
+    border: 1px solid rgba(125, 90, 18, 0.7);
+    color: var(--k-gold-text);
+    letter-spacing: 0.14em;
+    transform: rotate(-1.5deg);
+  }
+
+  /* ---------- close ---------- */
+
+  .kanae-close {
+    position: relative;
+    padding: clamp(54px, 7vw, 104px) var(--margin);
+    background: var(--k-cream);
+    color: var(--k-ink);
+    border-top: 1px solid rgba(212, 168, 58, 0.55);
+    overflow: clip;
+  }
+
+  .kanae-close__ghost {
+    position: absolute;
+    right: -2%;
+    bottom: -12%;
+    font-family: var(--k-serif);
+    font-size: clamp(10rem, 26vw, 26rem);
+    line-height: 0.7;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(13, 74, 56, 0.1);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .kanae-close > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .kanae-close h2 {
+    margin: 10px 0 0;
+    font-family: var(--k-serif);
+    font-size: clamp(2.6rem, 6.4vw, 7rem);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--k-green);
+  }
+
+  .kanae-close__ps {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 14px;
+    max-width: 46ch;
+    margin-top: clamp(24px, 3.4vw, 40px);
+    padding-top: 16px;
+    border-top: 1px solid rgba(13, 74, 56, 0.28);
+  }
+
+  .kanae-close__label {
+    grid-row: 1 / span 2;
+    font-family: var(--k-type);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    line-height: 1.7;
+    color: var(--k-gold-text);
+  }
+
+  .kanae-close__ps p:first-of-type {
+    font-family: var(--font-jp);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.8;
+    color: var(--k-green);
+  }
+
+  .kanae-close__ps p:last-of-type {
+    font-family: var(--k-type);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: rgba(28, 42, 35, 0.7);
+  }
+
+  .kanae-close__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    margin-top: clamp(24px, 3.2vw, 36px);
+  }
+
+  .kanae-close__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-family: var(--k-type);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--k-green);
+    border-bottom: 1px solid rgba(212, 168, 58, 0.8);
+  }
+
+  .kanae-close__links a:hover,
+  .kanae-close__links a:focus-visible {
+    color: var(--k-green-ink);
+    border-bottom-color: var(--k-green);
+  }
+
+  @keyframes kanae-settle {
+    from {
+      opacity: 0;
+      transform: rotate(-0.5deg) translateY(18px);
+    }
+
+    to {
+      opacity: 1;
+      transform: rotate(-0.5deg) translateY(0);
+    }
+  }
+
+  @keyframes kanae-portrait {
+    from {
+      opacity: 0;
+      transform: rotate(1.1deg) translateY(22px);
+    }
+
+    to {
+      opacity: 1;
+      transform: rotate(1.1deg) translateY(0);
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .kanae-hero__stage {
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.72fr);
+      gap: 34px;
+    }
+
+    .kanae-hero__family {
+      font-size: clamp(3.2rem, 7.4vw, 5.4rem);
+    }
+
+    .kanae-register__head {
+      grid-template-columns: 1fr;
+    }
+
+    .kanae-register__body {
+      grid-template-columns: 1fr;
+    }
+
+    .kanae-register__card {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .kanae-hero {
+      min-height: auto;
+    }
+
+    .kanae-hero__stage {
+      grid-template-columns: 1fr;
+      gap: 38px;
+      padding-top: 46px;
+    }
+
+    .kanae-hero__sheet,
+    .kanae-hero__portrait {
+      transform: none;
+      animation: none;
+    }
+
+    .kanae-hero__portrait {
+      justify-self: start;
+      width: min(100%, 420px);
+      margin-top: 4px;
+    }
+
+    .kanae-hero__ghost {
+      right: -8%;
+      bottom: 0;
+      font-size: clamp(12rem, 44vw, 22rem);
+    }
+
+    .kanae-register__card {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .kanae-ledger a {
+      grid-template-columns: 2.8rem minmax(0, 1fr) 1.2rem;
+      row-gap: 4px;
+      align-items: start;
+    }
+
+    .kanae-ledger__no {
+      grid-row: 1 / span 2;
+    }
+
+    .kanae-ledger__main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .kanae-ledger__meta {
+      grid-column: 2;
+      grid-row: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .kanae-ledger__open {
+      grid-column: 3;
+      grid-row: 1;
+      justify-content: flex-end;
+    }
+
+    .kanae-ledger__open-text {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kanae-hero__file {
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .kanae-hero__file > span:nth-child(2) {
+      display: none;
+    }
+
+    .kanae-hero__sheet {
+      padding: 26px 20px 24px;
+    }
+
+    .kanae-hero__tab {
+      top: -22px;
+      left: 18px;
+      padding: 5px 10px;
+      font-size: 0.5rem;
+    }
+
+    .kanae-hero__family {
+      font-size: clamp(3rem, 14vw, 4rem);
+    }
+
+    .kanae-hero__given {
+      font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .kanae-hero__meta > div {
+      grid-template-columns: 4.9rem minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .kanae-hero__foot span:nth-child(2) {
+      display: none;
+    }
+
+    .kanae-hero__seal {
+      right: -6px;
+      bottom: -16px;
+    }
+
+    .kanae-register__head h2 {
+      font-size: clamp(2.5rem, 11vw, 3.4rem);
+    }
+
+    .kanae-ledger a {
+      padding: 16px;
+    }
+
+    .kanae-ledger__en {
+      font-size: 1.45rem;
+    }
+
+    .kanae-close h2 {
+      font-size: clamp(2.4rem, 11vw, 3.4rem);
+    }
+  }
+</style>

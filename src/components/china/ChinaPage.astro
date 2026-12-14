@@ -1,0 +1,1474 @@
+---
+import { ArrowDown, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { thumbFor, videosFor, type MusicVideo } from '../../data/musicVideos';
+import ChinaChapter from './ChinaChapter.astro';
+
+const china = bySlug.china;
+const videos = videosFor('china');
+
+const posterFor = (video: MusicVideo) => {
+  if (video.id === china.videoId) return china.stills[0].src;
+  const extra = china.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+
+const actMeta = [
+  { key: 'solo', roman: 'I', label: 'Solos', jp: '独唱' },
+  { key: 'shared', roman: 'II', label: 'Shared songs', jp: '共演' },
+  { key: 'ensemble', roman: 'III', label: 'Ensemble', jp: '総唱' },
+  { key: 'remix', roman: 'IV', label: 'Official remixes', jp: '編曲' },
+] as const;
+
+const indexed = videos.map((video, index) => ({ video, index, poster: posterFor(video) }));
+
+const acts = actMeta
+  .map((meta) => {
+    const items = indexed
+      .filter(({ video }) => video.kind === meta.key)
+      .map((row, position) => ({ ...row, position }));
+    return { ...meta, items };
+  })
+  .filter((act) => act.items.length > 0);
+
+const hasJapanese = (value: string) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(value);
+
+const flower = `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g fill="currentColor"><ellipse cx="60" cy="33" rx="13" ry="27"/><ellipse cx="60" cy="33" rx="13" ry="27" transform="rotate(72 60 60)"/><ellipse cx="60" cy="33" rx="13" ry="27" transform="rotate(144 60 60)"/><ellipse cx="60" cy="33" rx="13" ry="27" transform="rotate(216 60 60)"/><ellipse cx="60" cy="33" rx="13" ry="27" transform="rotate(288 60 60)"/></g><g fill="currentColor" opacity="0.45" transform="rotate(36 60 60)"><ellipse cx="60" cy="44" rx="8" ry="16"/><ellipse cx="60" cy="44" rx="8" ry="16" transform="rotate(72 60 60)"/><ellipse cx="60" cy="44" rx="8" ry="16" transform="rotate(144 60 60)"/><ellipse cx="60" cy="44" rx="8" ry="16" transform="rotate(216 60 60)"/><ellipse cx="60" cy="44" rx="8" ry="16" transform="rotate(288 60 60)"/></g><circle cx="60" cy="60" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="4" fill="currentColor"/></svg>`;
+
+const spark = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M12 1c.6 6.3 4.7 10.4 11 11-6.3.6-10.4 4.7-11 11-.6-6.3-4.7-10.4-11-11 6.3-.6 10.4-4.7 11-11Z" fill="currentColor"/></svg>`;
+---
+
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;600;700;800&display=swap"
+/>
+
+<main id="main" class="cn-page">
+  <header class="cn-hero" aria-labelledby="cn-title">
+    <span class="cn-hero__edge cn-hero__edge--l" aria-hidden="true"></span>
+    <span class="cn-hero__edge cn-hero__edge--r" aria-hidden="true"></span>
+    <div class="cn-hero__stars" aria-hidden="true"></div>
+    <div class="cn-hero__hills" aria-hidden="true"></div>
+
+    <div class="cn-hero__rail">
+      <span>China Kuramoto / A storybook</span>
+      <span>Hatsuboshi Gakuen / Class 1-2</span>
+      <span>No. 06</span>
+    </div>
+
+    <div class="cn-hero__stage">
+      <div class="cn-hero__copy">
+        <p class="cn-kicker">
+          Green and gold / <span lang="ja">倉本千奈</span>
+        </p>
+
+        <h1 class="cn-hero__name" id="cn-title">
+          <span class="cn-hero__name-a">China</span>
+          <span class="cn-hero__name-b">Kuramoto</span>
+        </h1>
+
+        <p class="cn-hero__jp" lang="ja">倉本 千奈</p>
+        <p class="cn-hero__cv">Mao Ito <span lang="ja">伊藤舞音</span></p>
+
+        <blockquote class="cn-hero__quote">
+          <p class="cn-hero__quote-jp" lang="ja">
+            「アイドルとしての実力？もちろんぶっちぎりで最下位ですわっ！」
+          </p>
+          <p class="cn-hero__quote-en">
+            My skill as an idol? Last place by a mile, of course!
+          </p>
+        </blockquote>
+
+        <div class="cn-hero__links">
+          <a href={china.profileUrl} target="_blank" rel="noopener noreferrer">
+            Official profile <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
+          </a>
+          <a href="#contents">
+            Contents <ArrowDown size={15} strokeWidth={1.6} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <figure class="cn-portrait">
+        <span class="cn-portrait__layer cn-portrait__layer--a" aria-hidden="true"></span>
+        <span class="cn-portrait__layer cn-portrait__layer--b" aria-hidden="true"></span>
+        <div class="cn-portrait__mat">
+          <span class="cn-portrait__seal" aria-hidden="true">06</span>
+          <span
+            class="cn-portrait__flower cn-portrait__flower--tl"
+            aria-hidden="true"
+            set:html={flower}
+          />
+          <span
+            class="cn-portrait__flower cn-portrait__flower--br"
+            aria-hidden="true"
+            set:html={flower}
+          />
+          <img
+            src={china.portrait}
+            srcset={`${china.portraitSmall} 420w, ${china.portrait} 690w`}
+            sizes="(max-width: 960px) 84vw, 34vw"
+            width="690"
+            height="947"
+            alt={`Official portrait of ${china.nameEn}.`}
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption>Official portrait / 2024</figcaption>
+        </div>
+      </figure>
+    </div>
+
+    <div class="cn-hero__foot" aria-hidden="true">
+      <span>Wonder Scale</span>
+      <span>Green</span>
+      <span>Storybook</span>
+      <span lang="ja">倉本千奈</span>
+    </div>
+  </header>
+
+  <section class="cn-contents" id="contents" aria-labelledby="cn-contents-title">
+    <div class="cn-contents__head" data-reveal>
+      <p class="cn-kicker">Contents / 目次</p>
+      <h2 class="cn-contents__title" id="cn-contents-title">Contents.</h2>
+      <p class="cn-contents__intro">
+        Every official music video featuring China Kuramoto, set in four acts. Each entry opens a
+        leaf below.
+      </p>
+    </div>
+
+    <div class="cn-book" data-reveal>
+      <span class="cn-book__flower cn-book__flower--a" aria-hidden="true" set:html={flower} />
+      <span class="cn-book__flower cn-book__flower--b" aria-hidden="true" set:html={flower} />
+      <span class="cn-book__spark" aria-hidden="true" set:html={spark} />
+      <span class="cn-book__gutter" aria-hidden="true"></span>
+
+      <div class="cn-book__page">
+        {
+          acts.slice(0, 2).map((act) => (
+            <div class="cn-toc">
+              <div class="cn-toc__head">
+                <span class="cn-toc__roman" aria-hidden="true">{act.roman}</span>
+                <h3 class="cn-toc__label">{act.label}</h3>
+                <span class="cn-toc__jp" lang="ja">{act.jp}</span>
+              </div>
+              <ol class="cn-toc__list">
+                {act.items.map((row) => (
+                  <li>
+                    <a href={`#leaf-${row.video.id}`}>
+                      <span class="cn-toc__mark" aria-hidden="true" />
+                      <span class="cn-toc__names">
+                        <span
+                          class="cn-toc__title-jp"
+                          lang={hasJapanese(row.video.jp) ? 'ja' : undefined}
+                        >
+                          {row.video.jp}
+                        </span>
+                        {row.video.jp !== row.video.en && (
+                          <span class="cn-toc__title-en">{row.video.en}</span>
+                        )}
+                        <span class="cn-toc__year">{row.video.year}</span>
+                      </span>
+                      <span class="cn-toc__leader" aria-hidden="true" />
+                      <span class="cn-toc__page">{String(row.index + 1).padStart(2, '0')}</span>
+                      <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="cn-book__page">
+        {
+          acts.slice(2).map((act) => (
+            <div class="cn-toc">
+              <div class="cn-toc__head">
+                <span class="cn-toc__roman" aria-hidden="true">{act.roman}</span>
+                <h3 class="cn-toc__label">{act.label}</h3>
+                <span class="cn-toc__jp" lang="ja">{act.jp}</span>
+              </div>
+              <ol class="cn-toc__list">
+                {act.items.map((row) => (
+                  <li>
+                    <a href={`#leaf-${row.video.id}`}>
+                      <span class="cn-toc__mark" aria-hidden="true" />
+                      <span class="cn-toc__names">
+                        <span
+                          class="cn-toc__title-jp"
+                          lang={hasJapanese(row.video.jp) ? 'ja' : undefined}
+                        >
+                          {row.video.jp}
+                        </span>
+                        {row.video.jp !== row.video.en && (
+                          <span class="cn-toc__title-en">{row.video.en}</span>
+                        )}
+                        <span class="cn-toc__year">{row.video.year}</span>
+                      </span>
+                      <span class="cn-toc__leader" aria-hidden="true" />
+                      <span class="cn-toc__page">{String(row.index + 1).padStart(2, '0')}</span>
+                      <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    acts.map((act) => (
+      <section class="cn-act-group" aria-labelledby={`cn-act-title-${act.key}`}>
+        <header class="cn-act">
+          <span class="cn-act__roman" aria-hidden="true">{act.roman}</span>
+          <div class="cn-act__inner">
+            <div>
+              <p class="cn-kicker">
+                Act {act.roman} / <span lang="ja">{act.jp}</span>
+              </p>
+              <h2 class="cn-act__title" id={`cn-act-title-${act.key}`}>
+                {act.label}.
+              </h2>
+            </div>
+            <p class="cn-act__count">
+              {act.items.length} {act.items.length === 1 ? 'music video' : 'music videos'}
+            </p>
+          </div>
+        </header>
+
+        {act.items.map((row) => (
+          <ChinaChapter
+            video={row.video}
+            index={row.index}
+            total={videos.length}
+            poster={row.poster}
+            act={act.label}
+            actRoman={act.roman}
+            actIndex={row.position}
+            actTotal={act.items.length}
+          />
+        ))}
+      </section>
+    ))
+  }
+
+  <section class="cn-exit" id="exit" aria-labelledby="cn-exit-title">
+    <span class="cn-exit__moon" aria-hidden="true"></span>
+    <span class="cn-exit__spark cn-exit__spark--a" aria-hidden="true" set:html={spark} />
+    <span class="cn-exit__spark cn-exit__spark--b" aria-hidden="true" set:html={spark} />
+
+    <div class="cn-exit__inner">
+      <p class="cn-kicker">Exit / 終幕</p>
+      <h2 class="cn-exit__title" id="cn-exit-title">Close the book.</h2>
+
+      <blockquote class="cn-exit__quote">
+        <p lang="ja">「アイドルとしての実力？もちろんぶっちぎりで最下位ですわっ！」</p>
+        <p>My skill as an idol? Last place by a mile, of course!</p>
+      </blockquote>
+
+      <div class="cn-exit__links">
+        <a href="/hiro">
+          Next: Hiro Shinosawa <span lang="ja">篠澤 広</span>
+          <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
+        </a>
+        <a href="/">
+          All students
+          <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
+        </a>
+      </div>
+
+      <p class="cn-exit__note">
+        An unofficial fan tribute. Official media belongs to its credited owners.
+      </p>
+    </div>
+  </section>
+</main>
+
+<style>
+  .cn-page {
+    --cn-forest: #0e3021;
+    --cn-forest-deep: #081f15;
+    --cn-paper: #f2e8d2;
+    --cn-paper-deep: #e3d2ad;
+    --cn-gold: #d4a83a;
+    --cn-gold-soft: #ebc978;
+    --cn-moss: #8fbf6a;
+    --cn-ink: #123526;
+    --cn-serif: 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --cn-mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+
+    position: relative;
+    background: var(--cn-forest);
+    color: var(--cn-paper);
+    font-family: var(--cn-serif);
+    overflow-x: clip;
+  }
+
+  .cn-page :global(h1),
+  .cn-page :global(h2),
+  .cn-page :global(h3) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .cn-page :global(a) {
+    text-decoration: none;
+  }
+
+  .cn-page :global(a:focus-visible) {
+    outline: 2px solid var(--cn-gold);
+    outline-offset: 3px;
+  }
+
+  .cn-page :global([data-reveal]) {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s var(--ease),
+      transform 0.8s var(--ease);
+  }
+
+  .cn-page :global([data-reveal].is-in) {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(html.no-js) .cn-page :global([data-reveal]) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cn-kicker {
+    margin: 0;
+    font-family: var(--cn-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--cn-gold-soft);
+  }
+
+  /* ---------- hero ---------- */
+
+  .cn-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    overflow: clip;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 74% 16%, rgba(212, 168, 58, 0.17), transparent 42%),
+      radial-gradient(ellipse at 10% 84%, rgba(143, 191, 106, 0.14), transparent 46%),
+      linear-gradient(180deg, #0b2a1d 0%, #0e3021 56%, #082016 100%);
+  }
+
+  .cn-hero__edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 4;
+    width: 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(242, 232, 210, 0.2) 0 1px,
+      transparent 1px 4px
+    );
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .cn-hero__edge--l {
+    left: 0;
+  }
+
+  .cn-hero__edge--r {
+    right: 0;
+  }
+
+  .cn-hero__stars {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle, rgba(242, 232, 210, 0.7) 1px, transparent 1.4px),
+      radial-gradient(circle, rgba(235, 201, 120, 0.6) 1.2px, transparent 1.7px);
+    background-size:
+      148px 148px,
+      94px 94px;
+    background-position:
+      0 0,
+      50px 34px;
+    opacity: 0.48;
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 58%, transparent 92%);
+    pointer-events: none;
+  }
+
+  .cn-hero__hills {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    height: 40%;
+    background: linear-gradient(180deg, #0a2a1b 0%, #061a12 100%);
+    clip-path: polygon(
+      0 64%,
+      9% 48%,
+      19% 58%,
+      31% 34%,
+      43% 52%,
+      57% 30%,
+      69% 46%,
+      81% 26%,
+      91% 44%,
+      100% 32%,
+      100% 100%,
+      0 100%
+    );
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .cn-hero__hills::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #0f3a26 0%, #092317 100%);
+    clip-path: polygon(
+      0 78%,
+      12% 62%,
+      24% 72%,
+      37% 52%,
+      49% 68%,
+      62% 48%,
+      74% 64%,
+      86% 46%,
+      94% 60%,
+      100% 50%,
+      100% 100%,
+      0 100%
+    );
+    opacity: 0.6;
+  }
+
+  .cn-hero__rail {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 17px var(--margin) 13px;
+    border-bottom: 1px solid rgba(242, 232, 210, 0.22);
+    font-size: 0.7rem;
+    letter-spacing: 0.17em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(242, 232, 210, 0.72);
+  }
+
+  .cn-hero__stage {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(292px, 0.76fr);
+    gap: clamp(28px, 4.2vw, 78px);
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(30px, 5vw, 76px) var(--margin) clamp(34px, 5vw, 72px);
+  }
+
+  .cn-hero__copy {
+    min-width: 0;
+  }
+
+  .cn-hero__name {
+    display: flex;
+    flex-direction: column;
+    margin: 14px 0 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(4.2rem, 9.4vw, 11.2rem);
+    font-weight: 600;
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    overflow-wrap: break-word;
+  }
+
+  .cn-hero__name-a {
+    color: var(--cn-paper);
+  }
+
+  .cn-hero__name-b {
+    margin-left: 0.08em;
+    color: var(--cn-gold-soft);
+  }
+
+  .cn-hero__jp {
+    margin: 22px 0 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(1rem, 1.2vw, 1.16rem);
+    letter-spacing: 0.18em;
+    color: var(--cn-gold-soft);
+  }
+
+  .cn-hero__cv {
+    margin: 8px 0 0;
+    font-size: 0.86rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(242, 232, 210, 0.64);
+  }
+
+  .cn-hero__cv [lang='ja'] {
+    margin-left: 6px;
+    font-family: var(--cn-mincho);
+    letter-spacing: 0.08em;
+    text-transform: none;
+  }
+
+  .cn-hero__quote {
+    max-width: 46ch;
+    margin: clamp(22px, 3vw, 32px) 0 0;
+    padding: 16px 20px;
+    border: 1px solid rgba(242, 232, 210, 0.14);
+    border-left: 2px solid var(--cn-gold);
+    background: rgba(242, 232, 210, 0.05);
+  }
+
+  .cn-hero__quote-jp {
+    margin: 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(1rem, 1.15vw, 1.12rem);
+    line-height: 1.85;
+    color: #fbf4e0;
+  }
+
+  .cn-hero__quote-en {
+    margin: 8px 0 0;
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba(242, 232, 210, 0.74);
+  }
+
+  .cn-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin-top: 24px;
+  }
+
+  .cn-hero__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(212, 168, 58, 0.5);
+    color: var(--cn-paper);
+    font-size: 0.84rem;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+    transition: color 0.18s linear, border-color 0.18s linear;
+  }
+
+  .cn-hero__links a:hover,
+  .cn-hero__links a:focus-visible {
+    color: var(--cn-gold-soft);
+    border-bottom-color: var(--cn-gold-soft);
+  }
+
+  .cn-hero__links :global(svg) {
+    display: block;
+    flex: none;
+  }
+
+  .cn-portrait {
+    position: relative;
+    z-index: 3;
+    justify-self: end;
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .cn-portrait__layer {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(212, 168, 58, 0.32);
+    pointer-events: none;
+  }
+
+  .cn-portrait__layer--a {
+    background: #0a271a;
+    transform: translate(-14px, 14px) rotate(-2.2deg);
+  }
+
+  .cn-portrait__layer--b {
+    background: rgba(242, 232, 210, 0.06);
+    transform: translate(12px, -10px) rotate(1.8deg);
+  }
+
+  .cn-portrait__mat {
+    position: relative;
+    padding: clamp(9px, 1.1vw, 15px);
+    background: var(--cn-paper);
+    border: 1px solid var(--cn-gold);
+    box-shadow:
+      0 0 0 1px var(--cn-paper),
+      0 0 0 5px rgba(212, 168, 58, 0.42),
+      0 28px 62px rgba(0, 0, 0, 0.44);
+  }
+
+  .cn-portrait__mat img {
+    display: block;
+    width: 100%;
+    height: min(68svh, 640px);
+    object-fit: cover;
+    object-position: 50% 6%;
+    border-radius: 48% 48% 3px 3px / 10% 10% 1% 1%;
+    border: 1px solid rgba(18, 53, 38, 0.35);
+    background: #0b271a;
+  }
+
+  .cn-portrait__seal {
+    position: absolute;
+    top: clamp(16px, 1.8vw, 24px);
+    right: clamp(16px, 1.8vw, 24px);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cn-gold);
+    color: var(--cn-forest-deep);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+  }
+
+  .cn-portrait__flower {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+  }
+
+  .cn-portrait__flower :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cn-portrait__flower--tl {
+    top: -24px;
+    left: -26px;
+    width: clamp(50px, 5.4vw, 72px);
+    color: var(--cn-gold-soft);
+    transform: rotate(-9deg);
+  }
+
+  .cn-portrait__flower--br {
+    right: -16px;
+    bottom: -16px;
+    width: clamp(36px, 3.8vw, 52px);
+    color: var(--cn-moss);
+    transform: rotate(16deg);
+  }
+
+  .cn-portrait__mat figcaption {
+    position: absolute;
+    bottom: clamp(18px, 2vw, 26px);
+    left: clamp(18px, 2vw, 26px);
+    z-index: 3;
+    padding: 6px 9px;
+    background: var(--cn-forest-deep);
+    border: 1px solid rgba(212, 168, 58, 0.55);
+    color: rgba(242, 232, 210, 0.86);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .cn-hero__foot {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding: 12px var(--margin);
+    border-top: 1px solid rgba(242, 232, 210, 0.2);
+    font-size: 0.68rem;
+    letter-spacing: 0.17em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(242, 232, 210, 0.58);
+  }
+
+  /* ---------- contents ---------- */
+
+  .cn-contents {
+    position: relative;
+    padding: clamp(54px, 7.4vw, 108px) var(--margin);
+    background:
+      radial-gradient(circle at 82% 10%, rgba(212, 168, 58, 0.1), transparent 40%),
+      linear-gradient(180deg, #082016 0%, #0a2419 100%);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .cn-contents__head {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .cn-contents__title {
+    margin: 10px 0 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(3.2rem, 6.4vw, 7.6rem);
+    line-height: 0.94;
+    color: var(--cn-paper);
+  }
+
+  .cn-contents__intro {
+    max-width: 48ch;
+    margin: 16px 0 0;
+    font-size: clamp(1rem, 1.15vw, 1.14rem);
+    line-height: 1.68;
+    color: rgba(242, 232, 210, 0.72);
+  }
+
+  .cn-book {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(30px, 4vw, 66px);
+    width: 100%;
+    max-width: 1440px;
+    margin: clamp(30px, 4vw, 58px) auto 0;
+    padding: clamp(24px, 3.4vw, 54px);
+    background: var(--cn-paper);
+    color: var(--cn-ink);
+    border: 1px solid var(--cn-gold);
+    box-shadow:
+      inset 0 0 0 6px var(--cn-paper),
+      inset 0 0 0 7px rgba(212, 168, 58, 0.4),
+      0 30px 70px rgba(0, 0, 0, 0.3);
+  }
+
+  .cn-book::before,
+  .cn-book::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    width: 11px;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(18, 53, 38, 0.22) 0 1px,
+      transparent 1px 5px
+    );
+    pointer-events: none;
+  }
+
+  .cn-book::before {
+    left: -12px;
+  }
+
+  .cn-book::after {
+    right: -12px;
+  }
+
+  .cn-book__gutter {
+    position: absolute;
+    top: 9%;
+    bottom: 9%;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(18, 53, 38, 0.24) 12%,
+      rgba(18, 53, 38, 0.24) 88%,
+      transparent
+    );
+    box-shadow: 6px 0 14px rgba(18, 53, 38, 0.06);
+    pointer-events: none;
+  }
+
+  .cn-book__page {
+    position: relative;
+    min-width: 0;
+  }
+
+  .cn-book__flower {
+    position: absolute;
+    z-index: 3;
+    color: var(--cn-gold);
+    opacity: 0.82;
+    pointer-events: none;
+  }
+
+  .cn-book__flower :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cn-book__flower--a {
+    top: -30px;
+    right: 26px;
+    width: clamp(50px, 6vw, 86px);
+    transform: rotate(11deg);
+  }
+
+  .cn-book__flower--b {
+    bottom: -24px;
+    left: 20px;
+    width: clamp(42px, 4.6vw, 64px);
+    color: var(--cn-moss);
+    transform: rotate(-14deg);
+  }
+
+  .cn-book__spark {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    width: 20px;
+    color: #9a771f;
+    opacity: 0.9;
+  }
+
+  .cn-book__spark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cn-toc + .cn-toc {
+    margin-top: clamp(24px, 3vw, 40px);
+  }
+
+  .cn-toc__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(18, 53, 38, 0.28);
+  }
+
+  .cn-toc__roman {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(154, 119, 31, 0.7);
+    border-radius: 50%;
+    font-family: var(--cn-mincho);
+    font-size: 0.78rem;
+    line-height: 1;
+    color: #7c5a12;
+    transform: translateY(2px);
+  }
+
+  .cn-toc__label {
+    margin: 0;
+    font-family: var(--cn-serif);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #103021;
+  }
+
+  .cn-toc__jp {
+    margin-left: auto;
+    font-family: var(--cn-mincho);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: #6a7a64;
+  }
+
+  .cn-toc__list {
+    margin: 0;
+    padding: 4px 0 0;
+    list-style: none;
+  }
+
+  .cn-toc__list a {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) minmax(18px, 0.6fr) 30px 14px;
+    gap: 10px;
+    align-items: end;
+    min-height: 44px;
+    padding: 8px 4px;
+    color: var(--cn-ink);
+    transition: background 0.16s linear;
+  }
+
+  .cn-toc__list a:hover {
+    background: rgba(212, 168, 58, 0.14);
+  }
+
+  .cn-toc__list :global(svg) {
+    display: block;
+    align-self: center;
+    color: #7c5a12;
+  }
+
+  .cn-toc__mark {
+    align-self: start;
+    width: 7px;
+    height: 7px;
+    margin-top: 0.45em;
+    border: 1px solid rgba(154, 119, 31, 0.9);
+    transform: rotate(45deg);
+  }
+
+  .cn-toc__names {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .cn-toc__title-jp {
+    font-family: var(--cn-mincho);
+    font-size: clamp(0.96rem, 1.05vw, 1.06rem);
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .cn-toc__title-en {
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: #4f664f;
+    overflow-wrap: break-word;
+  }
+
+  .cn-toc__year {
+    margin-top: 2px;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #6a7a64;
+  }
+
+  .cn-toc__leader {
+    align-self: end;
+    margin-bottom: 7px;
+    border-bottom: 1px dotted rgba(18, 53, 38, 0.38);
+  }
+
+  .cn-toc__page {
+    align-self: end;
+    padding-bottom: 1px;
+    font-family: var(--cn-mincho);
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: right;
+    color: #7c5a12;
+  }
+
+  /* ---------- act bands ---------- */
+
+  .cn-act-group {
+    position: relative;
+  }
+
+  .cn-act {
+    position: relative;
+    padding: clamp(42px, 5.6vw, 88px) var(--margin) clamp(28px, 3.6vw, 52px);
+    background:
+      radial-gradient(circle at 88% 20%, rgba(212, 168, 58, 0.12), transparent 44%),
+      var(--cn-forest-deep);
+    border-top: 1px solid rgba(212, 168, 58, 0.32);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .cn-act__roman {
+    position: absolute;
+    right: -1%;
+    bottom: -8%;
+    z-index: 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(7rem, 18vw, 19rem);
+    font-weight: 600;
+    line-height: 0.7;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(212, 168, 58, 0.34);
+    pointer-events: none;
+  }
+
+  .cn-act__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 40px;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .cn-act__title {
+    margin: 10px 0 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(2.8rem, 5.4vw, 6rem);
+    line-height: 0.96;
+    color: var(--cn-paper);
+  }
+
+  .cn-act__count {
+    margin: 0 0 8px;
+    font-size: 0.76rem;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(242, 232, 210, 0.6);
+  }
+
+  /* ---------- exit ---------- */
+
+  .cn-exit {
+    position: relative;
+    padding: clamp(64px, 9vw, 142px) var(--margin) clamp(70px, 10vw, 152px);
+    background:
+      radial-gradient(circle at 78% 18%, rgba(212, 168, 58, 0.16), transparent 42%),
+      radial-gradient(circle at 12% 82%, rgba(143, 191, 106, 0.12), transparent 44%),
+      linear-gradient(180deg, #061a13 0%, #0a2419 62%, #04140e 100%);
+    border-top: 1px solid rgba(212, 168, 58, 0.36);
+    overflow: clip;
+    isolation: isolate;
+  }
+
+  .cn-exit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle, rgba(242, 232, 210, 0.7) 1px, transparent 1.4px),
+      radial-gradient(circle, rgba(235, 201, 120, 0.55) 1.2px, transparent 1.6px);
+    background-size:
+      140px 140px,
+      92px 92px;
+    background-position:
+      0 0,
+      48px 30px;
+    opacity: 0.34;
+    pointer-events: none;
+  }
+
+  .cn-exit::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    height: 14px;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(242, 232, 210, 0.16) 0 1px,
+      transparent 1px 4px
+    );
+    pointer-events: none;
+  }
+
+  .cn-exit__moon {
+    position: absolute;
+    top: clamp(40px, 6vw, 96px);
+    right: clamp(20px, 8vw, 150px);
+    z-index: 0;
+    width: clamp(76px, 11vw, 170px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 40% 34%, rgba(255, 248, 226, 0.9), transparent 24%),
+      radial-gradient(circle at 64% 60%, rgba(166, 122, 31, 0.45), transparent 20%),
+      radial-gradient(circle at 38% 36%, #f6e6b0, var(--cn-gold) 62%, #a67a1f);
+    box-shadow: 0 0 80px rgba(212, 168, 58, 0.34);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .cn-exit__spark {
+    position: absolute;
+    z-index: 2;
+    color: var(--cn-gold-soft);
+    opacity: 0.8;
+  }
+
+  .cn-exit__spark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cn-exit__spark--a {
+    top: 18%;
+    left: 7%;
+    width: 28px;
+  }
+
+  .cn-exit__spark--b {
+    right: 18%;
+    bottom: 22%;
+    width: 18px;
+  }
+
+  .cn-exit__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  .cn-exit__title {
+    margin: 12px 0 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(3.4rem, 7.8vw, 8.6rem);
+    line-height: 0.92;
+    color: var(--cn-paper);
+  }
+
+  .cn-exit__quote {
+    max-width: 720px;
+    margin: clamp(28px, 4vw, 50px) 0 0;
+    padding: clamp(20px, 3vw, 36px);
+    background: var(--cn-paper);
+    color: var(--cn-ink);
+    border: 1px solid var(--cn-gold);
+    box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.3);
+    transform: rotate(-0.6deg);
+  }
+
+  .cn-exit__quote p:first-child {
+    margin: 0;
+    font-family: var(--cn-mincho);
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    line-height: 1.75;
+    color: #103021;
+  }
+
+  .cn-exit__quote p:last-child {
+    margin: 10px 0 0;
+    font-style: italic;
+    font-size: clamp(1rem, 1.2vw, 1.12rem);
+    line-height: 1.6;
+    color: #4f664f;
+  }
+
+  .cn-exit__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 34px;
+    margin-top: clamp(26px, 3.6vw, 42px);
+  }
+
+  .cn-exit__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(212, 168, 58, 0.55);
+    color: var(--cn-paper);
+    font-size: 0.86rem;
+    letter-spacing: 0.15em;
+    line-height: 1;
+    text-transform: uppercase;
+    transition: color 0.18s linear, border-color 0.18s linear;
+  }
+
+  .cn-exit__links a:hover,
+  .cn-exit__links a:focus-visible {
+    color: var(--cn-gold-soft);
+    border-bottom-color: var(--cn-gold-soft);
+  }
+
+  .cn-exit__links [lang='ja'] {
+    font-family: var(--cn-mincho);
+    letter-spacing: 0.06em;
+    text-transform: none;
+    color: rgba(242, 232, 210, 0.64);
+  }
+
+  .cn-exit__links :global(svg) {
+    display: block;
+    flex: none;
+  }
+
+  .cn-exit__note {
+    max-width: 56ch;
+    margin: clamp(28px, 4vw, 48px) 0 0;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: rgba(242, 232, 210, 0.5);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cn-hero__stars {
+      animation: cn-stars 13s ease-in-out infinite alternate;
+    }
+
+    .cn-portrait__flower,
+    .cn-book__flower {
+      animation: cn-sway 11s ease-in-out infinite;
+      transform-origin: 50% 60%;
+    }
+
+    .cn-exit__moon {
+      animation: cn-moon 9s ease-in-out infinite;
+    }
+  }
+
+  @keyframes cn-stars {
+    from {
+      opacity: 0.38;
+    }
+    to {
+      opacity: 0.58;
+    }
+  }
+
+  @keyframes cn-sway {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    50% {
+      rotate: 3deg;
+    }
+  }
+
+  @keyframes cn-moon {
+    0%,
+    100% {
+      opacity: 0.82;
+    }
+    50% {
+      opacity: 0.95;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .cn-hero__stage {
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.62fr);
+    }
+
+    .cn-portrait {
+      max-width: 380px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .cn-hero__stage {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .cn-portrait {
+      order: -1;
+      justify-self: start;
+      max-width: 380px;
+    }
+
+    .cn-portrait__mat img {
+      height: min(46svh, 400px);
+      border-radius: 42% 42% 3px 3px / 9% 9% 1% 1%;
+    }
+
+    .cn-hero__name {
+      font-size: clamp(4rem, 16vw, 7rem);
+    }
+
+    .cn-hero__rail span:nth-child(2) {
+      display: none;
+    }
+
+    .cn-book {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .cn-book__gutter {
+      display: none;
+    }
+
+    .cn-book__flower--a {
+      top: -26px;
+      right: 14px;
+    }
+
+    .cn-book__flower--b {
+      display: none;
+    }
+
+    .cn-exit__quote {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cn-hero__rail {
+      gap: 10px;
+      font-size: 0.62rem;
+    }
+
+    .cn-hero__name {
+      font-size: clamp(3.6rem, 16vw, 5.4rem);
+    }
+
+    .cn-hero__jp {
+      margin-top: 18px;
+    }
+
+    .cn-hero__quote {
+      padding: 14px 16px;
+    }
+
+    .cn-hero__foot {
+      font-size: 0.6rem;
+      gap: 8px 16px;
+    }
+
+    .cn-hero__foot span:nth-child(2) {
+      display: none;
+    }
+
+    .cn-portrait {
+      max-width: 100%;
+    }
+
+    .cn-portrait__layer--a {
+      transform: translate(-9px, 10px) rotate(-2deg);
+    }
+
+    .cn-portrait__layer--b {
+      transform: translate(8px, -7px) rotate(1.6deg);
+    }
+
+    .cn-portrait__flower--tl {
+      top: -16px;
+      left: -12px;
+    }
+
+    .cn-portrait__flower--br {
+      right: -10px;
+      bottom: -10px;
+    }
+
+    .cn-contents__title {
+      font-size: clamp(2.8rem, 13vw, 4.4rem);
+    }
+
+    .cn-book {
+      padding: 18px 16px;
+      box-shadow:
+        inset 0 0 0 4px var(--cn-paper),
+        inset 0 0 0 5px rgba(212, 168, 58, 0.4),
+        0 24px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .cn-book__flower--a {
+      width: 48px;
+      top: -20px;
+      right: 8px;
+    }
+
+    .cn-book__spark {
+      display: none;
+    }
+
+    .cn-toc__head {
+      gap: 6px 9px;
+    }
+
+    .cn-toc__jp {
+      margin-left: 0;
+    }
+
+    .cn-toc__list a {
+      grid-template-columns: 10px minmax(0, 1fr) 28px 12px;
+      gap: 8px;
+      padding-inline: 2px;
+    }
+
+    .cn-toc__leader {
+      display: none;
+    }
+
+    .cn-act {
+      padding-top: 42px;
+    }
+
+    .cn-act__roman {
+      font-size: 40vw;
+      bottom: -4%;
+      right: -6%;
+    }
+
+    .cn-exit__links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .cn-exit__moon {
+      top: 34px;
+      right: 16px;
+      opacity: 0.7;
+    }
+
+    .cn-exit__spark--b {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cn-page :global([data-reveal]) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .cn-page *,
+    .cn-page *::before,
+    .cn-page *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

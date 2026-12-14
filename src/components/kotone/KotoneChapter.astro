@@ -1,0 +1,700 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+};
+
+const { video, index, total, poster } = Astro.props;
+
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+const layout = ['note', 'stack', 'pocket', 'banner'][index % 4];
+const tilts = ['-2.2deg', '1.5deg', '-1.1deg', '2.1deg'];
+
+const names = video.appearsIn
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+
+const fallback =
+  video.kind === 'shared'
+    ? `An official shared music video with ${names.join(' / ')}.`
+    : video.kind === 'ensemble'
+      ? 'An official Hatsuboshi Gakuen ensemble music video with the full ensemble.'
+      : video.kind === 'remix'
+        ? `An official remix visualiser with ${names.join(' / ')}.`
+        : `An official solo music video for ${video.en}.`;
+
+const note = mvNotes[video.id] ?? fallback;
+const participants =
+  video.kind === 'ensemble' ? 'Hatsuboshi Gakuen ensemble' : names.join(' / ');
+const langFor = (value: string) =>
+  /[\u3040-\u30ff\u4e00-\u9faf]/.test(value) ? 'ja' : undefined;
+
+const style = [
+  `--kt-mv-field:${theme.field}`,
+  `--kt-mv-ink:${theme.ink}`,
+  `--kt-mv-accent:${theme.accent}`,
+  `--kt-mv-accent-2:${theme.accent2}`,
+].join(';');
+---
+
+<section
+  class:list={[
+    'kt-chapter',
+    `kt-chapter--${layout}`,
+    index % 2 === 0 ? 'kt-chapter--cream' : 'kt-chapter--pink',
+  ]}
+  id={`kt-${video.id}`}
+  style={style}
+  aria-labelledby={`kt-title-${video.id}`}
+>
+  <div class="kt-chapter__inner">
+    <header class="kt-chapter__meta">
+      <span class="kt-pill">Entry {no} / {total}</span>
+      <span class="kt-pill kt-pill--soft">{kindLabel[video.kind]}</span>
+      <span class="kt-chapter__year">{video.year ?? 'Hatsuboshi Gakuen'}</span>
+      <a class="kt-chapter__sheet-link" href="#kt-index">
+        Sticker sheet
+        <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
+      </a>
+    </header>
+
+    <div class="kt-chapter__stage">
+      <figure class="kt-photo">
+        <span class="kt-photo__tape kt-photo__tape--a" aria-hidden="true"></span>
+        <span class="kt-photo__tape kt-photo__tape--b" aria-hidden="true"></span>
+
+        <div class="kt-photo__media">
+          <MvMedia
+            image={poster}
+            loop={loop}
+            alt={`Official clip from ${video.en}.`}
+          />
+        </div>
+
+        <figcaption>
+          <span>Official still</span>
+          <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+        </figcaption>
+      </figure>
+
+      <div class="kt-chapter__copy">
+        <h2 class="kt-chapter__title" id={`kt-title-${video.id}`}>
+          <span class="kt-chapter__sticker">
+            <span class="kt-chapter__jp" lang={langFor(video.jp)}>{video.jp}</span>
+            {video.jp !== video.en && <span class="kt-chapter__en">{video.en}</span>}
+          </span>
+        </h2>
+
+        <p class="kt-chapter__note">{note}</p>
+
+        <div class="kt-chapter__actions">
+          <a
+            class="kt-watch"
+            href={`https://www.youtube.com/watch?v=${video.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch
+            <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+          </a>
+
+          {
+            video.kind !== 'solo' && names.length > 0 && (
+              <p class="kt-chapter__names">{participants}</p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    {
+      frames.length > 0 && (
+        <div class="kt-chapter__frames">
+          <p class="kt-chapter__frames-label">Official frames</p>
+          <ul>
+            {frames.slice(0, 4).map((frame, frameIndex) => (
+              <li style={`--tilt:${tilts[frameIndex % tilts.length]}`}>
+                <img
+                  src={frame}
+                  alt=""
+                  width="1200"
+                  height="676"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .kt-chapter {
+    position: relative;
+    padding: clamp(42px, 6vw, 88px) var(--margin);
+    color: var(--kt-ink);
+    overflow: clip;
+    scroll-margin-top: 24px;
+  }
+
+  .kt-chapter--cream {
+    background-color: var(--kt-cream);
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--kt-ink) 8%, transparent) 1px,
+      transparent 1.4px
+    );
+    background-size: 22px 22px;
+  }
+
+  .kt-chapter--pink {
+    background-color: var(--kt-blush);
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--kt-ink) 7%, transparent) 1px,
+      transparent 1.4px
+    );
+    background-size: 22px 22px;
+  }
+
+  .kt-chapter + .kt-chapter {
+    border-top: 2px dashed color-mix(in srgb, var(--kt-ink) 18%, transparent);
+  }
+
+  .kt-chapter__inner {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .kt-chapter__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--kt-ink) 20%, transparent);
+  }
+
+  .kt-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 12px;
+    background: var(--kt-white);
+    border: 1px solid color-mix(in srgb, var(--kt-ink) 14%, transparent);
+    border-radius: 999px;
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--kt-ink) 10%, transparent);
+    font-family: var(--font-latin);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--kt-ink);
+  }
+
+  .kt-pill--soft {
+    background: color-mix(in srgb, var(--kt-blush) 62%, var(--kt-white));
+  }
+
+  .kt-chapter__year {
+    font-family: var(--font-latin);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--kt-soft);
+  }
+
+  .kt-chapter__sheet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    margin-left: auto;
+    font-family: var(--font-latin);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--kt-ink);
+    border-bottom: 1px solid color-mix(in srgb, var(--kt-ink) 32%, transparent);
+  }
+
+  .kt-chapter__sheet-link:hover,
+  .kt-chapter__sheet-link:focus-visible {
+    color: var(--kt-ink);
+    border-bottom-color: var(--kt-ink);
+  }
+
+  .kt-chapter__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(24px, 4vw, 68px);
+    align-items: center;
+    margin-top: clamp(24px, 3.6vw, 48px);
+  }
+
+  .kt-photo {
+    position: relative;
+    margin: 0;
+    padding: 12px 12px 48px;
+    background: var(--kt-white);
+    border-radius: 20px;
+    box-shadow:
+      0 26px 52px color-mix(in srgb, var(--kt-ink) 16%, transparent),
+      0 4px 0 color-mix(in srgb, var(--kt-ink) 8%, transparent);
+    transform: rotate(-1.4deg);
+  }
+
+  .kt-photo__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 11px;
+    background: var(--kt-mv-field);
+  }
+
+  .kt-photo__media :global(img),
+  .kt-photo__media :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kt-photo__tape {
+    position: absolute;
+    z-index: 2;
+    width: 104px;
+    height: 28px;
+    background: color-mix(in srgb, var(--kt-mv-accent) 44%, var(--kt-white));
+    opacity: 0.86;
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--kt-ink) 12%, transparent);
+    pointer-events: none;
+  }
+
+  .kt-photo__tape--a {
+    top: -13px;
+    left: 11%;
+    transform: rotate(-6deg);
+  }
+
+  .kt-photo__tape--b {
+    top: -13px;
+    right: 9%;
+    transform: rotate(5deg);
+  }
+
+  .kt-photo figcaption {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-latin);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--kt-soft);
+  }
+
+  .kt-chapter__copy {
+    position: relative;
+    min-width: 0;
+  }
+
+  .kt-chapter__title {
+    margin: 0;
+  }
+
+  .kt-chapter__sticker {
+    display: inline-block;
+    max-width: 100%;
+    padding: clamp(14px, 2vw, 24px) clamp(17px, 2.4vw, 30px);
+    background: var(--kt-mv-field);
+    color: var(--kt-mv-ink);
+    border: 8px solid var(--kt-white);
+    border-radius: 26px;
+    box-shadow:
+      0 9px 0 color-mix(in srgb, var(--kt-mv-accent) 54%, var(--kt-white)),
+      0 20px 38px color-mix(in srgb, var(--kt-ink) 16%, transparent);
+    transform: rotate(-1.3deg);
+  }
+
+  .kt-chapter__jp {
+    display: block;
+    font-family: var(--font-jp);
+    font-size: clamp(1.3rem, 2.2vw, 2.1rem);
+    font-weight: 900;
+    line-height: 1.28;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .kt-chapter__en {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--kt-display);
+    font-size: clamp(1.85rem, 3.5vw, 3.35rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .kt-chapter__note {
+    max-width: 46ch;
+    margin: clamp(20px, 2.8vw, 34px) 0 0;
+    padding: 15px 18px;
+    background: color-mix(in srgb, var(--kt-white) 82%, transparent);
+    border-left: 6px solid var(--kt-mv-accent);
+    border-radius: 4px 16px 16px 4px;
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--kt-ink) 8%, transparent);
+    font-family: var(--font-latin);
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    line-height: 1.7;
+  }
+
+  .kt-chapter__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: clamp(18px, 2.2vw, 26px);
+  }
+
+  .kt-watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 20px;
+    background: var(--kt-ink);
+    color: var(--kt-white);
+    border: 2px solid var(--kt-ink);
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--kt-mv-accent);
+    font-family: var(--font-latin);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      translate 180ms var(--ease),
+      box-shadow 180ms var(--ease);
+  }
+
+  .kt-watch:hover,
+  .kt-watch:focus-visible {
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 var(--kt-mv-accent);
+    color: var(--kt-white);
+  }
+
+  .kt-chapter__names {
+    max-width: 32ch;
+    font-family: var(--font-latin);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--kt-soft);
+  }
+
+  .kt-chapter__frames {
+    margin-top: clamp(26px, 3.8vw, 50px);
+    padding-top: 16px;
+    border-top: 1px dashed color-mix(in srgb, var(--kt-ink) 22%, transparent);
+  }
+
+  .kt-chapter__frames-label {
+    font-family: var(--font-latin);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--kt-soft);
+  }
+
+  .kt-chapter__frames ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(10px, 1.4vw, 18px);
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kt-chapter__frames li {
+    width: clamp(112px, 14vw, 198px);
+    padding: 6px 6px 18px;
+    background: var(--kt-white);
+    border-radius: 10px;
+    box-shadow:
+      0 12px 24px color-mix(in srgb, var(--kt-ink) 13%, transparent),
+      0 2px 0 color-mix(in srgb, var(--kt-ink) 8%, transparent);
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .kt-chapter__frames img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  /* Composition two: a stack of paper, title on the left, photo on the right. */
+  .kt-chapter--stack .kt-chapter__stage {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  }
+
+  .kt-chapter--stack .kt-photo {
+    order: 2;
+    transform: rotate(2.1deg);
+    box-shadow:
+      -14px 16px 0 color-mix(in srgb, var(--kt-mv-accent) 42%, var(--kt-white)),
+      0 26px 52px color-mix(in srgb, var(--kt-ink) 16%, transparent);
+  }
+
+  .kt-chapter--stack .kt-chapter__copy {
+    order: 1;
+  }
+
+  .kt-chapter--stack .kt-chapter__sticker {
+    transform: rotate(1.2deg);
+  }
+
+  /* Composition three: a pocket page with a note card tucked in front. */
+  .kt-chapter--pocket .kt-chapter__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(22px, 3.4vw, 46px) clamp(18px, 3vw, 46px)
+      clamp(28px, 4vw, 54px);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--kt-blush) 74%, var(--kt-white)),
+      color-mix(in srgb, var(--kt-accent-2) 30%, var(--kt-white))
+    );
+    border-radius: 30px;
+    box-shadow:
+      inset 0 2px 0 color-mix(in srgb, var(--kt-white) 88%, transparent),
+      0 24px 48px color-mix(in srgb, var(--kt-ink) 12%, transparent);
+  }
+
+  .kt-chapter--pocket .kt-photo {
+    width: min(78%, 790px);
+    margin-inline: auto;
+    transform: rotate(-0.6deg);
+  }
+
+  .kt-chapter--pocket .kt-chapter__copy {
+    width: min(88%, 770px);
+    margin: -30px auto 0;
+    padding: clamp(20px, 3vw, 34px);
+    background: var(--kt-white);
+    border-radius: 22px;
+    box-shadow:
+      0 22px 44px color-mix(in srgb, var(--kt-ink) 16%, transparent),
+      0 3px 0 color-mix(in srgb, var(--kt-ink) 8%, transparent);
+    transform: rotate(0.6deg);
+  }
+
+  .kt-chapter--pocket .kt-chapter__sticker {
+    transform: rotate(-1deg);
+  }
+
+  /* Composition four: a wide postcard with a caption card on the image. */
+  .kt-chapter--banner .kt-chapter__stage {
+    display: block;
+  }
+
+  .kt-chapter--banner .kt-photo {
+    width: 100%;
+    transform: rotate(-0.4deg);
+  }
+
+  .kt-chapter--banner .kt-photo__media {
+    aspect-ratio: 21 / 9;
+  }
+
+  .kt-chapter--banner .kt-chapter__copy {
+    position: absolute;
+    right: clamp(18px, 3.4vw, 52px);
+    bottom: clamp(18px, 3.2vw, 46px);
+    width: min(42%, 470px);
+    padding: clamp(18px, 2.2vw, 28px);
+    background: var(--kt-cream);
+    border-radius: 22px;
+    box-shadow:
+      0 24px 48px color-mix(in srgb, var(--kt-ink) 22%, transparent),
+      0 3px 0 color-mix(in srgb, var(--kt-ink) 10%, transparent);
+    transform: rotate(1.3deg);
+  }
+
+  .kt-chapter--banner .kt-chapter__note {
+    margin-top: 18px;
+    padding: 0;
+    background: transparent;
+    border-left: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (max-width: 960px) {
+    .kt-chapter__stage,
+    .kt-chapter--stack .kt-chapter__stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kt-chapter--stack .kt-photo,
+    .kt-chapter--stack .kt-chapter__copy {
+      order: 0;
+    }
+
+    .kt-chapter--stack .kt-photo {
+      transform: rotate(1.2deg);
+      box-shadow:
+        -9px 10px 0 color-mix(in srgb, var(--kt-mv-accent) 42%, var(--kt-white)),
+        0 24px 46px color-mix(in srgb, var(--kt-ink) 16%, transparent);
+    }
+
+    .kt-chapter--banner .kt-chapter__copy {
+      position: static;
+      width: auto;
+      margin: 18px 0 0;
+      transform: none;
+    }
+
+    .kt-chapter--banner .kt-photo__media {
+      aspect-ratio: 16 / 9;
+    }
+
+    .kt-chapter--pocket .kt-photo {
+      width: 100%;
+    }
+
+    .kt-chapter--pocket .kt-chapter__copy {
+      width: 100%;
+      margin-top: -14px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .kt-chapter {
+      padding-block: 36px;
+    }
+
+    .kt-chapter__meta {
+      gap: 8px;
+    }
+
+    .kt-chapter__year {
+      display: none;
+    }
+
+    .kt-chapter__sheet-link {
+      margin-left: 0;
+    }
+
+    .kt-chapter__sticker {
+      border-width: 6px;
+      border-radius: 20px;
+      transform: none;
+    }
+
+    .kt-chapter__en {
+      font-size: clamp(1.65rem, 8.4vw, 2.4rem);
+    }
+
+    .kt-chapter__jp {
+      font-size: clamp(1.1rem, 5.2vw, 1.45rem);
+    }
+
+    .kt-photo {
+      padding: 8px 8px 40px;
+      border-radius: 16px;
+      transform: none;
+    }
+
+    .kt-photo__tape {
+      width: 76px;
+      height: 22px;
+    }
+
+    .kt-photo__tape--a {
+      top: -10px;
+    }
+
+    .kt-photo__tape--b {
+      top: -10px;
+    }
+
+    .kt-chapter--stack .kt-photo {
+      transform: none;
+      box-shadow:
+        -6px 7px 0 color-mix(in srgb, var(--kt-mv-accent) 42%, var(--kt-white)),
+        0 18px 34px color-mix(in srgb, var(--kt-ink) 15%, transparent);
+    }
+
+    .kt-chapter--pocket .kt-chapter__stage {
+      padding: 16px 14px 22px;
+      border-radius: 22px;
+    }
+
+    .kt-chapter--pocket .kt-chapter__copy {
+      margin-top: -8px;
+      padding: 18px 16px;
+      transform: none;
+    }
+
+    .kt-chapter__frames li {
+      width: calc(50% - 6px);
+      transform: rotate(var(--tilt, 0deg));
+    }
+
+    .kt-chapter__frames ul {
+      gap: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kt-watch {
+      transition: none;
+    }
+
+    .kt-watch:hover,
+    .kt-watch:focus-visible {
+      translate: 0 0;
+      box-shadow: 4px 4px 0 var(--kt-mv-accent);
+    }
+  }
+</style>

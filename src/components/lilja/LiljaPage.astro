@@ -1,0 +1,1169 @@
+---
+import { ArrowDown, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import {
+  kindLabel,
+  thumbFor,
+  videosFor,
+  type MusicVideo,
+} from '../../data/musicVideos';
+import { themeFor } from '../../data/mvThemes';
+import LiljaChapter from './LiljaChapter.astro';
+
+const lilja = bySlug.lilja;
+const next = bySlug.sumika;
+const videos = videosFor('lilja');
+
+const posterFor = (video: MusicVideo) => {
+  if (video.id === lilja.videoId) return lilja.stills[0].src;
+  const extra = lilja.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+---
+
+<main id="main" class="lilja-page">
+  <header class="lilja-hero" aria-labelledby="lilja-title">
+    <svg
+      class="lilja-cloud lilja-cloud--a"
+      viewBox="0 0 144 78"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M24 66C12 66 4 57 4 46c0-11 9-19 21-18 4-13 17-21 31-18 13-7 29 0 33 14 14 0 25 10 25 22 0 11-10 20-22 20Z"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <svg
+      class="lilja-cloud lilja-cloud--b"
+      viewBox="0 0 112 62"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M18 52C9 52 3 46 3 37c0-9 7-15 17-14 3-10 13-17 25-14 10-6 23 0 26 11 11 0 20 8 20 17 0 9-8 15-18 15Z"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+    <svg
+      class="lilja-cloud lilja-cloud--c"
+      viewBox="0 0 88 48"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M14 40C7 40 2 35 2 28c0-7 6-12 13-11 3-8 10-13 19-11 8-4 18 0 20 9 9 0 15 6 15 13 0 7-6 12-14 12Z"
+        vector-effect="non-scaling-stroke"></path>
+    </svg>
+
+    <div class="lilja-hero__bar">
+      <span>Lilja Katsuragi / 04</span>
+      <span class="lilja-hero__bar-mid">Sky desktop / Hatsuboshi Gakuen</span>
+      <span>Class 1-1</span>
+    </div>
+
+    <div class="lilja-hero__stage">
+      <div class="lilja-hero__copy">
+        <p class="lilja-kicker">Student 04 / Class 1-1</p>
+
+        <h1 class="lilja-hero__name" id="lilja-title">
+          <span>Lilja</span>
+          <span>Katsuragi</span>
+        </h1>
+
+        <p class="lilja-hero__jp" lang="ja">葛城 リーリヤ</p>
+        <p class="lilja-hero__cv">
+          <span>CV</span> Kana Hanaiwa <span lang="ja">花岩香奈</span>
+        </p>
+
+        <dl class="lilja-hero__facts">
+          <div>
+            <dt>Class</dt>
+            <dd>1-1</dd>
+          </div>
+          <div>
+            <dt>Image colour</dt>
+            <dd>White</dd>
+          </div>
+          <div>
+            <dt>Room</dt>
+            <dd>White line</dd>
+          </div>
+        </dl>
+
+        <blockquote class="lilja-hero__quote">
+          <p lang="ja">{lilja.quoteJp}</p>
+          <p>{lilja.quoteEn}</p>
+        </blockquote>
+
+        <div class="lilja-hero__links">
+          <a
+            class="lilja-link"
+            href={lilja.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official profile
+            <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+          <a class="lilja-link" href="#index">
+            Sky index
+            <ArrowDown size={15} strokeWidth={1.7} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <figure class="lilja-float lilja-hero__window">
+        <div class="lilja-float__bar">
+          <span>Portrait / 04</span>
+          <span class="lilja-float__status">
+            <span class="lilja-float__dot" aria-hidden="true"></span>
+            Sky desktop
+          </span>
+        </div>
+        <div class="lilja-float__body">
+          <img
+            src={lilja.portrait}
+            srcset={`${lilja.portraitSmall} 420w, ${lilja.portrait} 690w`}
+            sizes="(max-width: 900px) 86vw, 34vw"
+            width="690"
+            height="947"
+            alt={`Official portrait of ${lilja.nameEn}.`}
+            fetchpriority="high"
+            decoding="async"
+          />
+          <span class="lilja-float__num" aria-hidden="true">04</span>
+        </div>
+        <figcaption class="lilja-float__foot">
+          <span>Official portrait</span>
+          <span>White line</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="lilja-hero__track" aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 260"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id="lilja-track-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8f7ff" stop-opacity="0"></stop>
+            <stop offset="0.55" stop-color="#f8fdff" stop-opacity="0.7"></stop>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0.96"></stop>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="260" fill="url(#lilja-track-fade)"></rect>
+        <path
+          d="M0 54H1440"
+          stroke="rgba(26, 43, 58, 0.24)"
+          stroke-width="1"></path>
+        <g
+          stroke="#ffffff"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          opacity="0.92"
+        >
+          <path d="M-60 260 660 54"></path>
+          <path d="M240 260 684 54"></path>
+          <path d="M520 260 708 54"></path>
+          <path d="M800 260 732 54"></path>
+          <path d="M1080 260 756 54"></path>
+          <path d="M1380 260 780 54"></path>
+        </g>
+        <path
+          d="M660 260 720 54"
+          stroke="#8fc7ff"
+          stroke-width="2.4"
+          stroke-linecap="round"></path>
+        <path
+          d="M180 218Q720 194 1260 218"
+          stroke="#ffffff"
+          stroke-width="2"
+          fill="none"
+          opacity="0.6"></path>
+      </svg>
+    </div>
+  </header>
+
+  <section
+    class="lilja-index"
+    id="index"
+    aria-labelledby="lilja-index-title"
+    data-reveal
+  >
+    <header class="lilja-index__head">
+      <div>
+        <p class="lilja-kicker">Index / 13 windows</p>
+        <h2 class="lilja-index__title" id="lilja-index-title">Sky index.</h2>
+      </div>
+      <p class="lilja-index__intro">
+        Every official video with Lilja Katsuragi, arranged as a shelf of
+        windows. Open one to bring its window forward.
+      </p>
+    </header>
+
+    <ol class="lilja-index__grid">
+      {
+        videos.map((video, index) => {
+          const no = String(index + 1).padStart(2, '0');
+          const accent = themeFor(video.id).accent;
+          return (
+            <li
+              class="lilja-index__item"
+              style={`--tile-accent:${accent};`}
+            >
+              <a class="lilja-index__link" href={`#window-${video.id}`}>
+                <span class="lilja-index__bar">
+                  <span class="lilja-index__no">{no}</span>
+                  <span class="lilja-index__year">{video.year}</span>
+                  <span class="lilja-index__dot" aria-hidden="true" />
+                  <ArrowDown
+                    size={13}
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span class="lilja-index__thumb">
+                  <img
+                    src={posterFor(video)}
+                    alt=""
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="lilja-index__text">
+                  <span class="lilja-index__jp" lang="ja">
+                    {video.jp}
+                  </span>
+                  <span class="lilja-index__en">{video.en}</span>
+                  <span class="lilja-index__kind">
+                    {kindLabel[video.kind]}
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <p class="lilja-index__foot">13 of 13 / official sources only</p>
+  </section>
+
+  <div class="lilja-chapters">
+    {
+      videos.map((video, index) => (
+        <LiljaChapter
+          video={video}
+          index={index}
+          total={videos.length}
+          poster={posterFor(video)}
+        />
+      ))
+    }
+  </div>
+
+  <section
+    class="lilja-exit"
+    aria-labelledby="lilja-exit-title"
+    data-reveal
+  >
+    <p class="lilja-kicker">Exit / 出口</p>
+    <h2 class="lilja-exit__title" id="lilja-exit-title">
+      The sky, still open.
+    </h2>
+
+    <div class="lilja-exit__grid">
+      <blockquote class="lilja-exit__quote">
+        <p lang="ja">{lilja.quoteJp}</p>
+        <p>{lilja.quoteEn}</p>
+      </blockquote>
+
+      <div class="lilja-exit__next">
+        <p class="lilja-exit__label">Next student</p>
+        <a class="lilja-exit__next-link" href={`/${next.slug}`}>
+          <span class="lilja-exit__names">
+            <span lang="ja">{next.nameJp}</span>
+            <span>{next.nameEn}</span>
+          </span>
+          <ArrowRight size={18} strokeWidth={1.6} aria-hidden="true" />
+        </a>
+        <a class="lilja-exit__all" href="/">
+          All students
+          <span class="lilja-exit__all-jp" lang="ja">十四人</span>
+          <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+        <p class="lilja-exit__note">Student 04 of 14 / Class 1-1</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+  .lilja-page {
+    --lilja-high: #f6fcff;
+    --lilja-sky: #dff2ff;
+    --lilja-sky-mid: #cfe8fa;
+    --lilja-cloud: #ffffff;
+    --lilja-ink: #1a2b3a;
+    --lilja-ink-soft: rgba(26, 43, 58, 0.66);
+    --lilja-line: rgba(26, 43, 58, 0.16);
+    --lilja-line-strong: rgba(26, 43, 58, 0.32);
+    --lilja-accent: #8fc7ff;
+    --lilja-deep: #2b5d8a;
+    --lilja-radius: 16px;
+    --lilja-shadow: 0 36px 70px -54px rgba(43, 93, 138, 0.65);
+
+    overflow-x: clip;
+    background: var(--lilja-high);
+    color: var(--lilja-ink);
+    font-family: var(--font-latin);
+  }
+
+  .lilja-page a {
+    color: inherit;
+  }
+
+  .lilja-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-deep);
+  }
+
+  /* ---------- hero ---------- */
+
+  .lilja-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: 0 var(--margin);
+    background:
+      radial-gradient(90% 58% at 50% 0%, #ffffff 0, transparent 62%),
+      linear-gradient(
+        180deg,
+        #eaf7ff 0%,
+        var(--lilja-sky) 46%,
+        #effaff 78%,
+        #ffffff 100%
+      );
+  }
+
+  .lilja-hero__bar {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--lilja-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-hero__stage {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: center;
+    padding: clamp(28px, 5vh, 64px) 0 clamp(24px, 4vh, 48px);
+  }
+
+  .lilja-hero__copy {
+    position: relative;
+    z-index: 3;
+    min-width: 0;
+  }
+
+  .lilja-hero__name {
+    display: flex;
+    flex-direction: column;
+    margin: clamp(14px, 2vh, 26px) 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(3.8rem, 10.4vw, 10.5rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    text-wrap: nowrap;
+  }
+
+  .lilja-hero__name span {
+    display: block;
+  }
+
+  .lilja-hero__name span:last-child {
+    margin-left: 0.05em;
+  }
+
+  .lilja-hero__jp {
+    margin: 18px 0 0;
+    font-family: var(--font-jp);
+    font-size: clamp(0.96rem, 1.15vw, 1.14rem);
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    line-height: 1.4;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-hero__cv {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-hero__cv > span:first-child {
+    color: var(--lilja-deep);
+  }
+
+  .lilja-hero__cv > span[lang='ja'] {
+    font-family: var(--font-jp);
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  .lilja-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    margin: clamp(18px, 2.6vh, 28px) 0 0;
+  }
+
+  .lilja-hero__facts div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lilja-hero__facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--lilja-deep);
+  }
+
+  .lilja-hero__facts dd {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .lilja-hero__quote {
+    max-width: 42ch;
+    margin: clamp(24px, 4vh, 42px) 0 0;
+    padding-left: 18px;
+    border-left: 1px solid var(--lilja-deep);
+  }
+
+  .lilja-hero__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1rem, 1.3vw, 1.18rem);
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+
+  .lilja-hero__quote p:last-child {
+    margin: 8px 0 0;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin-top: clamp(22px, 3vh, 34px);
+  }
+
+  .lilja-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--lilja-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      color 0.2s linear,
+      border-color 0.2s linear;
+  }
+
+  .lilja-link:hover,
+  .lilja-link:focus-visible {
+    color: var(--lilja-deep);
+    border-color: var(--lilja-deep);
+  }
+
+  /* ---------- floating sky windows ---------- */
+
+  .lilja-float {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--lilja-line-strong);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 44px 84px -54px rgba(43, 93, 138, 0.62),
+      0 1px 0 #ffffff inset;
+  }
+
+  .lilja-hero__window {
+    width: min(100%, 440px);
+    justify-self: end;
+    animation: lilja-float 14s ease-in-out infinite;
+  }
+
+  .lilja-float__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--lilja-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-float__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .lilja-float__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--lilja-accent);
+    box-shadow: 0 0 0 3px rgba(143, 199, 255, 0.28);
+  }
+
+  .lilja-float__body {
+    position: relative;
+    margin: 8px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #f7fcff, #dff2ff);
+  }
+
+  .lilja-float__body img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 690 / 947;
+    object-fit: cover;
+    object-position: 50% 10%;
+  }
+
+  .lilja-float__num {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 4px 9px;
+    border: 1px solid var(--lilja-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-float__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px 11px;
+    border-top: 1px solid var(--lilja-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  /* ---------- clouds and track ---------- */
+
+  .lilja-cloud {
+    position: absolute;
+    z-index: 1;
+    fill: rgba(255, 255, 255, 0.66);
+    stroke: rgba(43, 93, 138, 0.16);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+
+  .lilja-cloud--a {
+    top: 13%;
+    left: 3%;
+    width: clamp(120px, 15vw, 230px);
+    animation: lilja-drift 18s ease-in-out infinite;
+  }
+
+  .lilja-cloud--b {
+    top: 31%;
+    right: 1%;
+    width: clamp(90px, 10vw, 160px);
+    opacity: 0.82;
+    animation: lilja-drift 22s ease-in-out infinite reverse;
+  }
+
+  .lilja-cloud--c {
+    bottom: 24%;
+    left: 43%;
+    width: clamp(70px, 8vw, 120px);
+    opacity: 0.5;
+  }
+
+  .lilja-hero__track {
+    position: relative;
+    z-index: 2;
+    margin: 0 calc(var(--margin) * -1);
+    height: clamp(110px, 20vh, 220px);
+    overflow: hidden;
+    border-top: 1px solid var(--lilja-line);
+  }
+
+  .lilja-hero__track svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---------- index ---------- */
+
+  .lilja-index {
+    position: relative;
+    overflow: clip;
+    padding: clamp(64px, 9vw, 140px) var(--margin) clamp(86px, 12vw, 180px);
+    border-top: 1px solid var(--lilja-line);
+    background: linear-gradient(180deg, #f7fcff, #eaf7ff 58%, #f6fcff);
+  }
+
+  .lilja-index::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      90deg,
+      var(--lilja-line) 1px,
+      transparent 1px
+    );
+    background-size: 25% 100%;
+    opacity: 0.35;
+  }
+
+  .lilja-index[data-reveal],
+  .lilja-exit[data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+  }
+
+  .lilja-index[data-reveal].is-in,
+  .lilja-exit[data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.no-js) .lilja-index,
+  :global(.no-js) .lilja-exit {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lilja-index__head {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(20px, 3vw, 48px);
+    align-items: end;
+    padding-bottom: clamp(24px, 3vw, 40px);
+    border-bottom: 1px solid var(--lilja-line-strong);
+  }
+
+  .lilja-index__title {
+    margin: 12px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(2.6rem, 6.2vw, 6.8rem);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+  }
+
+  .lilja-index__intro {
+    max-width: 46ch;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--lilja-ink-soft);
+    text-wrap: pretty;
+  }
+
+  .lilja-index__grid {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    margin: clamp(34px, 5vw, 64px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+    align-items: start;
+  }
+
+  .lilja-index__item {
+    min-width: 0;
+  }
+
+  .lilja-index__item:nth-child(3n + 2) {
+    margin-top: 30px;
+  }
+
+  .lilja-index__item:nth-child(3n) {
+    margin-top: 14px;
+  }
+
+  .lilja-index__link {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--lilja-line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow:
+      0 26px 50px -44px rgba(43, 93, 138, 0.55),
+      0 1px 0 #ffffff inset;
+    text-decoration: none;
+    transition:
+      transform 0.3s var(--ease),
+      border-color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+
+  .lilja-index__link:hover,
+  .lilja-index__link:focus-visible {
+    transform: translateY(-5px);
+    border-color: color-mix(
+      in srgb,
+      var(--tile-accent) 55%,
+      var(--lilja-ink)
+    );
+    box-shadow:
+      0 34px 60px -42px rgba(43, 93, 138, 0.6),
+      0 1px 0 #ffffff inset;
+  }
+
+  .lilja-index__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--lilja-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-index__no {
+    color: var(--lilja-deep);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lilja-index__year {
+    margin-right: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lilja-index__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--tile-accent);
+  }
+
+  .lilja-index__thumb {
+    display: block;
+    margin: 6px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 9px;
+    background: linear-gradient(140deg, #eaf7ff, #cfe8fa);
+  }
+
+  .lilja-index__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lilja-index__text {
+    display: grid;
+    gap: 2px;
+    padding: 5px 13px 14px;
+  }
+
+  .lilja-index__jp {
+    font-family: var(--font-jp);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-index__en {
+    font-size: 1.04rem;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .lilja-index__kind {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-index__foot {
+    position: relative;
+    z-index: 1;
+    margin: clamp(36px, 5vw, 64px) 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  /* ---------- exit ---------- */
+
+  .lilja-exit {
+    position: relative;
+    overflow: clip;
+    padding: clamp(64px, 9vw, 130px) var(--margin) clamp(72px, 10vw, 150px);
+    border-top: 1px solid var(--lilja-line-strong);
+    background:
+      radial-gradient(60% 46% at 82% 10%, #ffffff, transparent 70%),
+      linear-gradient(180deg, #f6fcff, #e3f4ff 68%, #dff2ff);
+  }
+
+  .lilja-exit::before {
+    content: '';
+    position: absolute;
+    left: var(--margin);
+    right: var(--margin);
+    top: 0;
+    height: 1px;
+    background: var(--lilja-line);
+    pointer-events: none;
+  }
+
+  .lilja-exit__title {
+    max-width: 14ch;
+    margin: 12px 0 0;
+    font-family: var(--font-latin);
+    font-size: clamp(3rem, 7.2vw, 8rem);
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .lilja-exit__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: end;
+    margin-top: clamp(30px, 4.4vw, 58px);
+  }
+
+  .lilja-exit__quote {
+    max-width: 46ch;
+    margin: 0;
+    padding-left: 20px;
+    border-left: 2px solid var(--lilja-accent);
+  }
+
+  .lilja-exit__quote p:first-child {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: clamp(1.1rem, 1.5vw, 1.38rem);
+    font-weight: 500;
+    line-height: 1.9;
+  }
+
+  .lilja-exit__quote p:last-child {
+    margin: 10px 0 0;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-exit__next {
+    padding: clamp(20px, 2.6vw, 30px);
+    border: 1px solid var(--lilja-line-strong);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 34px 64px -52px rgba(43, 93, 138, 0.6),
+      0 1px 0 #ffffff inset;
+  }
+
+  .lilja-exit__label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-deep);
+  }
+
+  .lilja-exit__next-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--lilja-line);
+    text-decoration: none;
+    transition: color 0.2s linear;
+  }
+
+  .lilja-exit__next-link:hover,
+  .lilja-exit__next-link:focus-visible {
+    color: var(--lilja-deep);
+  }
+
+  .lilja-exit__names {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .lilja-exit__names span:first-child {
+    font-family: var(--font-jp);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-exit__names span:last-child {
+    font-size: 1.22rem;
+    line-height: 1.3;
+  }
+
+  .lilja-exit__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.2s linear;
+  }
+
+  .lilja-exit__all:hover,
+  .lilja-exit__all:focus-visible {
+    color: var(--lilja-deep);
+  }
+
+  .lilja-exit__all-jp {
+    font-family: var(--font-jp);
+    letter-spacing: 0.08em;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-exit__note {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  /* ---------- motion ---------- */
+
+  @keyframes lilja-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(10px, -8px, 0);
+    }
+  }
+
+  @keyframes lilja-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  /* ---------- tablet and mobile ---------- */
+
+  @media (max-width: 900px) {
+    .lilja-hero {
+      min-height: auto;
+    }
+
+    .lilja-hero__stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(30px, 6vw, 48px);
+      padding-top: clamp(26px, 5vh, 46px);
+    }
+
+    .lilja-hero__name {
+      font-size: clamp(3.8rem, 13vw, 8.6rem);
+    }
+
+    .lilja-hero__window {
+      justify-self: start;
+      width: min(100%, 420px);
+      animation: none;
+    }
+
+    .lilja-index__head,
+    .lilja-exit__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lilja-index__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lilja-index__item:nth-child(3n + 2),
+    .lilja-index__item:nth-child(3n) {
+      margin-top: 0;
+    }
+
+    .lilja-index__item:nth-child(2n) {
+      margin-top: 22px;
+    }
+
+    .lilja-exit__grid {
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .lilja-hero__bar-mid {
+      display: none;
+    }
+
+    .lilja-cloud--c {
+      display: none;
+    }
+
+    .lilja-hero__track {
+      height: 130px;
+    }
+
+    .lilja-index__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lilja-index__item:nth-child(2n) {
+      margin-top: 0;
+    }
+
+    .lilja-index__title {
+      font-size: clamp(2.4rem, 13vw, 3.2rem);
+    }
+
+    .lilja-exit__title {
+      font-size: clamp(2.7rem, 12.4vw, 3.6rem);
+    }
+
+    .lilja-hero__facts {
+      gap: 8px 22px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .lilja-hero__name {
+      font-size: 18vw;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lilja-page *,
+    .lilja-page *::before,
+    .lilja-page *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .lilja-index[data-reveal],
+    .lilja-index[data-reveal].is-in,
+    .lilja-exit[data-reveal],
+    .lilja-exit[data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,756 @@
+---
+import { Fish } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+};
+
+const { video, index, total, poster } = Astro.props;
+
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+const layout = ['wide', 'tall', 'split', 'low'][index % 4];
+const isSignature = video.id === bySlug.misuzu.videoId;
+
+const names = video.appearsIn
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+const others = names.filter((name) => name !== 'Misuzu Hataya');
+
+const company =
+  video.kind === 'solo'
+    ? 'Misuzu Hataya'
+    : video.kind === 'shared'
+      ? `Misuzu Hataya with ${others.join(', ')}`
+      : video.kind === 'ensemble'
+        ? 'Misuzu Hataya with the Hatsuboshi Gakuen cast'
+        : 'Misuzu Hataya / official remix';
+
+const note =
+  mvNotes[video.id] ??
+  (video.kind === 'shared'
+    ? `A shared music video with ${others.join(' / ')}.`
+    : video.kind === 'ensemble'
+      ? 'A Hatsuboshi Gakuen ensemble music video with the full cast.'
+      : video.kind === 'remix'
+        ? `An official remix of ${video.en}.`
+        : `An official solo music video for ${video.en}.`);
+
+const exits: Record<string, string> = {
+  E74wm1P6CPI: 'Follow Tsukinokame into the water',
+  'AbxzlgJTM-I': 'Lift the veil from the surface',
+  X1xcOhkgc4c: 'Follow the night current down',
+  j38KXTf08Rs: 'Enter the shared tank',
+  qmTXRvV7Dk4: 'Carry the brass current outward',
+  ebTsJRw7e0c: 'Open the shared water',
+  BLkCR5h_Sv4: 'Follow the constellation down',
+  l1T_2zCHTk0: 'Enter the ensemble tank',
+  O9oCfxSJXTY: 'Take the scrap current to the source',
+  'TZ7LwdN--FI': 'Open the ensemble mark',
+  yYxEvHKhQCA: 'Open the official remix',
+};
+
+const exit = exits[video.id] ?? `Open ${video.en} at the source`;
+
+const palette = [
+  { name: 'Depth', value: theme.field },
+  { name: 'Shade', value: theme.ink },
+  { name: 'Glow', value: theme.accent },
+  { name: 'Frost', value: theme.accent2 },
+];
+
+const style = [`--aq-tone:${theme.field}`, `--aq-glow:${theme.accent}`].join(';');
+const titleId = `tank-title-${video.id}`;
+---
+
+<article
+  class:list={['aq-ch', `aq-ch--${layout}`]}
+  id={`tank-${video.id}`}
+  style={style}
+  aria-labelledby={titleId}
+>
+  <span class="aq-ch__ghost" aria-hidden="true">{no}</span>
+
+  <header class="aq-ch__meta">
+    <span class="aq-ch__tank-no">Tank {no} / {total}</span>
+    <span>{kindLabel[video.kind]}</span>
+    <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+  </header>
+
+  <div class="aq-ch__grid">
+    <figure class="aq-ch__tank">
+      <div class="aq-ch__water">
+        <MvMedia
+          image={poster}
+          loop={loop}
+          alt={`Official still from ${video.en}.`}
+          eager={index === 0}
+        />
+        <span class="aq-ch__caustic" aria-hidden="true"></span>
+        <span class="aq-ch__waterline" aria-hidden="true"></span>
+        <span class="aq-ch__sheen" aria-hidden="true"></span>
+      </div>
+      <figcaption class="aq-ch__caption">
+        <span>{isSignature ? 'Signature tank' : `Tank ${no}`}</span>
+        <span>{video.year}</span>
+      </figcaption>
+    </figure>
+
+    <div class="aq-ch__card">
+      <p class="aq-ch__company">{company}</p>
+
+      <h3 class="aq-ch__title" id={titleId}>
+        <span class="aq-ch__title-jp" lang="ja">{video.jp}</span>
+        {video.jp !== video.en && <span class="aq-ch__title-en">{video.en}</span>}
+      </h3>
+
+      <p class="aq-ch__note">{note}</p>
+
+      <div class="aq-ch__sample">
+        <p class="aq-ch__sample-label">Water sample</p>
+        <ul class="aq-ch__samples">
+          {
+            palette.map(({ name, value }) => (
+              <li>
+                <span class="aq-ch__chip" style={`--sample:${value}`} aria-hidden="true" />
+                <span class="aq-ch__sample-name">{name}</span>
+                <span class="aq-ch__sample-hex">{value}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <a
+        class="aq-ch__exit"
+        href={`https://www.youtube.com/watch?v=${video.id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="aq-ch__exit-icon" aria-hidden="true">
+          <Fish size={16} strokeWidth={1.4} />
+        </span>
+        <span class="aq-ch__exit-body">
+          <span class="aq-ch__exit-kicker">Current {no} / Official video</span>
+          <span class="aq-ch__exit-text">{exit}</span>
+        </span>
+      </a>
+    </div>
+
+    {
+      frames.length > 0 && (
+        <div class="aq-ch__plates">
+          <p class="aq-ch__plates-label">
+            Selected frames <span>/ {String(frames.length).padStart(2, '0')}</span>
+          </p>
+          <div class="aq-ch__plate-grid">
+            {frames.map((frame, frameIndex) => (
+              <figure>
+                <img
+                  src={frame}
+                  alt={`Selected frame ${frameIndex + 1} from ${video.en}.`}
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .aq-ch {
+    position: relative;
+    padding: clamp(26px, 3.8vw, 58px) var(--margin) clamp(40px, 5.2vw, 86px);
+    background:
+      radial-gradient(
+        ellipse 60% 44% at 82% 0%,
+        color-mix(in srgb, var(--aq-tone, #0a1440) 24%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(ellipse 48% 40% at 6% 100%, rgba(18, 70, 128, 0.28), transparent 68%),
+      linear-gradient(180deg, #060d2c 0%, #04081d 100%);
+    border-top: 1px solid rgba(190, 220, 255, 0.14);
+    color: var(--aq-moon);
+    overflow: clip;
+    isolation: isolate;
+    scroll-margin-top: 24px;
+  }
+
+  .aq-ch::before {
+    content: '';
+    position: absolute;
+    inset: -30% -12%;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 18% 7% at 26% 30%, rgba(127, 227, 255, 0.1), transparent 70%),
+      radial-gradient(ellipse 13% 6% at 68% 22%, rgba(140, 210, 255, 0.08), transparent 70%),
+      radial-gradient(ellipse 22% 8% at 48% 72%, rgba(120, 200, 255, 0.07), transparent 70%),
+      radial-gradient(ellipse 15% 6% at 86% 64%, rgba(160, 235, 255, 0.07), transparent 70%);
+    filter: blur(10px);
+    animation: aq-drift 34s ease-in-out infinite alternate;
+  }
+
+  .aq-ch__ghost {
+    position: absolute;
+    right: -1%;
+    bottom: -5%;
+    z-index: 0;
+    font-family: var(--aq-serif);
+    font-size: clamp(12rem, 27vw, 28rem);
+    font-weight: 400;
+    line-height: 0.7;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(190, 220, 255, 0.12);
+    pointer-events: none;
+  }
+
+  .aq-ch--split .aq-ch__ghost,
+  .aq-ch--low .aq-ch__ghost {
+    inset: 4% -1% auto auto;
+  }
+
+  .aq-ch__meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 26px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(190, 220, 255, 0.2);
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.2em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(207, 233, 255, 0.56);
+  }
+
+  .aq-ch__tank-no {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--aq-cyan);
+  }
+
+  .aq-ch__tank-no::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--aq-cyan);
+  }
+
+  .aq-ch__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: clamp(20px, 2.8vw, 42px);
+    padding-top: clamp(22px, 3vw, 38px);
+    align-items: start;
+  }
+
+  .aq-ch--wide .aq-ch__grid {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    grid-template-areas:
+      'tank card'
+      'plates plates';
+  }
+
+  .aq-ch--tall .aq-ch__grid {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    grid-template-areas:
+      'card tank'
+      'plates tank';
+  }
+
+  .aq-ch--split .aq-ch__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      'tank tank'
+      'card plates';
+  }
+
+  .aq-ch--low .aq-ch__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+      'tank card'
+      'tank plates';
+  }
+
+  .aq-ch__tank {
+    position: relative;
+    grid-area: tank;
+    margin: 0;
+    align-self: stretch;
+    border: 1px solid rgba(190, 220, 255, 0.32);
+    background: #040a24;
+    box-shadow:
+      0 46px 120px -70px rgba(70, 150, 255, 0.8),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .aq-ch__tank::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    z-index: 5;
+    border: 1px solid rgba(207, 233, 255, 0.12);
+    pointer-events: none;
+  }
+
+  .aq-ch__water {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #040a24;
+  }
+
+  .aq-ch--tall .aq-ch__water,
+  .aq-ch--low .aq-ch__water {
+    height: 100%;
+    min-height: clamp(420px, 46vw, 620px);
+    aspect-ratio: auto;
+  }
+
+  .aq-ch--split .aq-ch__water {
+    aspect-ratio: 2.15 / 1;
+  }
+
+  .aq-ch__water :global(img),
+  .aq-ch__water :global(video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 44%;
+  }
+
+  .aq-ch__caustic {
+    position: absolute;
+    inset: -18%;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(ellipse 16% 9% at 22% 26%, rgba(190, 240, 255, 0.26), transparent 70%),
+      radial-gradient(ellipse 12% 7% at 66% 16%, rgba(140, 210, 255, 0.2), transparent 70%),
+      radial-gradient(ellipse 20% 10% at 44% 68%, rgba(150, 225, 255, 0.16), transparent 70%),
+      radial-gradient(ellipse 14% 8% at 84% 76%, rgba(190, 240, 255, 0.18), transparent 70%);
+    filter: blur(7px);
+    animation: aq-caustic 28s ease-in-out infinite alternate;
+  }
+
+  .aq-ch__waterline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    height: 20px;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(207, 233, 255, 0.1), transparent);
+    border-top: 1px solid rgba(207, 233, 255, 0.5);
+    box-shadow:
+      0 1px 0 rgba(127, 227, 255, 0.18),
+      0 12px 24px -10px rgba(127, 227, 255, 0.3);
+  }
+
+  .aq-ch__sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(
+      112deg,
+      rgba(234, 244, 255, 0.16) 0%,
+      transparent 16%,
+      transparent 76%,
+      rgba(127, 227, 255, 0.08) 100%
+    );
+    box-shadow: inset 0 0 0 1px rgba(234, 244, 255, 0.1);
+  }
+
+  .aq-ch__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border-top: 1px solid rgba(190, 220, 255, 0.22);
+    background: rgba(4, 10, 36, 0.7);
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(207, 233, 255, 0.66);
+  }
+
+  .aq-ch__card {
+    position: relative;
+    grid-area: card;
+    align-self: center;
+    padding: clamp(20px, 2.5vw, 34px);
+    border: 1px solid rgba(190, 220, 255, 0.22);
+    background: linear-gradient(158deg, rgba(190, 220, 255, 0.09), rgba(6, 13, 40, 0.74) 58%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.05);
+    backdrop-filter: blur(14px) saturate(1.05);
+    box-shadow: 0 30px 80px -60px rgba(70, 150, 255, 0.6);
+  }
+
+  .aq-ch__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 62px;
+    height: 2px;
+    background: color-mix(in srgb, var(--aq-glow, #7fe3ff) 72%, #cfeeff 28%);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--aq-glow, #7fe3ff) 55%, transparent);
+  }
+
+  .aq-ch--split .aq-ch__card {
+    align-self: stretch;
+  }
+
+  .aq-ch__company {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-ch__title {
+    margin: 14px 0 0;
+    font-family: var(--aq-serif);
+    font-size: clamp(2.5rem, 4.5vw, 5.2rem);
+    font-weight: 400;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    color: var(--aq-moon);
+    text-wrap: balance;
+  }
+
+  .aq-ch__title-jp {
+    display: block;
+    margin-bottom: 10px;
+    font-family: var(--font-jp);
+    font-size: clamp(0.98rem, 1.3vw, 1.28rem);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    color: rgba(207, 233, 255, 0.78);
+  }
+
+  .aq-ch__title-en {
+    display: block;
+  }
+
+  .aq-ch__note {
+    max-width: 44ch;
+    margin: 18px 0 0;
+    font-family: var(--aq-serif);
+    font-size: clamp(1rem, 1.08vw, 1.1rem);
+    line-height: 1.64;
+    color: rgba(207, 233, 255, 0.76);
+  }
+
+  .aq-ch__sample {
+    margin-top: 24px;
+  }
+
+  .aq-ch__sample-label,
+  .aq-ch__plates-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(207, 233, 255, 0.44);
+  }
+
+  .aq-ch__samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 18px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .aq-ch__samples li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .aq-ch__chip {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    border: 1px solid rgba(234, 244, 255, 0.5);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.7), transparent 46%),
+      var(--sample);
+    box-shadow: 0 0 9px color-mix(in srgb, var(--sample) 55%, transparent);
+  }
+
+  .aq-ch__sample-name {
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(207, 233, 255, 0.66);
+  }
+
+  .aq-ch__sample-hex {
+    font-family: var(--font-mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(207, 233, 255, 0.4);
+  }
+
+  .aq-ch__exit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(190, 220, 255, 0.18);
+    color: var(--aq-moon);
+    text-decoration: none;
+    transition: translate 0.25s ease;
+  }
+
+  .aq-ch__exit:hover,
+  .aq-ch__exit:focus-visible {
+    color: var(--aq-moon);
+    translate: 4px 0;
+  }
+
+  .aq-ch__exit-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border: 1px solid rgba(190, 220, 255, 0.3);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 32%, rgba(127, 227, 255, 0.18), transparent 70%);
+    color: var(--aq-cyan);
+    transition:
+      background 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .aq-ch__exit:hover .aq-ch__exit-icon {
+    background: rgba(127, 227, 255, 0.16);
+    box-shadow: 0 0 22px rgba(127, 227, 255, 0.28);
+  }
+
+  .aq-ch__exit-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .aq-ch__exit-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.45rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aq-cyan);
+  }
+
+  .aq-ch__exit-text {
+    font-family: var(--aq-serif);
+    font-size: 0.98rem;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--aq-moon);
+  }
+
+  .aq-ch__plates {
+    grid-area: plates;
+    align-self: end;
+  }
+
+  .aq-ch__plates-label {
+    margin-bottom: 10px;
+  }
+
+  .aq-ch__plates-label span {
+    color: rgba(207, 233, 255, 0.3);
+  }
+
+  .aq-ch__plate-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1vw, 14px);
+  }
+
+  .aq-ch--tall .aq-ch__plate-grid,
+  .aq-ch--low .aq-ch__plate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aq-ch__plate-grid figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(190, 220, 255, 0.2);
+    background: #040a24;
+  }
+
+  .aq-ch__plate-grid img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .aq-ch__plate-grid figure:hover img {
+    transform: scale(1.05);
+  }
+
+  @keyframes aq-drift {
+    from {
+      transform: translate3d(-1.5%, -1%, 0) scale(1.02);
+    }
+    to {
+      transform: translate3d(1.5%, 1.5%, 0) scale(1.05);
+    }
+  }
+
+  @keyframes aq-caustic {
+    from {
+      transform: translate3d(-1%, -1%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(1.5%, 1%, 0) scale(1.04);
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .aq-ch--wide .aq-ch__grid,
+    .aq-ch--tall .aq-ch__grid,
+    .aq-ch--split .aq-ch__grid,
+    .aq-ch--low .aq-ch__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'tank'
+        'card'
+        'plates';
+    }
+
+    .aq-ch--tall .aq-ch__water,
+    .aq-ch--low .aq-ch__water,
+    .aq-ch--split .aq-ch__water {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .aq-ch--tall .aq-ch__plate-grid,
+    .aq-ch--low .aq-ch__plate-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .aq-ch__card,
+    .aq-ch--split .aq-ch__card {
+      align-self: start;
+      max-width: 58ch;
+    }
+
+    .aq-ch--split .aq-ch__ghost,
+    .aq-ch--low .aq-ch__ghost {
+      inset: auto -1% -5% auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .aq-ch {
+      padding-top: 24px;
+    }
+
+    .aq-ch__meta {
+      gap: 4px 16px;
+      font-size: 0.48rem;
+      letter-spacing: 0.16em;
+    }
+
+    .aq-ch__meta > span:nth-child(2) {
+      display: none;
+    }
+
+    .aq-ch__title {
+      font-size: clamp(2.15rem, 8.8vw, 3.2rem);
+    }
+
+    .aq-ch__note {
+      font-size: 1rem;
+    }
+
+    .aq-ch__plate-grid,
+    .aq-ch--tall .aq-ch__plate-grid,
+    .aq-ch--low .aq-ch__plate-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aq-ch__exit-text {
+      font-size: 0.92rem;
+    }
+
+    .aq-ch__samples {
+      gap: 8px 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aq-ch::before,
+    .aq-ch__caustic {
+      animation: none;
+    }
+
+    .aq-ch__exit,
+    .aq-ch__exit-icon,
+    .aq-ch__plate-grid img {
+      transition: none;
+    }
+
+    .aq-ch__plate-grid figure:hover img {
+      transform: none;
+    }
+  }
+</style>

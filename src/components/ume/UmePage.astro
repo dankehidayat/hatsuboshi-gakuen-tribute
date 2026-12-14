@@ -1,0 +1,1425 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, thumbFor, videosFor } from '../../data/musicVideos';
+import UmeChapter from './UmeChapter.astro';
+
+const ume = bySlug.ume;
+const videos = videosFor('ume');
+const total = videos.length;
+const portrait = ume.portrait;
+const portraitSmall = ume.portraitSmall;
+const signatureId = ume.videoId;
+
+const groupOrder = ['solo', 'shared', 'ensemble', 'remix'] as const;
+const groupTitle: Record<(typeof groupOrder)[number], string> = {
+  solo: 'Solo',
+  shared: 'Shared',
+  ensemble: 'Ensemble',
+  remix: 'Official remix',
+};
+
+const groups = groupOrder
+  .map((kind) => ({
+    kind,
+    title: groupTitle[kind],
+    items: videos.filter((video) => video.kind === kind),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const numberFor = new Map(videos.map((video, index) => [video.id, index + 1]));
+const isJapanese = (value: string) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(value);
+
+const posterFor = (video: (typeof videos)[number]) => {
+  if (video.id === signatureId) return ume.stills[0].src;
+  const extra = ume.moreWorks?.find((work) => work.videoId === video.id);
+  if (extra) return extra.stills[0].src;
+  return thumbFor(video.id);
+};
+---
+
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800;900&display=swap');
+</style>
+
+<main id="main" class="ume-page">
+  <header class="ume-hero" aria-labelledby="ume-title">
+    <span class="ume-hero__ghost" aria-hidden="true">08</span>
+    <span class="ume-hero__speed" aria-hidden="true"></span>
+
+    <div class="ume-hero__inner">
+      <div class="ume-hero__top">
+        <span>Hatsuboshi Gakuen / Sports festival</span>
+        <span>Lane 08</span>
+        <span>Class 1-2</span>
+      </div>
+
+      <div class="ume-hero__grid">
+        <div class="ume-hero__copy">
+          <p class="ume-hero__chip">
+            <span class="ume-hero__chip-dot" aria-hidden="true"></span>
+            Orange team / Rice ball lunchbox
+          </p>
+
+          <h1 class="ume-hero__name" id="ume-title">
+            <span class="ume-hero__name-first">Ume</span>
+            <span class="ume-hero__name-second">Hanami</span>
+          </h1>
+
+          <p class="ume-hero__jp" lang="ja">花海 佑芽</p>
+
+          <p class="ume-hero__lede">
+            A first-year in Class 1-2. Sport and massage are her listed skills.
+            Her goal is on the record, and she says it plainly.
+          </p>
+
+          <blockquote class="ume-hero__quote">
+            <span class="ume-hero__quote-tag">Ume says</span>
+            <p class="ume-hero__quote-jp" lang="ja">
+              「あたしの夢は、お姉ちゃんに勝つことです！」
+            </p>
+            <p class="ume-hero__quote-en">My dream is to beat my big sister.</p>
+          </blockquote>
+
+          <dl class="ume-stats">
+            <div class="ume-stats__cell">
+              <dt>CV</dt>
+              <dd>Ayane Matsuda <span lang="ja">松田彩音</span></dd>
+            </div>
+            <div class="ume-stats__cell">
+              <dt>Class</dt>
+              <dd>1-2</dd>
+            </div>
+            <div class="ume-stats__cell ume-stats__cell--wide">
+              <dt>Signature</dt>
+              <dd>The Rolling Riceball</dd>
+            </div>
+          </dl>
+
+          <a
+            class="ume-hero__profile"
+            href={ume.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official profile
+            <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+          </a>
+        </div>
+
+        <figure class="ume-board">
+          <div class="ume-board__bulbs" aria-hidden="true">
+            {Array.from({ length: 10 }).map(() => <span />)}
+          </div>
+
+          <div class="ume-board__head">
+            <span>Hatsuboshi Field</span>
+            <span>08</span>
+          </div>
+
+          <div class="ume-board__screen">
+            <img
+              src={portrait}
+              srcset={`${portraitSmall} 420w, ${portrait} 690w`}
+              sizes="(max-width: 900px) 88vw, 34vw"
+              width="690"
+              height="947"
+              alt={`Official portrait of ${ume.nameEn}.`}
+              fetchpriority="high"
+              decoding="async"
+            />
+            <span class="ume-board__scan" aria-hidden="true"></span>
+          </div>
+
+          <div class="ume-board__digits">
+            <span class="ume-board__name">Ume Hanami</span>
+            <span class="ume-board__num">08</span>
+          </div>
+
+          <figcaption class="ume-board__foot">
+            <span>Class 1-2</span>
+            <span>Orange</span>
+            <span>Lane 08</span>
+          </figcaption>
+
+          <span class="ume-onigiri ume-board__onigiri" aria-hidden="true">
+            <span class="ume-onigiri__rice"></span>
+            <span class="ume-onigiri__nori"></span>
+          </span>
+        </figure>
+      </div>
+
+      <div class="ume-hero__ticker" aria-hidden="true">
+        <div class="ume-hero__ticker-track">
+          <span>Ume Hanami</span>
+          <span>08</span>
+          <span>Orange team</span>
+          <span>Rice ball lunchbox</span>
+          <span>The Rolling Riceball</span>
+          <span>Ume Hanami</span>
+          <span>08</span>
+          <span>Orange team</span>
+          <span>Rice ball lunchbox</span>
+          <span>The Rolling Riceball</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="ume-menu" id="menu" aria-labelledby="ume-menu-title">
+    <div class="ume-menu__inner">
+      <aside class="ume-menu__side">
+        <p class="ume-menu__kicker">Lunch menu / {total} items</p>
+        <h2 class="ume-menu__title" id="ume-menu-title">Today's lunchbox.</h2>
+        <p class="ume-menu__lede">
+          Every official music video featuring Ume Hanami, served in four
+          courses.
+        </p>
+
+        <div class="ume-menu__badge" aria-hidden="true">
+          <span>{total}</span>
+          <span>items</span>
+        </div>
+
+        <p class="ume-menu__foot">Class 1-2 / Orange / Lane 08</p>
+      </aside>
+
+      <div class="ume-menu__board">
+        <div class="ume-menu__board-top">
+          <span>Hatsuboshi lunch menu</span>
+          <span>Lane 08</span>
+        </div>
+
+        {
+          groups.map((group, groupIndex) => (
+            <section class="ume-menu__group">
+              <h3 class="ume-menu__group-title">
+                <span class="ume-menu__group-no">
+                  {String(groupIndex + 1).padStart(2, '0')}
+                </span>
+                <span>{group.title}</span>
+                <span class="ume-menu__group-count">
+                  {String(group.items.length).padStart(2, '0')}
+                </span>
+              </h3>
+
+              <ol class="ume-menu__list">
+                {group.items.map((video) => {
+                  const no = String(numberFor.get(video.id) ?? 0).padStart(2, '0');
+                  const signature = video.id === signatureId;
+                  return (
+                    <li>
+                      <a class="ume-menu__row" href={`#box-${video.id}`}>
+                        <span class="ume-menu__no">{no}</span>
+                        <img
+                          class="ume-menu__thumb"
+                          src={thumbFor(video.id)}
+                          alt=""
+                          width="640"
+                          height="360"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <span class="ume-menu__titles">
+                          {video.jp !== video.en ? (
+                            <>
+                              <span
+                                class="ume-menu__jp"
+                                lang={isJapanese(video.jp) ? 'ja' : undefined}
+                              >
+                                {video.jp}
+                              </span>
+                              <span class="ume-menu__en">{video.en}</span>
+                            </>
+                          ) : (
+                            <span class="ume-menu__jp">{video.en}</span>
+                          )}
+                        </span>
+                        <span class="ume-menu__meta">
+                          {signature && <span class="ume-menu__flag">Signature</span>}
+                          <span>{kindLabel[video.kind]}</span>
+                          <span>{video.year}</span>
+                        </span>
+                        <span class="ume-menu__go" aria-hidden="true">
+                          <ArrowRight size={16} strokeWidth={1.8} />
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ume-events" aria-label="Ume Hanami music video events">
+    <div class="ume-events__inner">
+      <div class="ume-events__banner" aria-hidden="true">
+        <span>Start list</span>
+        <span>{total} events</span>
+        <span>Lane 08</span>
+      </div>
+
+      {
+        videos.map((video, index) => (
+          <UmeChapter
+            video={video}
+            index={index}
+            total={total}
+            poster={posterFor(video)}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="ume-close" aria-labelledby="ume-close-title">
+    <div class="ume-close__inner">
+      <div class="ume-close__copy">
+        <p class="ume-close__kicker">Final score</p>
+        <h2 class="ume-close__title" id="ume-close-title">
+          The goal stays on the board.
+        </h2>
+        <p class="ume-close__text">
+          Ume Hanami, Class 1-2. Orange, rice ball, and a promise to beat her
+          big sister.
+        </p>
+      </div>
+
+      <nav class="ume-close__nav" aria-label="Ume Hanami page links">
+        <a href="#menu">
+          Back to the menu
+          <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        </a>
+        <a href="/misuzu">
+          Next: Misuzu Hataya
+          <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        </a>
+        <a href="/">
+          All students
+          <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        </a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<style>
+  .ume-page {
+    --track: #ef6a24;
+    --track-deep: #c84a12;
+    --track-deeper: #a83b0a;
+    --ink: #211f1d;
+    --cream: #fff6e6;
+    --paper: #ffead5;
+    --yellow: #ffd43b;
+    --orange: #ff8a3d;
+    --green: #7fbf5f;
+    --ume-display: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Arial Rounded MT Bold',
+      var(--font-jp);
+    background: var(--track);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  .ume-page :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .ume-page [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 750ms var(--ease),
+      transform 750ms var(--ease);
+  }
+
+  .ume-page [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .no-js .ume-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- onigiri shape ---------- */
+
+  .ume-onigiri {
+    position: relative;
+    display: block;
+    width: 84px;
+    height: 78px;
+    filter: drop-shadow(4px 4px 0 var(--ink));
+  }
+
+  .ume-onigiri__rice {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .ume-onigiri__rice::before {
+    content: '';
+    position: absolute;
+    inset: 4px 5px 5px;
+    background: var(--cream);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .ume-onigiri__nori {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 32%;
+    height: 31%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    border-radius: 4px 4px 6px 6px;
+  }
+
+  /* ---------- hero ---------- */
+
+  .ume-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(18px, 3vw, 34px) 0 clamp(24px, 3.6vw, 42px);
+    background:
+      radial-gradient(
+          circle at 1px 1px,
+          color-mix(in srgb, var(--ink) 20%, transparent) 1.3px,
+          transparent 1.4px
+        )
+        0 0 / 13px 13px,
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 96px,
+        color-mix(in srgb, var(--cream) 28%, transparent) 96px 100px
+      ),
+      linear-gradient(155deg, #ff9b58 0%, var(--track) 54%, var(--track-deep) 100%);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .ume-hero__ghost {
+    position: absolute;
+    right: -0.03em;
+    bottom: -0.22em;
+    z-index: 0;
+    font-family: var(--ume-display);
+    font-weight: 900;
+    font-size: clamp(15rem, 36vw, 30rem);
+    line-height: 0.68;
+    letter-spacing: -0.07em;
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--cream) 46%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .ume-hero__speed {
+    position: absolute;
+    top: -18%;
+    right: -12%;
+    z-index: 0;
+    width: min(70vw, 900px);
+    aspect-ratio: 1;
+    background: repeating-conic-gradient(
+      from 196deg at 100% 0%,
+      color-mix(in srgb, var(--ink) 30%, transparent) 0deg 1deg,
+      transparent 1deg 6deg
+    );
+    mask-image: radial-gradient(circle at 100% 0%, #000 0 18%, transparent 66%);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .ume-hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .ume-hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    line-height: 1.5;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .ume-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: clamp(20px, 3.4vw, 52px);
+    align-items: start;
+    padding-top: clamp(20px, 3.2vw, 40px);
+  }
+
+  .ume-hero__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ume-hero__chip-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--green);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .ume-hero__name {
+    display: flex;
+    flex-direction: column;
+    margin: clamp(12px, 1.8vw, 20px) 0 0;
+    font-family: var(--ume-display);
+    font-weight: 900;
+    font-size: clamp(4.2rem, 9.8vw, 9.8rem);
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+  }
+
+  .ume-hero__name-first {
+    color: var(--cream);
+    text-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .ume-hero__name-second {
+    color: var(--yellow);
+    -webkit-text-stroke: 2.5px var(--ink);
+    paint-order: stroke fill;
+  }
+
+  .ume-hero__jp {
+    margin-top: clamp(10px, 1.4vw, 16px);
+    font-family: var(--ume-display);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+    letter-spacing: 0.08em;
+  }
+
+  .ume-hero__lede {
+    max-width: 46ch;
+    margin-top: 12px;
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    line-height: 1.7;
+  }
+
+  .ume-hero__quote {
+    position: relative;
+    margin-top: clamp(16px, 2.2vw, 24px);
+    padding: clamp(16px, 2.2vw, 24px);
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 24px 24px 24px 8px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .ume-hero__quote::after {
+    content: '';
+    position: absolute;
+    left: 28px;
+    bottom: -13px;
+    width: 20px;
+    height: 20px;
+    background: var(--cream);
+    border-right: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    transform: rotate(45deg);
+  }
+
+  .ume-hero__quote-tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 8px;
+    background: var(--yellow);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .ume-hero__quote-jp {
+    font-family: var(--ume-display);
+    font-weight: 800;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+  }
+
+  .ume-hero__quote-en {
+    margin-top: 5px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--ink) 82%, transparent);
+  }
+
+  .ume-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin-top: clamp(16px, 2vw, 22px);
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+    overflow: hidden;
+  }
+
+  .ume-stats__cell {
+    padding: 10px 14px;
+    border-bottom: 2px dashed color-mix(in srgb, var(--ink) 34%, transparent);
+  }
+
+  .ume-stats__cell:nth-child(odd) {
+    border-right: 2px dashed color-mix(in srgb, var(--ink) 34%, transparent);
+  }
+
+  .ume-stats__cell--wide {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+  }
+
+  .ume-stats dt {
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink) 62%, transparent);
+  }
+
+  .ume-stats dd {
+    margin: 2px 0 0;
+    font-family: var(--ume-display);
+    font-weight: 800;
+    font-size: 0.94rem;
+    line-height: 1.3;
+  }
+
+  .ume-hero__profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    margin-top: clamp(16px, 2vw, 22px);
+    padding: 0 20px;
+    background: var(--ink);
+    color: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--yellow);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      translate 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+
+  .ume-hero__profile:hover,
+  .ume-hero__profile:focus-visible {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 var(--yellow);
+    color: var(--cream);
+  }
+
+  /* ---------- scoreboard portrait ---------- */
+
+  .ume-board {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 480px);
+    margin: 0;
+    padding: clamp(10px, 1.4vw, 15px);
+    background: #1b1917;
+    color: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    box-shadow:
+      12px 12px 0 var(--ink),
+      0 0 0 5px var(--yellow);
+  }
+
+  .ume-board__bulbs {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    padding-bottom: 9px;
+  }
+
+  .ume-board__bulbs span {
+    width: 7px;
+    height: 7px;
+    background: var(--yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 7px color-mix(in srgb, var(--yellow) 70%, transparent);
+  }
+
+  .ume-board__bulbs span:nth-child(3n) {
+    opacity: 0.3;
+  }
+
+  .ume-board__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid color-mix(in srgb, var(--cream) 28%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ume-board__head span:last-child {
+    color: var(--yellow);
+  }
+
+  .ume-board__screen {
+    position: relative;
+    margin-top: 10px;
+    overflow: hidden;
+    background: var(--track);
+    border: 2px solid var(--yellow);
+    border-radius: 14px;
+  }
+
+  .ume-board__screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 690 / 947;
+    object-fit: cover;
+  }
+
+  .ume-board__scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--ink) 24%, transparent) 0 1px,
+      transparent 1px 5px
+    );
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  .ume-board__digits {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 9px;
+  }
+
+  .ume-board__name {
+    font-family: var(--ume-display);
+    font-weight: 800;
+    font-size: 0.98rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .ume-board__num {
+    font-family: var(--ume-display);
+    font-weight: 900;
+    font-size: clamp(3rem, 4.4vw, 4.2rem);
+    line-height: 0.78;
+    letter-spacing: -0.04em;
+    color: var(--yellow);
+  }
+
+  .ume-board__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3px 10px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, var(--cream) 28%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--cream) 76%, transparent);
+  }
+
+  .ume-board__onigiri {
+    position: absolute;
+    left: -80px;
+    bottom: 20px;
+    width: 78px;
+    height: 72px;
+    transform: rotate(-8deg);
+  }
+
+  /* ---------- ticker ---------- */
+
+  .ume-hero__ticker {
+    margin-top: clamp(24px, 3.4vw, 42px);
+    overflow: hidden;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .ume-hero__ticker-track {
+    display: flex;
+    gap: 26px;
+    width: max-content;
+    padding: 8px 0;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    animation: ume-ticker 30s linear infinite;
+  }
+
+  .ume-hero__ticker-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 26px;
+    white-space: nowrap;
+  }
+
+  .ume-hero__ticker-track span::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--yellow);
+    border-radius: 50%;
+  }
+
+  @keyframes ume-ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ume-hero__ticker-track {
+      animation: none;
+    }
+  }
+
+  /* ---------- lunch menu ---------- */
+
+  .ume-menu {
+    position: relative;
+    padding: clamp(34px, 5vw, 72px) 0;
+    background:
+      radial-gradient(
+          circle at 1px 1px,
+          color-mix(in srgb, var(--ink) 16%, transparent) 1.2px,
+          transparent 1.3px
+        )
+        0 0 / 14px 14px,
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 118px,
+        color-mix(in srgb, var(--cream) 16%, transparent) 118px 122px
+      ),
+      var(--track-deeper);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .ume-menu__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(22px, 4vw, 56px);
+    align-items: start;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .ume-menu__side {
+    position: sticky;
+    top: 22px;
+    padding: clamp(20px, 2.8vw, 34px);
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 32px;
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+
+  .ume-menu__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink) 66%, transparent);
+  }
+
+  .ume-menu__title {
+    margin-top: 6px;
+    font-family: var(--ume-display);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 4.8vw, 4.6rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+
+  .ume-menu__lede {
+    max-width: 36ch;
+    margin-top: 10px;
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    line-height: 1.7;
+  }
+
+  .ume-menu__badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 94px;
+    height: 94px;
+    margin-top: clamp(18px, 2.4vw, 28px);
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 5px 5px 0 var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: rotate(5deg);
+  }
+
+  .ume-menu__badge span:first-child {
+    font-family: var(--ume-display);
+    font-weight: 900;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .ume-menu__foot {
+    margin-top: clamp(18px, 2.4vw, 28px);
+    padding-top: 10px;
+    border-top: 2px dashed color-mix(in srgb, var(--ink) 34%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.49rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink) 64%, transparent);
+  }
+
+  .ume-menu__board {
+    overflow: hidden;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 32px;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+
+  .ume-menu__board-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 18px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ume-menu__board-top span:last-child {
+    color: var(--yellow);
+  }
+
+  .ume-menu__group {
+    padding: clamp(16px, 2.2vw, 24px) clamp(14px, 2.4vw, 26px);
+  }
+
+  .ume-menu__group + .ume-menu__group {
+    border-top: 2px dashed color-mix(in srgb, var(--ink) 34%, transparent);
+  }
+
+  .ume-menu__group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--ume-display);
+    font-weight: 900;
+    font-size: 1.06rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .ume-menu__group-no {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--track-deep);
+  }
+
+  .ume-menu__group-count {
+    padding: 1px 7px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.46rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+  }
+
+  .ume-menu__list {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ume-menu__row {
+    display: grid;
+    grid-template-columns: 2.6rem 6.4rem minmax(0, 1fr) auto 2.4rem;
+    gap: clamp(9px, 1.4vw, 18px);
+    align-items: center;
+    padding: 8px 9px;
+    background: #fffdf8;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    text-decoration: none;
+    transition:
+      translate 0.18s var(--ease),
+      box-shadow 0.18s var(--ease),
+      background 0.18s var(--ease);
+  }
+
+  .ume-menu__list li:nth-child(even) .ume-menu__row {
+    background: var(--paper);
+  }
+
+  .ume-menu__row:hover,
+  .ume-menu__row:focus-visible {
+    translate: -2px -2px;
+    background: var(--yellow);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .ume-menu__no {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    color: var(--track-deep);
+  }
+
+  .ume-menu__thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    border-radius: 9px;
+    background: var(--track);
+  }
+
+  .ume-menu__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .ume-menu__jp {
+    font-family: var(--ume-display);
+    font-weight: 800;
+    font-size: 0.97rem;
+    line-height: 1.25;
+  }
+
+  .ume-menu__en {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ink) 62%, transparent);
+  }
+
+  .ume-menu__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.47rem;
+    line-height: 1.4;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-align: right;
+    color: color-mix(in srgb, var(--ink) 66%, transparent);
+  }
+
+  .ume-menu__flag {
+    padding: 1px 6px;
+    background: var(--ink);
+    color: var(--yellow);
+    border-radius: 999px;
+    font-size: 0.44rem;
+    letter-spacing: 0.09em;
+  }
+
+  .ume-menu__go {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+  }
+
+  .ume-menu__row:hover .ume-menu__go,
+  .ume-menu__row:focus-visible .ume-menu__go {
+    background: var(--ink);
+    color: var(--yellow);
+  }
+
+  /* ---------- events field ---------- */
+
+  .ume-events {
+    position: relative;
+    padding: clamp(26px, 3.6vw, 48px) 0 clamp(38px, 5vw, 72px);
+    background:
+      radial-gradient(
+          circle at 1px 1px,
+          color-mix(in srgb, var(--ink) 14%, transparent) 1.1px,
+          transparent 1.2px
+        )
+        0 0 / 15px 15px,
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 112px,
+        color-mix(in srgb, var(--cream) 20%, transparent) 112px 116px
+      ),
+      linear-gradient(180deg, #f37a35 0%, var(--track) 46%, #d55312 100%);
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .ume-events__inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 3.4vw, 40px);
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .ume-events__banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 18px;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 40%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ume-events__banner span:nth-child(2) {
+    color: var(--yellow);
+  }
+
+  /* ---------- final score ---------- */
+
+  .ume-close {
+    padding: clamp(38px, 5.4vw, 78px) 0;
+    background:
+      radial-gradient(
+          circle at 1px 1px,
+          color-mix(in srgb, var(--yellow) 20%, transparent) 1.2px,
+          transparent 1.3px
+        )
+        0 0 / 16px 16px,
+      var(--ink);
+    color: var(--cream);
+  }
+
+  .ume-close__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .ume-close__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+
+  .ume-close__title {
+    margin-top: 6px;
+    font-family: var(--ume-display);
+    font-weight: 900;
+    font-size: clamp(2.3rem, 5vw, 4.8rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--cream);
+    text-wrap: balance;
+  }
+
+  .ume-close__text {
+    max-width: 46ch;
+    margin-top: 12px;
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    line-height: 1.7;
+    color: color-mix(in srgb, var(--cream) 82%, transparent);
+  }
+
+  .ume-close__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .ume-close__nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 18px;
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid color-mix(in srgb, var(--cream) 60%, transparent);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      translate 0.18s var(--ease),
+      background 0.18s var(--ease),
+      color 0.18s var(--ease),
+      border-color 0.18s var(--ease);
+  }
+
+  .ume-close__nav a:hover,
+  .ume-close__nav a:focus-visible {
+    translate: -2px -2px;
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--yellow);
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 1080px) {
+    .ume-hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 30px;
+    }
+
+    .ume-board {
+      justify-self: start;
+      width: min(100%, 520px);
+    }
+
+    .ume-board__onigiri {
+      display: none;
+    }
+
+    .ume-menu__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .ume-menu__side {
+      position: relative;
+      top: auto;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .ume-hero__name {
+      font-size: clamp(3.8rem, 16vw, 6rem);
+    }
+
+    .ume-menu__row {
+      grid-template-columns: 2rem 4.2rem minmax(0, 1fr) 2.1rem;
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .ume-menu__titles {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .ume-menu__meta {
+      grid-column: 3;
+      grid-row: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px 7px;
+      text-align: left;
+    }
+
+    .ume-menu__no {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+
+    .ume-menu__thumb {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+
+    .ume-menu__go {
+      grid-column: 4;
+      grid-row: 1 / span 2;
+      width: 30px;
+      height: 30px;
+    }
+
+    .ume-close__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .ume-hero__top {
+      font-size: 0.5rem;
+    }
+
+    .ume-hero__name {
+      font-size: clamp(3.3rem, 18vw, 4.8rem);
+    }
+
+    .ume-hero__name-first {
+      text-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .ume-hero__name-second {
+      -webkit-text-stroke-width: 1.5px;
+    }
+
+    .ume-hero__jp {
+      font-size: 1.22rem;
+    }
+
+    .ume-board {
+      border-radius: 22px;
+      box-shadow:
+        8px 8px 0 var(--ink),
+        0 0 0 4px var(--yellow);
+    }
+
+    .ume-board__onigiri {
+      display: none;
+    }
+
+    .ume-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ume-stats__cell:nth-child(odd) {
+      border-right: 0;
+    }
+
+    .ume-stats__cell {
+      border-bottom: 2px dashed color-mix(in srgb, var(--ink) 34%, transparent);
+    }
+
+    .ume-stats__cell--wide {
+      border-bottom: 0;
+    }
+
+    .ume-menu__title {
+      font-size: clamp(2.2rem, 11vw, 3rem);
+    }
+
+    .ume-menu__badge {
+      width: 78px;
+      height: 78px;
+    }
+
+    .ume-menu__row {
+      grid-template-columns: 1.7rem 3.6rem minmax(0, 1fr) 1.9rem;
+    }
+
+    .ume-menu__jp {
+      font-size: 0.9rem;
+    }
+
+    .ume-menu__en {
+      font-size: 0.47rem;
+    }
+
+    .ume-menu__meta {
+      font-size: 0.44rem;
+    }
+
+    .ume-menu__go {
+      width: 27px;
+      height: 27px;
+    }
+
+    .ume-close__nav a {
+      font-size: 0.51rem;
+    }
+  }
+</style>

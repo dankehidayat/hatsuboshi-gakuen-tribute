@@ -1,0 +1,724 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { framesFor } from '../../data/mvFrames';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+};
+
+const { video, index, total, poster } = Astro.props;
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const frames = framesFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+
+const layout = video.kind === 'remix' ? 'panel' : ['rise', 'drift', 'panorama'][index % 3];
+const tone = ['#eef9ff', '#e4f5ff', '#f7fcff'][index % 3];
+
+const others = video.appearsIn
+  .filter((slug) => slug !== 'lilja')
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+
+const company =
+  video.kind === 'solo'
+    ? 'Solo window'
+    : video.kind === 'ensemble'
+      ? 'Ensemble window'
+      : video.kind === 'remix'
+        ? 'Remix window'
+        : `With ${others.join(' / ')}`;
+
+const extraNotes: Record<string, string> = {
+  E8G7BMd2a7g: 'Three voices, a crown of chrysanthemums, and a sky that keeps opening.',
+  CcA49B2t7j4: 'Petals, a camera, and a spring window held still for a second.',
+  hSg9Yb28vZA: 'A fast frame with a bright edge. The sky turns into a race.',
+  'MXWTuX-QC00': 'A white night, a wish, and three voices in the same light.',
+  QulHtowM_6o: 'Two voices, a warm chorus, and a room that opens outward.',
+  NBJ67a459u8: 'A wide frame, a howl, and a horizon that answers back.',
+  O9oCfxSJXTY: 'A road built from scraps, with the ensemble walking it together.',
+  'TZ7LwdN--FI': 'A mark left on the sky, held by the ensemble at once.',
+  l1T_2zCHTk0: 'The school in one frame, with every window lit.',
+  '2V8Jicraa_M': 'An official remix of Hakusen, with a new frame around the same white line.',
+};
+
+const note =
+  mvNotes[video.id] ??
+  extraNotes[video.id] ??
+  (video.kind === 'shared'
+    ? `A shared music video with ${others.join(' / ')}.`
+    : video.kind === 'ensemble'
+      ? 'A Hatsuboshi Gakuen ensemble music video with the full ensemble.'
+      : video.kind === 'remix'
+        ? 'An official remix visualiser with Lilja Katsuragi.'
+        : `An official solo music video for ${video.en}.`);
+
+const style = [
+  `--ch-accent:${theme.accent}`,
+  `--ch-deep:${theme.accent2}`,
+  `--ch-tone:${tone}`,
+].join(';');
+---
+
+<section
+  class:list={[
+    'lilja-chapter',
+    `lilja-chapter--${layout}`,
+    `lilja-chapter--${video.kind}`,
+  ]}
+  id={`window-${video.id}`}
+  style={style}
+  aria-labelledby={`lilja-window-title-${video.id}`}
+  data-reveal
+>
+  <span class="lilja-chapter__ghost" aria-hidden="true">{no}</span>
+
+  <header class="lilja-chapter__chrome">
+    <span>Window {no} / {total}</span>
+    <span class="lilja-chapter__kind">{kindLabel[video.kind]}</span>
+    <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+  </header>
+
+  <div class="lilja-chapter__body">
+    <figure class="lilja-chapter__media">
+      <div class="lilja-chapter__media-bar" aria-hidden="true">
+        <span>{video.en}</span>
+        <span class="lilja-chapter__media-dot"></span>
+      </div>
+      <div class="lilja-chapter__media-frame">
+        <MvMedia
+          image={poster}
+          loop={loop}
+          alt={`Lilja Katsuragi in ${video.en}.`}
+        />
+      </div>
+      <figcaption>
+        <span>{no}</span>
+        <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+      </figcaption>
+    </figure>
+
+    <div class="lilja-chapter__copy">
+      <p class="lilja-chapter__company">{company}</p>
+      <h2 class="lilja-chapter__title" id={`lilja-window-title-${video.id}`}>
+        {video.jp !== video.en && (
+          <span class="lilja-chapter__jp" lang="ja">{video.jp}</span>
+        )}
+        <span class="lilja-chapter__en">{video.en}</span>
+      </h2>
+      <p class="lilja-chapter__note">{note}</p>
+      <a
+        class="lilja-chapter__watch"
+        href={`https://www.youtube.com/watch?v=${video.id}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Watch <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
+      </a>
+    </div>
+
+    {
+      frames.length > 0 && (
+        <div class="lilja-chapter__frames" aria-hidden="true">
+          {frames.slice(0, 4).map((frame, frameIndex) => (
+            <figure
+              class="lilja-chapter__frame"
+              style={`--frame-i:${frameIndex};`}
+            >
+              <img
+                src={frame}
+                alt=""
+                width="1200"
+                height="676"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .lilja-chapter {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(48px, 7vw, 104px) var(--margin);
+    border-top: 1px solid var(--lilja-line);
+    background:
+      radial-gradient(
+        50% 40% at 82% 8%,
+        rgba(255, 255, 255, 0.96),
+        transparent 72%
+      ),
+      radial-gradient(
+        46% 42% at 10% 92%,
+        color-mix(in srgb, var(--ch-accent) 24%, transparent),
+        transparent 72%
+      ),
+      var(--ch-tone);
+    color: var(--lilja-ink);
+  }
+
+  .lilja-chapter::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(90deg, var(--lilja-line) 1px, transparent 1px);
+    background-size: 25% 100%;
+    opacity: 0.4;
+  }
+
+  .lilja-chapter[data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+  }
+
+  .lilja-chapter[data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.no-js) .lilja-chapter {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lilja-chapter__ghost {
+    position: absolute;
+    right: calc(var(--margin) * -0.2);
+    bottom: -3%;
+    z-index: 0;
+    margin: 0;
+    font-family: var(--font-latin);
+    font-size: clamp(9rem, 22vw, 24rem);
+    font-weight: 400;
+    line-height: 0.72;
+    letter-spacing: -0.08em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(43, 93, 138, 0.14);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .lilja-chapter__chrome {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--lilja-line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-chapter__kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lilja-chapter__kind::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--ch-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ch-accent) 24%, transparent);
+  }
+
+  .lilja-chapter__body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    padding-top: clamp(24px, 4vw, 52px);
+  }
+
+  /* ---------- the floating media window ---------- */
+
+  .lilja-chapter__media {
+    position: relative;
+    align-self: start;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--lilja-line-strong);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.68);
+    box-shadow:
+      0 36px 70px -54px rgba(43, 93, 138, 0.65),
+      0 1px 0 #ffffff inset;
+  }
+
+  .lilja-chapter__media-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--lilja-line);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-chapter__media-bar span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lilja-chapter__media-dot {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--ch-accent);
+  }
+
+  .lilja-chapter__media-frame {
+    position: relative;
+    margin: 8px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    background: linear-gradient(140deg, #eaf7ff, #cfe8fa);
+  }
+
+  .lilja-chapter__media-frame :global(video),
+  .lilja-chapter__media-frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lilja-chapter__media figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 14px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-ink-soft);
+  }
+
+  /* ---------- copy ---------- */
+
+  .lilja-chapter__copy {
+    position: relative;
+    min-width: 0;
+  }
+
+  .lilja-chapter__company {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--lilja-deep);
+  }
+
+  .lilja-chapter__title {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 10px 0 0;
+  }
+
+  .lilja-chapter__jp {
+    font-family: var(--font-jp);
+    font-size: clamp(0.88rem, 1vw, 1rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    color: var(--lilja-ink-soft);
+  }
+
+  .lilja-chapter__en {
+    font-family: var(--font-latin);
+    font-size: clamp(2.1rem, 4.1vw, 4.5rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .lilja-chapter__note {
+    max-width: 38ch;
+    margin: 14px 0 0;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--lilja-ink-soft);
+    text-wrap: pretty;
+  }
+
+  .lilja-chapter__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 0 16px;
+    border: 1px solid var(--lilja-ink);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--lilja-ink);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      color 0.2s linear,
+      background-color 0.2s linear,
+      border-color 0.2s linear;
+  }
+
+  .lilja-chapter__watch:hover,
+  .lilja-chapter__watch:focus-visible {
+    border-color: var(--lilja-ink);
+    background: var(--lilja-ink);
+    color: #ffffff;
+  }
+
+  /* ---------- frames ---------- */
+
+  .lilja-chapter__frames {
+    display: grid;
+    gap: 8px;
+    align-self: end;
+  }
+
+  .lilja-chapter__frame {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--lilja-line-strong);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 18px 30px -26px rgba(43, 93, 138, 0.6);
+  }
+
+  .lilja-chapter__frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- composition one: rise ---------- */
+
+  .lilja-chapter--rise .lilja-chapter__body {
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.58fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(22px, 3.4vw, 54px);
+    row-gap: clamp(14px, 2vw, 24px);
+    align-items: start;
+  }
+
+  .lilja-chapter--rise .lilja-chapter__media {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .lilja-chapter--rise .lilja-chapter__copy {
+    grid-column: 2;
+    grid-row: 2;
+    padding: clamp(18px, 2.2vw, 30px);
+    border: 1px solid var(--lilja-line);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow:
+      0 26px 50px -44px rgba(43, 93, 138, 0.7),
+      0 1px 0 #ffffff inset;
+  }
+
+  .lilja-chapter--rise .lilja-chapter__frames {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* ---------- composition two: drift ---------- */
+
+  .lilja-chapter--drift .lilja-chapter__body {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(22px, 4vw, 64px);
+    row-gap: clamp(16px, 2.4vw, 30px);
+    align-items: start;
+  }
+
+  .lilja-chapter--drift .lilja-chapter__copy {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: clamp(12px, 3vw, 44px);
+    border-top: 1px solid var(--lilja-line-strong);
+  }
+
+  .lilja-chapter--drift .lilja-chapter__media {
+    grid-column: 2;
+    grid-row: 1;
+    transform: rotate(1.2deg);
+    transform-origin: top left;
+  }
+
+  .lilja-chapter--drift .lilja-chapter__frames {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 94%;
+  }
+
+  .lilja-chapter--drift .lilja-chapter__frame:nth-child(1) {
+    transform: translateY(8px) rotate(-1deg);
+  }
+
+  .lilja-chapter--drift .lilja-chapter__frame:nth-child(4) {
+    transform: translateY(-6px) rotate(1.4deg);
+  }
+
+  /* ---------- composition three: panorama ---------- */
+
+  .lilja-chapter--panorama .lilja-chapter__body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(16px, 2.4vw, 26px);
+  }
+
+  .lilja-chapter--panorama .lilja-chapter__media {
+    grid-row: 1;
+  }
+
+  .lilja-chapter--panorama .lilja-chapter__copy {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+    padding-top: clamp(16px, 2.2vw, 26px);
+    border-top: 1px solid var(--lilja-line-strong);
+  }
+
+  .lilja-chapter--panorama .lilja-chapter__company {
+    grid-column: 1 / -1;
+  }
+
+  .lilja-chapter--panorama .lilja-chapter__title {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .lilja-chapter--panorama .lilja-chapter__note {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .lilja-chapter--panorama .lilja-chapter__watch {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .lilja-chapter--panorama .lilja-chapter__frames {
+    grid-row: 3;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* ---------- composition four: panel ---------- */
+
+  .lilja-chapter--panel .lilja-chapter__body {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: clamp(26px, 5vw, 80px);
+    row-gap: clamp(20px, 3vw, 36px);
+    align-items: center;
+  }
+
+  .lilja-chapter--panel .lilja-chapter__copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lilja-chapter--panel .lilja-chapter__media {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: min(100%, 420px);
+  }
+
+  .lilja-chapter--panel .lilja-chapter__frames {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lilja-chapter--panel .lilja-chapter__en {
+    font-size: clamp(2.6rem, 5.6vw, 6rem);
+  }
+
+  /* ---------- tablet and mobile ---------- */
+
+  @media (max-width: 900px) {
+    .lilja-chapter {
+      padding: clamp(44px, 9vw, 72px) var(--margin);
+    }
+
+    .lilja-chapter__ghost {
+      right: -8%;
+      bottom: 0;
+      font-size: clamp(8rem, 34vw, 16rem);
+      opacity: 0.7;
+    }
+
+    .lilja-chapter--rise .lilja-chapter__body,
+    .lilja-chapter--drift .lilja-chapter__body,
+    .lilja-chapter--panorama .lilja-chapter__body,
+    .lilja-chapter--panel .lilja-chapter__body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      row-gap: clamp(18px, 4vw, 30px);
+    }
+
+    .lilja-chapter__media,
+    .lilja-chapter--rise .lilja-chapter__media,
+    .lilja-chapter--drift .lilja-chapter__media,
+    .lilja-chapter--panorama .lilja-chapter__media,
+    .lilja-chapter--panel .lilja-chapter__media {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: stretch;
+      width: 100%;
+      transform: none;
+    }
+
+    .lilja-chapter__copy,
+    .lilja-chapter--rise .lilja-chapter__copy,
+    .lilja-chapter--drift .lilja-chapter__copy,
+    .lilja-chapter--panorama .lilja-chapter__copy,
+    .lilja-chapter--panel .lilja-chapter__copy {
+      grid-column: 1;
+      grid-row: auto;
+      display: block;
+      padding: 0;
+      border-top: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .lilja-chapter--panorama .lilja-chapter__company,
+    .lilja-chapter--panorama .lilja-chapter__title,
+    .lilja-chapter--panorama .lilja-chapter__note,
+    .lilja-chapter--panorama .lilja-chapter__watch {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    .lilja-chapter--panorama .lilja-chapter__note {
+      margin-top: 14px;
+    }
+
+    .lilja-chapter__frames,
+    .lilja-chapter--rise .lilja-chapter__frames,
+    .lilja-chapter--drift .lilja-chapter__frames,
+    .lilja-chapter--panorama .lilja-chapter__frames,
+    .lilja-chapter--panel .lilja-chapter__frames {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 2px;
+    }
+
+    .lilja-chapter--drift .lilja-chapter__frame:nth-child(1),
+    .lilja-chapter--drift .lilja-chapter__frame:nth-child(4) {
+      transform: none;
+    }
+
+    .lilja-chapter__en,
+    .lilja-chapter--panel .lilja-chapter__en {
+      font-size: clamp(2.2rem, 9vw, 3.8rem);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .lilja-chapter__chrome {
+      gap: 6px 14px;
+      font-size: 0.5rem;
+    }
+
+    .lilja-chapter__kind {
+      display: none;
+    }
+
+    .lilja-chapter__media-bar span:first-child {
+      max-width: 62%;
+    }
+
+    .lilja-chapter__frames,
+    .lilja-chapter--rise .lilja-chapter__frames,
+    .lilja-chapter--drift .lilja-chapter__frames,
+    .lilja-chapter--panorama .lilja-chapter__frames,
+    .lilja-chapter--panel .lilja-chapter__frames {
+      gap: 6px;
+    }
+
+    .lilja-chapter__note {
+      max-width: 34ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lilja-chapter[data-reveal],
+    .lilja-chapter[data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .lilja-chapter *,
+    .lilja-chapter *::before,
+    .lilja-chapter *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .lilja-chapter__media,
+    .lilja-chapter__frame {
+      transform: none !important;
+    }
+  }
+</style>

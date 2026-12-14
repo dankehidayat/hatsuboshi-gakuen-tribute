@@ -1,0 +1,845 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { bySlug } from '../../data/cast';
+import { kindLabel, type MusicVideo } from '../../data/musicVideos';
+import { mvNotes } from '../../data/mvNotes';
+import { themeFor } from '../../data/mvThemes';
+import { loopFor } from '../../data/mvLoops';
+import MvMedia from '../idol/MvMedia.astro';
+
+type Props = {
+  video: MusicVideo;
+  index: number;
+  total: number;
+  poster: string;
+  frames: string[];
+};
+
+const { video, index, total, poster, frames } = Astro.props;
+
+const theme = themeFor(video.id);
+const loop = loopFor(video.id);
+const no = String(index + 1).padStart(2, '0');
+const side = index < 6 ? 'Side A' : 'Side B';
+const shapes = ['deck', 'sleeve', 'album', 'sunstrip'] as const;
+const shape = shapes[index % shapes.length];
+const tall = loop ? loop.height > loop.width : false;
+const hasJapanese = /[\u3040-\u30ff\u4e00-\u9faf]/.test(video.jp);
+
+const names = video.appearsIn
+  .map((slug) => bySlug[slug]?.nameEn)
+  .filter((name): name is string => Boolean(name));
+
+const others = names.filter((name) => name !== 'Sumika Shiun');
+
+const fallbackNote =
+  video.kind === 'shared'
+    ? `A shared music video with ${others.join(' / ')}.`
+    : video.kind === 'ensemble'
+      ? 'A Hatsuboshi Gakuen ensemble music video with the full cast.'
+      : video.kind === 'remix'
+        ? others.length > 0
+          ? `An official remix with ${others.join(' / ')}.`
+          : 'An official remix of the song.'
+        : `An official music video for ${video.en}.`;
+
+// Editorial lines for the shared, ensemble, and remix chapters, which the
+// catalogue notes do not cover. They describe the tape, not unseen footage.
+const sumikaNotes: Record<string, string> = {
+  'Z-LWjF5J6Mw':
+    'The signature song. Pool blue, a shared chorus, and the loudest sunlight on the tape.',
+  'QulHtowM_6o': 'A bright duet. Two voices trade the same small thrill.',
+  CcA49B2t7j4: 'A photograph that keeps the season.',
+  'dp-x87l413o': 'A playful trio. The title turns into a shout and the picture keeps up.',
+  O9oCfxSJXTY: 'The full cast on one road. A bright, crowded chorus.',
+  'TZ7LwdN--FI': 'The full cast, one mark, one chorus.',
+  'l1T_2zCHTk0': 'The full cast in school mode, every voice in the room.',
+  AUqf24HCNk0: 'Kira Kira returns as an official remix, with the brightness turned up.',
+  OgifeukdXnU: 'The trio shout returns as an official remix.',
+};
+
+const note = mvNotes[video.id] ?? sumikaNotes[video.id] ?? fallbackNote;
+
+// The vertical work carries a phone interface in two of its stills. Keep the
+// clean portrait plates and leave the interface out of the tape.
+const chapterFrames = tall
+  ? frames.filter((_, frameIndex) => frameIndex !== 1)
+  : frames.slice(0, 4);
+
+const billing =
+  video.kind === 'ensemble'
+    ? 'Hatsuboshi Gakuen ensemble'
+    : video.kind === 'solo'
+      ? 'Sumika Shiun'
+      : names.join(' / ');
+
+const handNotes = ['poolside', 'side a', 'sun, high', 'keep the tape'];
+const handNote = handNotes[index % handNotes.length];
+
+const style = [
+  `--tape-field:${theme.field}`,
+  `--tape-ink:${theme.ink}`,
+  `--tape-accent:${theme.accent}`,
+  `--tape-accent-2:${theme.accent2}`,
+].join(';');
+---
+
+<section
+  class:list={[
+    'sumika-chapter',
+    `sumika-chapter--${shape}`,
+    `sumika-chapter--${video.kind}`,
+    tall && 'sumika-chapter--tall',
+  ]}
+  id={`tape-${video.id}`}
+  style={style}
+  aria-labelledby={`tape-title-${video.id}`}
+>
+  <div class="sumika-chapter__inner">
+    <header class="sumika-chapter__head">
+      <span>Track {no} / {total}</span>
+      <span>{side}</span>
+      <span>{kindLabel[video.kind]}</span>
+      <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+    </header>
+
+    <div class="sumika-chapter__stage">
+      <figure class="sumika-chapter__media">
+        <span class="sumika-chapter__corner sumika-chapter__corner--tl" aria-hidden="true" />
+        <span class="sumika-chapter__corner sumika-chapter__corner--tr" aria-hidden="true" />
+        <span class="sumika-chapter__corner sumika-chapter__corner--bl" aria-hidden="true" />
+        <span class="sumika-chapter__corner sumika-chapter__corner--br" aria-hidden="true" />
+
+        <div class="sumika-chapter__window">
+          {tall && frames[0] ? (
+            <img
+              src={frames[0]}
+              alt={`Official still from ${video.en}.`}
+              width="1200"
+              height="2134"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <MvMedia
+              image={poster}
+              loop={loop}
+              alt={`Official still from ${video.en}.`}
+            />
+          )}
+          <span class="sumika-chapter__gloss" aria-hidden="true" />
+        </div>
+
+        <span class="sumika-chapter__reel sumika-chapter__reel--left" aria-hidden="true" />
+        <span class="sumika-chapter__reel sumika-chapter__reel--right" aria-hidden="true" />
+
+        <figcaption>
+          <span>Official media</span>
+          <span>{video.year ?? 'Hatsuboshi Gakuen'}</span>
+        </figcaption>
+      </figure>
+
+      <div class="sumika-chapter__copy">
+        <p class="sumika-chapter__billing">{billing}</p>
+
+        <h2 class="sumika-chapter__title" id={`tape-title-${video.id}`}>
+          {video.jp !== video.en && (
+            <span class="sumika-chapter__jp" lang={hasJapanese ? 'ja' : undefined}>
+              {video.jp}
+            </span>
+          )}
+          <span class="sumika-chapter__en">{video.en}</span>
+        </h2>
+
+        <div class="sumika-chapter__detail">
+          <p class="sumika-chapter__note">{note}</p>
+          <div class="sumika-chapter__foot">
+            <a
+              class="sumika-chapter__watch"
+              href={`https://www.youtube.com/watch?v=${video.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+            </a>
+            <span class="sumika-chapter__hand" aria-hidden="true">{handNote}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {
+      chapterFrames.length > 0 && (
+        <div class="sumika-chapter__frames" aria-hidden="true">
+          {chapterFrames.map((frame) => (
+            <figure>
+              <img
+                src={frame}
+                alt=""
+                width="1200"
+                height={tall ? 2134 : 676}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .sumika-chapter {
+    position: relative;
+    padding-block: clamp(46px, 6vw, 92px);
+    background: #fff8e9;
+    color: #103c4a;
+    border-top: 1px solid rgba(16, 60, 74, 0.16);
+    overflow: clip;
+  }
+
+  .sumika-chapter:nth-child(even) {
+    background: #f1fbfe;
+  }
+
+  .sumika-chapter__inner {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+
+  .sumika-chapter__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #103c4a;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .sumika-chapter__head span:first-child {
+    color: #0b6f8e;
+  }
+
+  .sumika-chapter__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(26px, 4vw, 64px);
+    align-items: center;
+    padding-top: clamp(24px, 3.6vw, 48px);
+  }
+
+  .sumika-chapter__media {
+    position: relative;
+    margin: 0;
+    padding: clamp(8px, 1vw, 14px);
+    background: #fffdf6;
+    border: 1px solid rgba(16, 60, 74, 0.2);
+    box-shadow:
+      10px 12px 0 rgba(46, 168, 230, 0.2),
+      0 20px 44px rgba(7, 74, 99, 0.12);
+    rotate: -1.1deg;
+  }
+
+  .sumika-chapter__media::before {
+    content: '';
+    position: absolute;
+    top: -11px;
+    left: 9%;
+    z-index: 5;
+    width: clamp(66px, 9vw, 104px);
+    height: 22px;
+    background: color-mix(in srgb, var(--tape-accent-2) 82%, #fffdf6);
+    border-left: 1px dashed rgba(16, 60, 74, 0.24);
+    border-right: 1px dashed rgba(16, 60, 74, 0.24);
+    rotate: -4deg;
+    opacity: 0.92;
+    pointer-events: none;
+  }
+
+  .sumika-chapter__window {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--tape-field);
+    isolation: isolate;
+  }
+
+  .sumika-chapter--tall .sumika-chapter__window {
+    aspect-ratio: 4 / 5;
+  }
+
+  .sumika-chapter__window :global(video),
+  .sumika-chapter__window :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sumika-chapter__gloss {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(
+      106deg,
+      rgba(255, 255, 255, 0.38) 0 13%,
+      rgba(255, 255, 255, 0.08) 13.4% 15%,
+      transparent 15.4% 47%,
+      rgba(255, 255, 255, 0.2) 47.4% 53%,
+      transparent 53.4%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .sumika-chapter__corner {
+    position: absolute;
+    z-index: 4;
+    width: 20px;
+    height: 20px;
+    background: color-mix(in srgb, var(--tape-field) 78%, #103c4a);
+    pointer-events: none;
+  }
+
+  .sumika-chapter__corner--tl {
+    top: 4px;
+    left: 4px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+
+  .sumika-chapter__corner--tr {
+    top: 4px;
+    right: 4px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+
+  .sumika-chapter__corner--bl {
+    bottom: 4px;
+    left: 4px;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+
+  .sumika-chapter__corner--br {
+    right: 4px;
+    bottom: 4px;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  .sumika-chapter__reel {
+    display: none;
+  }
+
+  .sumika-chapter__media figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(16, 60, 74, 0.68);
+  }
+
+  .sumika-chapter__copy {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+
+  .sumika-chapter__billing {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #0b6f8e;
+  }
+
+  .sumika-chapter__title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .sumika-chapter__jp {
+    font-family: var(--font-jp);
+    font-size: clamp(1.6rem, 3.5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .sumika-chapter__en {
+    font-family: var(--font-latin);
+    font-size: clamp(1.4rem, 3vw, 3.1rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+  }
+
+  .sumika-chapter__detail {
+    margin-top: clamp(16px, 2.4vw, 26px);
+  }
+
+  .sumika-chapter__note {
+    max-width: 44ch;
+    font-size: clamp(0.92rem, 1.06vw, 1.04rem);
+    line-height: 1.7;
+    color: #1c4b59;
+  }
+
+  .sumika-chapter__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: 20px;
+  }
+
+  .sumika-chapter__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    background: var(--tape-field);
+    color: var(--tape-ink);
+    border: 1px solid var(--tape-field);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 5px 5px 0 var(--tape-accent-2);
+    transition:
+      translate 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .sumika-chapter__watch:hover,
+  .sumika-chapter__watch:focus-visible {
+    translate: 3px 3px;
+    box-shadow: 2px 2px 0 var(--tape-accent-2);
+    color: var(--tape-ink);
+  }
+
+  .sumika-chapter__hand {
+    font-family: 'Bradley Hand', 'Chalkboard SE', 'Segoe Print', 'Comic Sans MS', cursive;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    color: #0b6f8e;
+    rotate: -2deg;
+  }
+
+  .sumika-chapter__frames {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1.2vw, 16px);
+    margin-top: clamp(26px, 4vw, 46px);
+  }
+
+  .sumika-chapter__frames figure {
+    margin: 0;
+    padding: 6px 6px 18px;
+    background: #fffdf6;
+    border: 1px solid rgba(16, 60, 74, 0.18);
+    box-shadow: 4px 5px 0 rgba(46, 168, 230, 0.16);
+    rotate: -1.2deg;
+  }
+
+  .sumika-chapter__frames figure:nth-child(2) {
+    rotate: 1.4deg;
+  }
+
+  .sumika-chapter__frames figure:nth-child(3) {
+    rotate: -0.7deg;
+  }
+
+  .sumika-chapter__frames figure:nth-child(4) {
+    rotate: 1deg;
+  }
+
+  .sumika-chapter__frames img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* Composition one: pool deck. Wide water, copy in two columns. */
+  .sumika-chapter--deck .sumika-chapter__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(22px, 3vw, 34px);
+  }
+
+  .sumika-chapter--deck .sumika-chapter__media {
+    rotate: -0.4deg;
+  }
+
+  .sumika-chapter--deck .sumika-chapter__window {
+    aspect-ratio: 21 / 9;
+    max-height: 560px;
+  }
+
+  .sumika-chapter--deck .sumika-chapter__copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 8px clamp(24px, 4vw, 62px);
+    align-items: end;
+    padding: clamp(16px, 2.4vw, 28px);
+    background:
+      radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--tape-accent-2) 58%, transparent) 0 11%, transparent 11.5%),
+      #fffdf6;
+    border: 1px solid rgba(16, 60, 74, 0.2);
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--tape-accent) 26%, transparent);
+  }
+
+  .sumika-chapter--deck .sumika-chapter__billing {
+    grid-column: 1 / -1;
+  }
+
+  .sumika-chapter--deck .sumika-chapter__detail {
+    margin-top: 0;
+  }
+
+  /* Composition two: cassette sleeve. Media becomes the shell. */
+  .sumika-chapter--sleeve .sumika-chapter__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sumika-chapter--sleeve .sumika-chapter__media {
+    padding: 14px 14px 66px;
+    background: var(--tape-field);
+    border: 1px solid color-mix(in srgb, var(--tape-ink) 40%, transparent);
+    border-radius: 16px;
+    box-shadow:
+      10px 12px 0 color-mix(in srgb, var(--tape-accent-2) 55%, transparent),
+      0 22px 44px rgba(7, 74, 99, 0.16);
+    rotate: 1.4deg;
+  }
+
+  .sumika-chapter--sleeve .sumika-chapter__window {
+    aspect-ratio: 4 / 3;
+    border: 1px solid color-mix(in srgb, var(--tape-ink) 40%, transparent);
+    border-radius: 6px;
+  }
+
+  .sumika-chapter--sleeve .sumika-chapter__reel {
+    display: block;
+    position: absolute;
+    bottom: 15px;
+    z-index: 4;
+    width: clamp(28px, 3.4vw, 38px);
+    height: clamp(28px, 3.4vw, 38px);
+    border: 2px solid var(--tape-ink);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--tape-field) 0 20%, var(--tape-ink) 21% 27%, transparent 28%),
+      repeating-conic-gradient(var(--tape-ink) 0 10deg, transparent 10deg 60deg);
+    opacity: 0.9;
+  }
+
+  .sumika-chapter--sleeve .sumika-chapter__reel--left {
+    left: 18px;
+  }
+
+  .sumika-chapter--sleeve .sumika-chapter__reel--right {
+    right: 18px;
+  }
+
+  .sumika-chapter--sleeve .sumika-chapter__media figcaption {
+    justify-content: center;
+    margin-top: 0;
+    padding-top: 10px;
+    color: var(--tape-ink);
+    text-align: center;
+  }
+
+  .sumika-chapter--sleeve .sumika-chapter__copy {
+    padding: clamp(18px, 2.6vw, 30px);
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0 27px,
+        rgba(16, 60, 74, 0.1) 27px 28px
+      ),
+      #fffdf6;
+    border-left: 4px solid var(--tape-accent);
+    box-shadow: 7px 8px 0 rgba(46, 168, 230, 0.18);
+    rotate: -0.6deg;
+  }
+
+  /* Composition three: photo album. Print on the left, notes on the right. */
+  .sumika-chapter--album .sumika-chapter__stage {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+  }
+
+  .sumika-chapter--album .sumika-chapter__media {
+    padding: 18px 18px 48px;
+    rotate: 2deg;
+    box-shadow:
+      12px 14px 0 color-mix(in srgb, var(--tape-accent-2) 42%, transparent),
+      0 24px 48px rgba(7, 74, 99, 0.14);
+  }
+
+  .sumika-chapter--album .sumika-chapter__window {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sumika-chapter--album .sumika-chapter__copy {
+    padding: clamp(20px, 3vw, 34px);
+    background:
+      linear-gradient(90deg, transparent 0 26px, rgba(11, 111, 142, 0.28) 26px 27px, transparent 27px),
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(16, 60, 74, 0.1) 31px 32px),
+      #fffdf6;
+    border: 1px solid rgba(16, 60, 74, 0.18);
+    box-shadow: 6px 7px 0 rgba(46, 168, 230, 0.2);
+    rotate: -0.5deg;
+  }
+
+  .sumika-chapter--album .sumika-chapter__frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 760px;
+  }
+
+  /* Composition four: sun strip. A wide banner with a dark label block. */
+  .sumika-chapter--sunstrip .sumika-chapter__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__media {
+    rotate: 0.4deg;
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__window {
+    aspect-ratio: 16 / 7;
+    max-height: 520px;
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 6px clamp(22px, 4vw, 56px);
+    align-items: end;
+    padding: clamp(20px, 3vw, 34px);
+    background: var(--tape-field);
+    color: var(--tape-ink);
+    position: relative;
+    box-shadow: 9px 10px 0 color-mix(in srgb, var(--tape-accent-2) 55%, transparent);
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__copy::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: 12%;
+    width: 92px;
+    height: 20px;
+    background: color-mix(in srgb, var(--tape-accent-2) 75%, transparent);
+    rotate: 3deg;
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__billing {
+    grid-column: 1 / -1;
+    color: var(--tape-ink);
+    opacity: 0.74;
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__detail {
+    margin-top: 0;
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__note {
+    color: var(--tape-ink);
+    opacity: 0.82;
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__watch {
+    background: var(--tape-ink);
+    color: var(--tape-field);
+    border-color: var(--tape-ink);
+    box-shadow: 5px 5px 0 var(--tape-accent);
+  }
+
+  .sumika-chapter--sunstrip .sumika-chapter__hand {
+    color: var(--tape-ink);
+    opacity: 0.78;
+  }
+
+  /* The vertical work gets a portrait plate instead of a cropped one. */
+  .sumika-chapter--tall .sumika-chapter__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sumika-chapter--tall .sumika-chapter__media {
+    width: min(100%, 430px);
+    margin-inline: auto;
+  }
+
+  .sumika-chapter--tall .sumika-chapter__window {
+    aspect-ratio: 9 / 16;
+    max-height: none;
+  }
+
+  .sumika-chapter--tall .sumika-chapter__copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sumika-chapter--tall .sumika-chapter__frames img {
+    aspect-ratio: 4 / 5;
+    object-position: 50% 45%;
+  }
+
+  @media (max-width: 980px) {
+    .sumika-chapter__stage,
+    .sumika-chapter--deck .sumika-chapter__copy,
+    .sumika-chapter--sunstrip .sumika-chapter__copy,
+    .sumika-chapter--album .sumika-chapter__stage,
+    .sumika-chapter--sleeve .sumika-chapter__stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sumika-chapter__media,
+    .sumika-chapter--deck .sumika-chapter__media,
+    .sumika-chapter--sleeve .sumika-chapter__media,
+    .sumika-chapter--album .sumika-chapter__media,
+    .sumika-chapter--sunstrip .sumika-chapter__media,
+    .sumika-chapter--sleeve .sumika-chapter__copy,
+    .sumika-chapter--album .sumika-chapter__copy {
+      rotate: 0deg;
+    }
+
+    .sumika-chapter--deck .sumika-chapter__window,
+    .sumika-chapter--sunstrip .sumika-chapter__window {
+      aspect-ratio: 16 / 9;
+      max-height: none;
+    }
+
+    .sumika-chapter--tall .sumika-chapter__window {
+      aspect-ratio: 9 / 16;
+      max-height: none;
+    }
+
+    .sumika-chapter--sleeve .sumika-chapter__copy,
+    .sumika-chapter--album .sumika-chapter__copy {
+      box-shadow: 5px 6px 0 rgba(46, 168, 230, 0.18);
+    }
+
+    .sumika-chapter__frames,
+    .sumika-chapter--album .sumika-chapter__frames {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: none;
+    }
+
+    .sumika-chapter__frames figure,
+    .sumika-chapter__frames figure:nth-child(2),
+    .sumika-chapter__frames figure:nth-child(3),
+    .sumika-chapter__frames figure:nth-child(4) {
+      rotate: 0deg;
+    }
+
+    .sumika-chapter__hand {
+      rotate: 0deg;
+    }
+  }
+
+  .sumika-chapter--tall .sumika-chapter__frames {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
+    .sumika-chapter__head {
+      gap: 2px 12px;
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .sumika-chapter__jp {
+      font-size: clamp(1.45rem, 7.4vw, 2.2rem);
+    }
+
+    .sumika-chapter__en {
+      font-size: clamp(1.25rem, 6.6vw, 1.9rem);
+    }
+
+    .sumika-chapter__media {
+      padding: 7px;
+    }
+
+    .sumika-chapter--sleeve .sumika-chapter__media {
+      padding: 9px 9px 54px;
+    }
+
+    .sumika-chapter--album .sumika-chapter__media {
+      padding: 10px 10px 36px;
+    }
+
+    .sumika-chapter--sleeve .sumika-chapter__reel--left {
+      left: 12px;
+    }
+
+    .sumika-chapter--sleeve .sumika-chapter__reel--right {
+      right: 12px;
+    }
+
+    .sumika-chapter__corner {
+      width: 14px;
+      height: 14px;
+    }
+
+    .sumika-chapter__copy {
+      padding-inline: 0;
+    }
+
+    .sumika-chapter--sleeve .sumika-chapter__copy,
+    .sumika-chapter--album .sumika-chapter__copy,
+    .sumika-chapter--deck .sumika-chapter__copy,
+    .sumika-chapter--sunstrip .sumika-chapter__copy {
+      padding: 16px;
+    }
+
+    .sumika-chapter__frames {
+      gap: 7px;
+    }
+
+    .sumika-chapter__frames figure {
+      padding: 4px 4px 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sumika-chapter__media,
+    .sumika-chapter__frames figure,
+    .sumika-chapter__hand,
+    .sumika-chapter--sleeve .sumika-chapter__media,
+    .sumika-chapter--sleeve .sumika-chapter__copy,
+    .sumika-chapter--album .sumika-chapter__media,
+    .sumika-chapter--album .sumika-chapter__copy {
+      rotate: 0deg;
+    }
+
+    .sumika-chapter__watch {
+      transition: none;
+    }
+  }
+</style>

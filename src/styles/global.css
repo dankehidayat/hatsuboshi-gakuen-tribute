@@ -1085,3 +1085,81 @@ p {
   box-shadow: 2px 2px 0 var(--accent);
   color: var(--paper);
 }
+
+/* Bespoke hero typography aligned to the main-page character titles */
+.saki-hero__name,
+.saki-hero__name span {
+  font-family: var(--font-latin) !important;
+  font-weight: 800 !important;
+  font-style: italic !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.07em !important;
+  transform: skewX(-4deg) !important;
+}
+
+.temari-hero__name,
+.temari-hero__name span {
+  font-family: var(--font-mincho) !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+
+.kt-name,
+.kt-name span {
+  font-family: var(--font-latin) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.04em !important;
+  text-shadow: 5px 5px 0 #ff2d75 !important;
+  transform: rotate(-2deg) !important;
+}
+
+.lilja-hero__name,
+.lilja-hero__name span {
+  font-family: var(--font-latin) !important;
+  font-weight: 300 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+}
+
+.sumika-hero__title,
+.sumika-hero__name,
+.sumika-hero__name span,
+.sumika-hero__name--outline {
+  font-family: var(--font-latin) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.05em !important;
+  color: transparent !important;
+  -webkit-text-stroke: 2px #2b2926 !important;
+  text-shadow: none !important;
+}
+
+.ume-hero__name,
+.ume-hero__name span,
+.ume-hero__name-first,
+.ume-hero__name-second {
+  font-family: var(--font-latin) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.045em !important;
+  text-shadow: 6px 6px 0 #ffd23f !important;
+  transform: rotate(1.5deg) !important;
+}
+
+.aq-hero__name,
+.aq-hero__name span {
+  font-family: var(--font-latin) !important;
+  font-weight: 300 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.09em !important;
+}
+
+.kt-portrait__tape,
+.kt-photo__tape,
+.sumika-tape-frame__mat::before,
+.sumika-tape-frame__mat::after {
+  display: none !important;
+}
