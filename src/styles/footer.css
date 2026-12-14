@@ -557,3 +557,59 @@ html.no-js .cast-colophon [data-reveal] {
     justify-content: flex-start;
   }
 }
+
+/* Editorial name treatment */
+
+.cast-colophon__name {
+  font-size: clamp(3.6rem, 14.5vw, 15.5rem);
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+}
+
+.cast-colophon__name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cast-colophon__name span {
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    -webkit-text-stroke-color 0.3s var(--ease);
+}
+
+.cast-colophon__name span:first-child {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ff6900;
+}
+
+.cast-colophon__name span + span {
+  margin-left: clamp(8px, 9vw, 140px);
+  padding-inline: 0.08em;
+  font-family: var(--font-mincho);
+  font-size: 1.08em;
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: #2b2926;
+}
+
+.cast-colophon__name a:hover span:first-child,
+.cast-colophon__name a:focus-visible span:first-child {
+  color: transparent;
+  -webkit-text-stroke: 2px #ff6900;
+}
+
+.cast-colophon__name a:hover span + span,
+.cast-colophon__name a:focus-visible span + span {
+  background: #ff6900;
+  color: #fff8ef;
+}
+
+@media (max-width: 760px) {
+  .cast-colophon__name {
+    font-size: clamp(3.2rem, 18vw, 6rem);
+  }
+}
